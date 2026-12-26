@@ -1,0 +1,19 @@
+{
+  "author": "Logvinovich Victor (https://github.com/Dr-Logvinovich/)",
+  "engine": "v4.1-APEX-LIVE",
+  "mode": "+1",
+  "a_start": 6000,
+  "a_end": 4097,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 2000000,
+  "exhaustive_completed": true,
+  "floors_scanned": 1904,
+  "floors_eliminated_by_covering_theorems": 476,
+  "live_candidates_sieved": 1201424,
+  "survivors_tested": 16407,
+  "hits_count": 0,
+  "hits": [],
+  "elapsed_sec": 824.47,
+  "sha256_scan_certificate": "a4b8b987bf7de9b9bae58b678556a8c85b7f594a7b1254549d716be0c61d7f24"
+}

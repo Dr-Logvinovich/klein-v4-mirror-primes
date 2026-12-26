@@ -1,0 +1,35 @@
+{
+  "author": "Logvinovich Victor (https://github.com/Dr-Logvinovich/)",
+  "engine": "v4.1-APEX-LIVE",
+  "mode": "+1",
+  "a_start": 2999,
+  "a_end": 2106,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 600000,
+  "exhaustive_completed": true,
+  "floors_scanned": 894,
+  "floors_eliminated_by_covering_theorems": 223,
+  "live_candidates_sieved": 285473,
+  "survivors_tested": 4490,
+  "hits_count": 1,
+  "hits": [
+    {
+      "author": "Logvinovich Victor (https://github.com/Dr-Logvinovich/)",
+      "engine": "v4.1-APEX-LIVE",
+      "mode": "+1",
+      "a": 2647,
+      "b": 910,
+      "a_minus_b": 1737,
+      "bits": 2648,
+      "decimal_digits": 797,
+      "witness_N": 5,
+      "witness_R": 3,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Proth + Bilateral Pocklington)",
+      "sha256_cert": "ea79ae12c5c50374a29533d5564065bdd321131f40078b2990cb2de5f64daa56",
+      "verify_sec": 0.0226
+    }
+  ],
+  "elapsed_sec": 34.93,
+  "sha256_scan_certificate": "5471a3d78f3e619c35c7c33ff0d8ff82d4a84bcf6a931b0b9d46c67fe2582a3a"
+}
