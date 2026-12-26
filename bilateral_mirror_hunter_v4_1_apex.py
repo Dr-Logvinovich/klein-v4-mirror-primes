@@ -164,15 +164,15 @@ int sieve_chunk_apex_c(
 
     int do_plus  = (mode_code == 1 || mode_code == 0);
     int do_minus = (mode_code == -1 || mode_code == 0);
-    int skip_guard = (a_lo < 22);
-    uint64_t thr_guard = skip_guard ? ((uint64_t)1 << a_lo) : 0;
+    uint32_t max_p = (n_primes > 0) ? primes[n_primes - 1] : 0;
+    int any_small_a = (a_lo < 32) && ((uint64_t)max_p >= ((uint64_t)1 << a_lo));
     uint32_t cur_gen_b = 0;
     uint32_t cur_gen_c = 0;
 
     for (int pi = 0; pi < n_primes; pi++) {
         uint32_t p = primes[pi];
         if (p == 3) continue;
-        if (skip_guard && (uint64_t)p >= thr_guard) continue;
+        if (a_hi < 32 && (uint64_t)p >= ((uint64_t)1 << a_hi)) continue;
 
         cur_gen_b++;
         if (cur_gen_b == 0) {
@@ -216,8 +216,10 @@ int sieve_chunk_apex_c(
                 }
                 int bn = b_mins[i], bm = b_maxs[i];
                 if (bm < bn) continue;
-                int ln = bm - bn + 1;
                 int a = a_lo + i;
+                /* If p >= 2^a then 2p >= 2^(a+1) > N_pm, R_pm: p cannot be a proper divisor on floor a. */
+                if (any_small_a && a < 32 && (uint64_t)p >= ((uint64_t)1 << a)) continue;
+                int ln = bm - bn + 1;
                 uint8_t *arr = alive_buf + offsets[i];
 
                 if (do_plus) {
@@ -228,24 +230,10 @@ int sieve_chunk_apex_c(
                             int32_t b0 = vals_b[sl];
                             int off = (b0 - bn) % o;
                             if (off < 0) off += o;
-                            if (skip_guard) {
-                                for (int pos = off; pos < ln; pos += o) {
-                                    uint64_t val = ((uint64_t)1 << a) + ((uint64_t)1 << (bn + pos)) + 1;
-                                    if (val != (uint64_t)p) arr[pos] = 0;
-                                }
-                            } else {
-                                for (int pos = off; pos < ln; pos += o) arr[pos] = 0;
-                            }
+                            for (int pos = off; pos < ln; pos += o) arr[pos] = 0;
                             int off_r = (a - b0 - bn) % o;
                             if (off_r < 0) off_r += o;
-                            if (skip_guard) {
-                                for (int pos = off_r; pos < ln; pos += o) {
-                                    uint64_t val = ((uint64_t)1 << a) + ((uint64_t)1 << (a - (bn + pos))) + 1;
-                                    if (val != (uint64_t)p) arr[pos] = 0;
-                                }
-                            } else {
-                                for (int pos = off_r; pos < ln; pos += o) arr[pos] = 0;
-                            }
+                            for (int pos = off_r; pos < ln; pos += o) arr[pos] = 0;
                             break;
                         }
                         sl = (sl + 1) & h_mask;
@@ -262,24 +250,10 @@ int sieve_chunk_apex_c(
                             int32_t b0 = vals_b[sl];
                             int off = (b0 - bn) % o;
                             if (off < 0) off += o;
-                            if (skip_guard) {
-                                for (int pos = off; pos < ln; pos += o) {
-                                    uint64_t val = ((uint64_t)1 << (a + 1)) - ((uint64_t)1 << (bn + pos)) - 1;
-                                    if (val != (uint64_t)p) arr[pos] = 0;
-                                }
-                            } else {
-                                for (int pos = off; pos < ln; pos += o) arr[pos] = 0;
-                            }
+                            for (int pos = off; pos < ln; pos += o) arr[pos] = 0;
                             int off_r = (a - b0 - bn) % o;
                             if (off_r < 0) off_r += o;
-                            if (skip_guard) {
-                                for (int pos = off_r; pos < ln; pos += o) {
-                                    uint64_t val = ((uint64_t)1 << (a + 1)) - ((uint64_t)1 << (a - (bn + pos))) - 1;
-                                    if (val != (uint64_t)p) arr[pos] = 0;
-                                }
-                            } else {
-                                for (int pos = off_r; pos < ln; pos += o) arr[pos] = 0;
-                            }
+                            for (int pos = off_r; pos < ln; pos += o) arr[pos] = 0;
                             break;
                         }
                         sl = (sl + 1) & h_mask;
@@ -323,8 +297,10 @@ int sieve_chunk_apex_c(
                 }
                 int bn = b_mins[i], bm = b_maxs[i];
                 if (bm < bn) continue;
-                int ln = bm - bn + 1;
                 int a = a_lo + i;
+                /* If p >= 2^a then 2p >= 2^(a+1) > N_pm, R_pm: p cannot be a proper divisor on floor a. */
+                if (any_small_a && a < 32 && (uint64_t)p >= ((uint64_t)1 << a)) continue;
+                int ln = bm - bn + 1;
                 uint8_t *arr = alive_buf + offsets[i];
 
                 for (int pass = 0; pass < 2; pass++) {
@@ -346,14 +322,7 @@ int sieve_chunk_apex_c(
                         if (keys_b[sl] == target) {
                             int32_t b_hit = vals_b[sl];
                             if (b_hit >= bn && b_hit <= bm) {
-                                if (!skip_guard) {
-                                    arr[b_hit - bn] = 0;
-                                } else {
-                                    uint64_t val = is_p
-                                        ? (((uint64_t)1 << a) + ((uint64_t)1 << b_hit) + 1)
-                                        : (((uint64_t)1 << (a + 1)) - ((uint64_t)1 << b_hit) - 1);
-                                    if (val != (uint64_t)p) arr[b_hit - bn] = 0;
-                                }
+                                arr[b_hit - bn] = 0;
                             }
                             break;
                         }
@@ -368,27 +337,11 @@ int sieve_chunk_apex_c(
                             if (ord_c > 0) {
                                 int off_r = (a - c_hit - bn) % ord_c;
                                 if (off_r < 0) off_r += ord_c;
-                                if (skip_guard) {
-                                    for (int pos = off_r; pos < ln; pos += ord_c) {
-                                        uint64_t val = is_p
-                                            ? (((uint64_t)1 << a) + ((uint64_t)1 << (a - (bn + pos))) + 1)
-                                            : (((uint64_t)1 << (a + 1)) - ((uint64_t)1 << (a - (bn + pos))) - 1);
-                                        if (val != (uint64_t)p) arr[pos] = 0;
-                                    }
-                                } else {
-                                    for (int pos = off_r; pos < ln; pos += ord_c) arr[pos] = 0;
-                                }
+                                for (int pos = off_r; pos < ln; pos += ord_c) arr[pos] = 0;
                             } else {
                                 int32_t b_from_c = a - c_hit;
                                 if (b_from_c >= bn && b_from_c <= bm) {
-                                    if (!skip_guard) {
-                                        arr[b_from_c - bn] = 0;
-                                    } else {
-                                        uint64_t val = is_p
-                                            ? (((uint64_t)1 << a) + ((uint64_t)1 << c_hit) + 1)
-                                            : (((uint64_t)1 << (a + 1)) - ((uint64_t)1 << c_hit) - 1);
-                                        if (val != (uint64_t)p) arr[b_from_c - bn] = 0;
-                                    }
+                                    arr[b_from_c - bn] = 0;
                                 }
                             }
                             break;
@@ -856,15 +809,15 @@ class SieveProducer:
 
         b_span = g_b_hi - g_b_lo + 1
         c_span = g_c_hi - g_c_lo + 1
-        skip_guard = (a_lo < 22)
-        thr_guard = (1 << a_lo) if skip_guard else 0
+        max_p = self.primes[-1] if self.primes else 0
+        any_small_a = (a_lo < 32) and (max_p >= (1 << a_lo))
         do_plus = (mode_code == 1 or mode_code == 0)
         do_minus = (mode_code == -1 or mode_code == 0)
 
         for p in self.primes:
             if p == 3:
                 continue
-            if skip_guard and p >= thr_guard:
+            if a_hi < 32 and p >= (1 << a_hi):
                 continue
             v = pow(2, g_b_lo, p)
             v_start = v
@@ -890,6 +843,8 @@ class SieveProducer:
                     if ln == 0:
                         continue
                     a = a_lo + idx
+                    if any_small_a and a < 32 and p >= (1 << a):
+                        continue
                     bn = b_mins[idx]
                     for is_p in ((True, False) if (do_plus and do_minus) else ((True,) if do_plus else (False,))):
                         if is_p:
@@ -902,22 +857,10 @@ class SieveProducer:
                         if b0 is not None:
                             off = (b0 - bn) % o
                             if off < ln:
-                                if skip_guard:
-                                    for pos in range(off, ln, o):
-                                        bb = bn + pos
-                                        val = ((1 << a) + (1 << bb) + 1) if is_p else ((1 << (a + 1)) - (1 << bb) - 1)
-                                        if val != p: arr[pos] = 0
-                                else:
-                                    arr[off::o] = bytes(len(range(off, ln, o)))
+                                arr[off::o] = bytes(len(range(off, ln, o)))
                             off_r = (a - b0 - bn) % o
                             if off_r < ln:
-                                if skip_guard:
-                                    for pos in range(off_r, ln, o):
-                                        bb = bn + pos
-                                        val = ((1 << a) + (1 << (a - bb)) + 1) if is_p else ((1 << (a + 1)) - (1 << (a - bb)) - 1)
-                                        if val != p: arr[pos] = 0
-                                else:
-                                    arr[off_r::o] = bytes(len(range(off_r, ln, o)))
+                                arr[off_r::o] = bytes(len(range(off_r, ln, o)))
             else:
                 vc = pow(2, g_c_lo, p)
                 vc_start = vc
@@ -940,6 +883,8 @@ class SieveProducer:
                     if ln == 0:
                         continue
                     a = a_lo + idx
+                    if any_small_a and a < 32 and p >= (1 << a):
+                        continue
                     bn = b_mins[idx]
                     bm = b_maxs[idx]
                     for is_p in ((True, False) if (do_plus and do_minus) else ((True,) if do_plus else (False,))):
@@ -951,25 +896,17 @@ class SieveProducer:
                             target = (va2 - 1) % p
                         b_hit = d_b.get(target)
                         if b_hit is not None and bn <= b_hit <= bm:
-                            if (not skip_guard) or ((((1 << a) + (1 << b_hit) + 1) if is_p else ((1 << (a + 1)) - (1 << b_hit) - 1)) != p):
-                                arr[b_hit - bn] = 0
+                            arr[b_hit - bn] = 0
                         c_hit = d_c.get(target)
                         if c_hit is not None:
                             if ord_c:
                                 off_r = (a - c_hit - bn) % ord_c
                                 if off_r < ln:
-                                    if skip_guard:
-                                        for pos in range(off_r, ln, ord_c):
-                                            bb = bn + pos
-                                            val = ((1 << a) + (1 << (a - bb)) + 1) if is_p else ((1 << (a + 1)) - (1 << (a - bb)) - 1)
-                                            if val != p: arr[pos] = 0
-                                    else:
-                                        arr[off_r::ord_c] = bytes(len(range(off_r, ln, ord_c)))
+                                    arr[off_r::ord_c] = bytes(len(range(off_r, ln, ord_c)))
                             else:
                                 b_from_c = a - c_hit
                                 if bn <= b_from_c <= bm:
-                                    if (not skip_guard) or ((((1 << a) + (1 << c_hit) + 1) if is_p else ((1 << (a + 1)) - (1 << c_hit) - 1)) != p):
-                                        arr[b_from_c - bn] = 0
+                                    arr[b_from_c - bn] = 0
 
         pairs = []
         for idx in range(n_floors - 1, -1, -1):
@@ -1203,7 +1140,7 @@ def list_resonant_floors(a_min, a_max, top_k=15):
             continue
         hl = 1.0
         blk = []
-        for p in ps[:250]:
+        for p in ps:
             o = ord2[p]
             t = (pow(2, M % o, p) - 1) % p
             in_sub = (t != 0) and (pow(t, o, p) == 1)
@@ -1313,26 +1250,26 @@ def run_self_tests(disable_c=False):
         assert wr_tmp is not None and verify_certificate("+1", a, b, None, wr_tmp)["bits"] == a + 1
     print("[PASS  4/10] Even-a preservation (a == 2 mod 4) & cyclotomic trinomial filter verified.")
 
-    for a, b in [(19, 9), (1123, 514), (1233, 583), (2105, 815)]:
+    for a, b in [(19, 9), (1123, 514), (1233, 583), (2105, 815), (2647, 910)]:
         N = (mpz(1) << a) + (mpz(1) << b) + 1
         R = ((mpz(1) << b) + 1) * (mpz(1) << (a - b)) + 1
         fg = prove_euler_neg1(N, (N - 1) >> 1)
         fq = prove_euler_neg1(R, (R - 1) >> 1)
         assert fg is not None and fq is not None
         assert "100% DETERMINISTIC BILATERAL" in verify_certificate("+1", a, b, fg, fq)["proof_status"]
-    print("[PASS  5/10] All 4 Bilateral +1 records (up to 2,106-bit / 634-digit a=2105,b=815) PROVEN.")
+    print("[PASS  5/10] All 5 Bilateral +1 records (up to 2,648-bit / 797-digit a=2647,b=910) PROVEN.")
 
     wr19 = prove_riesel_llr((mpz(1) << 10) - 1, 10, use_euler_prefilter=True)
     wn19 = prove_morrison_bilateral(19, 9, use_euler_prefilter=True)
     assert wr19 is not None and wn19 is not None
     assert "100% DETERMINISTIC BILATERAL" in verify_certificate("-1", 19, 9, wn19, wr19)["proof_status"]
-    for a, b, ew_n, ew_r in [(755, 327, 1, 9), (2176, 761, 12, 3), (3707, 1338, 8, 3)]:
+    for a, b, ew_n, ew_r in [(390, 151, 7, 5), (463, 170, 7, 3), (755, 327, 1, 9), (2176, 761, 12, 3), (3707, 1338, 8, 3)]:
         cert = verify_certificate("-1", a, b, ew_n, ew_r)
         assert "100% DETERMINISTIC BILATERAL" in cert["proof_status"]
         N_m = (mpz(1) << (a + 1)) - (mpz(1) << b) - 1
         R_m = ((mpz(1) << (b + 1)) - 1) * (mpz(1) << (a - b)) - 1
         assert euler_base2_minus_prefilter(N_m) and euler_base2_minus_prefilter(R_m)
-    print("[PASS  6/10] All 4 Bilateral -1 records (up to 3,708-bit / 1,117-digit a=3707,b=1338) PROVEN.")
+    print("[PASS  6/10] All 6 Bilateral -1 records (up to 3,708-bit / 1,117-digit a=3707,b=1338) PROVEN.")
 
     _, d_thm, v4_pairs = prod.sieve_chunk(18, 20, "v4", True, 1)
     _init_gmp_worker({"mode": "v4"})
@@ -1340,12 +1277,13 @@ def run_self_tests(disable_c=False):
     assert d_thm == 1 and len(v4_hits) == 1 and v4_hits[0]["a"] == 19 and v4_hits[0]["b"] == 9
     print("[PASS  7/10] Decoupled Producer + Micro-Batch V_4 quartet (19, 9) verified.")
 
-    for m_str, m_code in (("+1", 1), ("-1", -1), ("v4", 0)):
-        for full_t in (False, True):
-            amask = [not is_floor_dead_by_covering_theorem(a, m_str) for a in range(300, 313)]
-            tc_c, _, pairs_c = prod.sieve_chunk(300, 312, m_str, full_t, 1)
-            tc_p, pairs_p = prod.sieve_python_compact(300, 312, m_code, full_t, amask)
-            assert tc_c == tc_p and pairs_c == pairs_p, f"Mismatch mode={m_str}, full={full_t}"
+    for lo_t, hi_t in ((18, 25), (300, 312)):
+        for m_str, m_code in (("+1", 1), ("-1", -1), ("v4", 0)):
+            for full_t in (False, True):
+                amask = [not is_floor_dead_by_covering_theorem(a, m_str) for a in range(lo_t, hi_t + 1)]
+                tc_c, _, pairs_c = prod.sieve_chunk(lo_t, hi_t, m_str, full_t, 1)
+                tc_p, pairs_p = prod.sieve_python_compact(lo_t, hi_t, m_code, full_t, amask)
+                assert tc_c == tc_p and pairs_c == pairs_p, f"Mismatch range={lo_t}..{hi_t}, mode={m_str}, full={full_t}"
     print("[PASS  8/10] C99 APEX Unified Sieve == Python Sieve bit-exact across ALL modes (+1, -1, v4).")
 
     s_lim = 1_500_000 if prod.clib is not None else 100_000
