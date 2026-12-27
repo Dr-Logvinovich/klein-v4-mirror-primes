@@ -64,9 +64,63 @@
           761
         ]
       ]
+    },
+    {
+      "mode": "-1",
+      "band": "2b+1 <= a <= 3b-2",
+      "range": [
+        12001,
+        15000
+      ],
+      "floors_total": 3000,
+      "candidates_sieved": 6748000,
+      "survivors_tested": 110045,
+      "hits_found": 2,
+      "hits_pairs": [
+        [
+          14159,
+          5526
+        ],
+        [
+          12668,
+          5145
+        ]
+      ],
+      "sha256_prefix": "e114d8adf3dfe9af",
+      "contributor": "André Slabber (MooreTech)"
     }
   ],
   "bilateral_certificates": [
+    {
+      "author": "André Slabber (MooreTech)",
+      "engine": "v4.1-APEX-LIVE",
+      "mode": "-1",
+      "a": 14159,
+      "b": 5526,
+      "a_minus_b": 8633,
+      "bits": 14160,
+      "decimal_digits": 4263,
+      "witness_N": 7,
+      "witness_R": 3,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+      "sha256_cert": "6d290682947e7ab9c6672adb41e57c4709dfc2e3b63f0919e14d57f17d4377d7",
+      "verify_sec": 2.1084
+    },
+    {
+      "author": "André Slabber (MooreTech)",
+      "engine": "v4.1-APEX-LIVE",
+      "mode": "-1",
+      "a": 12668,
+      "b": 5145,
+      "a_minus_b": 7523,
+      "bits": 12669,
+      "decimal_digits": 3814,
+      "witness_N": 8,
+      "witness_R": 3,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+      "sha256_cert": "a4bdd8c1e4f3d211869b7064ee7761f90746ce5e52751ccc60d8d363ab8f8330",
+      "verify_sec": 2.1178
+    },
     {
       "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
       "engine": "v4.1-APEX-LIVE",

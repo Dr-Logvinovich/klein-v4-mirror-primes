@@ -1,0 +1,50 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v4.1-APEX-LIVE",
+  "mode": "-1",
+  "a_start": 15000,
+  "a_end": 12001,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 6000000,
+  "exhaustive_completed": true,
+  "floors_scanned": 3000,
+  "floors_eliminated_by_covering_theorems": 0,
+  "live_candidates_sieved": 6748000,
+  "survivors_tested": 110045,
+  "hits_count": 2,
+  "hits": [
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v4.1-APEX-LIVE",
+      "mode": "-1",
+      "a": 14159,
+      "b": 5526,
+      "a_minus_b": 8633,
+      "bits": 14160,
+      "decimal_digits": 4263,
+      "witness_N": 7,
+      "witness_R": 3,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+      "sha256_cert": "6d290682947e7ab9c6672adb41e57c4709dfc2e3b63f0919e14d57f17d4377d7",
+      "verify_sec": 2.1084
+    },
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v4.1-APEX-LIVE",
+      "mode": "-1",
+      "a": 12668,
+      "b": 5145,
+      "a_minus_b": 7523,
+      "bits": 12669,
+      "decimal_digits": 3814,
+      "witness_N": 8,
+      "witness_R": 3,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+      "sha256_cert": "a4bdd8c1e4f3d211869b7064ee7761f90746ce5e52751ccc60d8d363ab8f8330",
+      "verify_sec": 2.1178
+    }
+  ],
+  "elapsed_sec": 5738.02,
+  "sha256_scan_certificate": "e114d8adf3dfe9af552690c75febbe4f3e08ed0ad04b10beae3e8119ec66eb60"
+}
