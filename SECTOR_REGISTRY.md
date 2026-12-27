@@ -15,7 +15,7 @@ Every sector below can be run in Google Colab (`Klein_V4_World_Hunt.ipynb`) or o
 | `M-03` | `8000 -> 6501` | 1,957–2,409 | `OPEN` | Target: First 2,000+ digit bilaterally proven binary emirp |
 | `M-04` | `10000 -> 8001` | 2,409–3,011 | `OPEN` | Target: 2,500–3,000 digits |
 | `M-05` | `12000 -> 10001` | 3,011–3,613 | `OPEN` | Includes super-shielded resonant floor `a = 11519` (`HL Boost = 18.97`) |
-| `M-06` | `15000 -> 12001` | 3,613–4,516 | `OPEN` | Multi-core workstation / Colab Pro High-RAM |
+| `M-06` | `15000 -> 12001` | 3,613–4,516 | **SUBMITTED** | **André Slabber (MooreTech)** — Hits: `(14159, 5526)` [4,263d], `(12668, 5145)` [3,814d] ([scan cert](records/M-06_scan_cert.json)) |
 
 ---
 
