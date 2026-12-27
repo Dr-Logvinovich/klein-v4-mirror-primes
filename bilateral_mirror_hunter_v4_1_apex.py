@@ -1205,14 +1205,27 @@ def export_latex_and_oeis(json_path):
 def ast_zero_rng_audit(filepath):
     src = Path(filepath).read_text(encoding="utf-8")
     tree = ast.parse(src)
-    forbidden = {"random", "secrets", "urandom", "randbytes", "randrange", "randint"}
+    forbidden = {
+        "random", "secrets", "urandom", "getrandom",
+        "randbytes", "randrange", "randint", "randbelow", "choice", "shuffle",
+    }
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                assert alias.name.split(".")[0] not in forbidden, f"Forbidden RNG import: {alias.name}"
+                root = alias.name.split(".")[0]
+                assert root not in forbidden, f"Forbidden RNG import: {alias.name}"
+                if alias.asname:
+                    assert alias.asname not in forbidden, f"Forbidden RNG alias: {alias.asname}"
         elif isinstance(node, ast.ImportFrom):
             if node.module:
                 assert node.module.split(".")[0] not in forbidden, f"Forbidden RNG import from: {node.module}"
+            for alias in node.names:
+                assert alias.name not in forbidden, f"Forbidden RNG imported symbol: {alias.name}"
+        elif isinstance(node, ast.Attribute):
+            assert node.attr not in forbidden, f"Forbidden RNG attribute access: .{node.attr}"
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                assert node.func.id not in forbidden, f"Forbidden RNG call: {node.func.id}()"
     return True
 
 
@@ -1224,7 +1237,7 @@ def run_self_tests(disable_c=False):
     t0 = time.time()
 
     ast_zero_rng_audit(__file__)
-    print("[PASS  1/10] AST Zero-RNG Firewall: ZERO random/secrets imports verified.")
+    print("[PASS  1/10] AST Zero-RNG Firewall: ZERO random/secrets/urandom imports or calls verified.")
 
     prod = SieveProducer(2000, disable_c=disable_c)
     print(f"[PASS  2/10] Producer Sieve Engine: {prod.engine_label}")
@@ -1309,6 +1322,7 @@ def run_hunt(
     mode, a_start, a_end, sieve_limit, chunk_size, micro_batch, workers, max_hits,
     full_triangle, resonant_mod, disable_c, resume, bar_style, out_json, out_txt, scan_cert_out
 ):
+    ast_zero_rng_audit(__file__)
     so_probe = compile_or_load_c_sieve(disable_c=disable_c)
     has_c = so_probe is not None
     if sieve_limit <= 0:
