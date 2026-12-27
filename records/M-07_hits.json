@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Alexandre Denis (@Alex8413300)",
+    "engine": "v4.1-APEX-LIVE",
+    "mode": "-1",
+    "a": 16229,
+    "b": 7820,
+    "a_minus_b": 8409,
+    "bits": 16230,
+    "decimal_digits": 4886,
+    "witness_N": 1,
+    "witness_R": 4,
+    "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+    "sha256_cert": "a1a19334eed817ee417bc7a0e980da98827c3ba723547b4a4b311c199feaf3d2",
+    "verify_sec": 4.4456
+  }
+]

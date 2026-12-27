@@ -16,6 +16,7 @@ Every sector below can be run in Google Colab (`Klein_V4_World_Hunt.ipynb`) or o
 | `M-04` | `10000 -> 8001` | 2,409–3,011 | `OPEN` | Target: 2,500–3,000 digits |
 | `M-05` | `12000 -> 10001` | 3,011–3,613 | `OPEN` | Includes super-shielded resonant floor `a = 11519` (`HL Boost = 18.97`) |
 | `M-06` | `15000 -> 12001` | 3,613–4,516 | `OPEN` | Multi-core workstation / Colab Pro High-RAM |
+| `M-07` | `16500 -> 15001` | 4,517–4,968 | **SUBMITTED** | **Alexandre Denis (@Alex8413300)** — Hit: `(16229, 7820)` [4,886d] ([scan cert](records/M-07_scan_cert.json), partial scan: stopped at first hit, `--max-hits 1`) |
 
 ---
 
