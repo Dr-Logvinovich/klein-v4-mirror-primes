@@ -1,329 +1,387 @@
-# Bilateral Klein $`V_4`$ Binary Mirror Primes
+# Bilateral Klein $`V_4`$ Sparse Binary Prime Architectures (`v2.0-OMNI`)
+
 [![Zero-RNG Deterministic Verification](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml/badge.svg)](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.3-183e6c.svg)](Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.pdf)
-[![Engine](https://img.shields.io/badge/Engine-v4.1--APEX--LIVE-0f766e.svg)](bilateral_mirror_hunter_v4_1_apex.py)
-[![Zero-RNG](https://img.shields.io/badge/Audit-AST%20Zero--RNG%2010%2F10%20PASS-2e7d32.svg)](bilateral_mirror_hunter_v4_1_apex.py)
-[![OEIS A080790](https://img.shields.io/badge/OEIS-A080790-b45309.svg)](https://oeis.org/A080790)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dr-Logvinovich/klein-v4-mirror-primes/blob/main/Klein_V4_World_Hunt.ipynb)
+[![Release](https://img.shields.io/badge/Release-v2.0--OMNI-183e6c.svg)](Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf)
+[![Engine](https://img.shields.io/badge/Engine-v5.2.1--OMNI--HARDENED-0f766e.svg)](bilateral_mirror_hunter_v5_2_1_omni.py)
+[![Zero-RNG](https://img.shields.io/badge/Audit-AST%20Zero--RNG%2041%2F41%20PASS-2e7d32.svg)](bilateral_mirror_hunter_v5_2_1_omni.py)
+[![Flagship](https://img.shields.io/badge/Flagship-2%2C007%20Digits%20(2%5E6665)-a81c30.svg)](records/verified_registry_v2_0.json)
+[![OEIS A080790](https://img.shields.io/badge/OEIS-A080790%20%7C%20A002487-b45309.svg)](https://oeis.org/A080790)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dr-Logvinovich/klein-v4-mirror-primes/blob/main/Klein_V4_Omni_World_Hunt.ipynb)
 
-### Deterministic 4-Integer Certificates, Covering-System Dead-Floor Theorems, and Exhaustive Verification of the $`(19, 9)`$ Quartet to $`2^{10001}`$
+### Cubic-Band Primality Certificates, Six Covering-System Dead-Floor Theorems, 2-Adic Shielding Obstructions, and Carry-Free Goldbach Decompositions up to 2,007 Decimal Digits
 
 **Authors:**
 * **Victor Logvinovich** ([ORCID 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955) · [GitHub](https://github.com/Dr-Logvinovich/)) — Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics), Kobrin, Belarus.
 * **Jean-Claude Perez** ([ORCID 0000-0001-6446-2042](https://orcid.org/0000-0001-6446-2042)) — PhD in Mathematics and Computer Science, Retired IBM European AI Research Centre, Montpellier; Luc Montagnier Foundation, France.
 
-> **Full Monograph (17 pp., Release `v1.3`):** [`Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.pdf`](Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.pdf) · **LaTeX Source:** [`Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.tex`](Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.tex)  
-> **Open Distributed Hunt Board:** [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) · **OEIS:** Base-2 emirps ([`A080790`](https://oeis.org/A080790))
+> **Full Monograph (15 pp., Release `v2.0-OMNI`):** [`Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf`](Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf) · **LaTeX Source:** [`Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex`](Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex)  
+> **Open Distributed Hunt Board:** [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) · **Legacy `v1.3` Archive:** [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0) · **OEIS:** [`A080790`](https://oeis.org/A080790) · [`A002487`](https://oeis.org/A002487)
 
 ---
 
 ## Why This Matters
 
-A **binary mirror prime** (base-2 emirp) is a prime $`N`$ whose binary reversal $`R = \mathrm{rev}_2(N) \ne N`$ is also prime. For generic large primes, reversing the bits destroys any known algebraic factorization of $`N \pm 1`$, forcing probabilistic primality tests (Miller–Rabin / Baillie–PSW) or heavy ECPP proofs.
+For generic multi-thousand-digit primes, bit reversal, complementation, or carry-free Goldbach reflection destroys known factorizations of $`N \pm 1`$, forcing probabilistic tests (Miller–Rabin / Baillie–PSW) or heavy ECPP proofs.
 
-We resolve this bottleneck by acting with the **Klein four-group** $`V_4 = \langle \mathrm{rev}_{a+1}, \mathrm{comp}_{a+1} \rangle`$ on each $`(a+1)`$-bit odd dyadic floor $`\mathcal{O}_{a+1} \subset (2^a, 2^{a+1})`$ with $`1 \le b \lt a/2`$ and $`c = a - b`$:
+By acting with the **Klein four-group** $`V_4 = \langle \mathrm{rev}_{a+1}, \mathrm{comp}_{a+1} \rangle`$ on each $`(a+1)`$-bit odd dyadic floor $`\mathcal{O}_{a+1} \subset (2^a, 2^{a+1})`$ ($`1 \le b \lt a/2`$, $`c = a - b`$) and coupling it with twin shifts, Cunningham shifts, and the unique carry-free XOR hypercube $`p + q = 2^k`$ ($`p \mathbin{\&} q = 1`$), we unify **14 deterministic sparse binary prime modes** under a single **cubic-band proof engine** ($`F = 2^b \gt N^{1/3}`$):
 
 ```text
-          N+ (Hamming weight 3)             rev_(a+1)             R+ (Proth +1)
-      2^a + 2^b + 1  [= 1 mod 4]       <----------------->    (2^b + 1) * 2^(a-b) + 1
-                 ^                                                       ^
-                 | comp_(a+1): n -> 3*2^a - n                            | comp_(a+1): gcd = 1
-                 | (N+ + N- = R+ + R- = 3*2^a)                           | (whenever 3 ∤ N+)
-                 v                                                       v
-          N- (single 0-bit)                 rev_(a+1)             R- (Riesel -1)
-    2^(a+1) - 2^b - 1  [= 3 mod 4]     <----------------->   (2^(b+1) - 1) * 2^(a-b) - 1
+     N+ / T+ (wt = 3)               rev_(a+1)              R+ (Proth +1)
+  2^a + 2^b + 1  [Pocklington]  <--------------->   (2^b + 1) * 2^(a-b) + 1
+         ^           \                               /           ^
+         | comp_(a+1)  \   antisense+ / antisense- /             | goldbach
+         | 3*2^a - n     \         (diagonal)    /               | R+ + R- = 3*2^a
+         v                 \                   /                 v
+     N- / U- (1 zero)               rev_(a+1)              R- (Riesel -1)
+  2^(a+1) - 2^b - 1 [Morrison]  <--------------->   (2^(b+1) - 1) * 2^(a-b) - 1
+
+  + Twin shifts:       T- = 2^a + 2^b - 1,   U+ = 2^(a+1) - 2^b + 1   (twin±, twin-v4)
+  + Cunningham shifts: N±(a+j, b+j)  [2N- + 1, 2N+ - 1]               (cc1, cc2, sg-mirror, bitwin)
+  + Carry-Free 2^k:    p = 2^a + 2^b + 1,  q = 2^k - p  (p & q = 1)   (goldbach-2k)
 ```
 
-Inside two explicit linear bands — $`2b + 1 \le a \le 3b`$ (**Mode `+1`**) and $`2b + 1 \le a \le 3b - 2`$ with $`b \ge 3`$ (**Mode `-1`**) — the known factor $`2^b`$ in $`N_+ - 1`$ or $`N_- + 1`$ exceeds $`N^{1/3}`$ while the mirror $`R_\pm`$ satisfies the Proth/Riesel threshold $`k \lt 2^{a-b}`$. Consequently, **both primes in every pair** admit a **100% deterministic proof** compressed into **4 integers** $`(a, b, w_N, w_R)`$ or $`(a, b, P_N, P_R)`$, independently verifiable in **under 1 second** with zero external libraries.
+Because $`F = 2^b`$ is a **pure power of two**, every prime divisor $`r \mid N`$ is forced into $`r \equiv 1 \pmod F`$ (Euler–Jacobi) or $`r \equiv \left(\frac{\Delta}{r}\right) \pmod F`$ (Morrison $`Q = -1`$) with **zero GCD checks and zero lower-index checks**, ruling out 2-factor and 3-factor composites algebraically inside the cubic band. Every discovery collapses to a **4- or 5-integer certificate** independently verifiable in seconds using **only the Python 3 standard library**.
 
-### Proven Milestones (Level A — Zero Free Parameters)
+---
 
-| Component | Scope / Bound | Verified Result |
+## Release `v2.0-OMNI` Proven Milestones (Level A — Zero Free Parameters)
+
+| Component | Scope / Bound | Verified Result & Provenance |
 | :--- | :--- | :--- |
-| **Exact Theorems** | 5 Theorems + 2 Props. | Klein $`V_4`$ coprimality, palindrome impossibility, Bilateral Proth–Pocklington, Bilateral Riesel–Morrison ($`Q = -1`$), 25% `+1` & 61.11% $`V_4`$ dead-floor coverings, Hardy–Littlewood density law |
-| **Mode `-1` Flagship** | `(3707, 1338, 8, 3)` | **3,708 bits / 1,117 digits** — exhaustively proven largest bilateral `-1` pair up to $`a = 6500`$ ($`2^{6501}`$, 1,957 digits) |
-| **Mode `+1` Flagship** | `(2647, 910, 5, 3)` | **2,648 bits / 797 digits** — exhaustively proven largest bilateral `+1` pair up to $`a = 6000`$ ($`2^{6001}`$, 1,807 digits) |
-| $`\mathbf{V_4}`$ **Quartet Uniqueness** | $`a \in [20, 10000]`$ | **24,994,919 pairs** verified (0 hits) — proves $`(19, 9)`$ is the unique nontrivial Klein $`V_4`$ prime quartet up to $`2^{10001} \approx 10^{3010.6}`$ (Cramér tail $`\lt 6.58 \times 10^{-7}`$) |
-| **Zero-RNG Engine** | `v4.1-APEX-LIVE` | Auto-compiled C99 APEX unified sieve (`< 5 MB` RAM/worker), GMP Base-2 Euler pre-filter, automatic AST Zero-RNG firewall, 10/10 self-tests |
+| **Exact Theory (Level A)** | 11 Theorems & Props. | 5 cubic-band proofs ($`N_+, U_+, N_-, T_-, q`$), 6 dead-floor covering theorems, 2-adic shielding obstruction, Stern–Goldbach XOR-hypercube bijection (`A002487`), Unconditional Fermat $`k = 2^m \ge 8`$ impossibility, Mod-4 lock, Ramanujan–Nagell guard ($`4D + 1 \ne \square`$) |
+| **2,007-Digit Flagship** | `goldbach-2k` $`2^{6665}`$ | **6,665 bits / 2,007 digits** — carry-free Goldbach $`2^{6665} = (2^{6581} + 2^{2724} + 1) + q`$, 5-integer cert `(6665, 6581, 2724, 7, 1)` |
+| **Multi-1000d OMNI Suite** | 18 Proven Certificates | `1,547d` `antisense+`, `1,293d` `cc2`, `1,292d` `cc1` (SG), `1,117d` `-1`, `1,038d` `twin-`, `1,007d` `goldbach-2k`, `797d` `+1` + 11 legacy/smaller records |
+| **Mirror & Legacy Closure** | $`+1 \le 6000`$, $`-1 \le 6500`$ | 100% end-to-end SHA-256 coverage (legacy `P-01` & `M-01` re-verified under `v5.2.1`); $`V_4`$ quartet $`(19, 9)`$ unique to $`a = 10{,}000`$ |
+| **Rare 3–4-Prime Ceilings** | $`a \le 3000\text{--}5000`$ | Exhaustive 0-hit bilateral-band proofs: `twin-v4` ($`5000`$), `bitwin` ($`5000`$), `sg-mirror` ($`4000`$), `cc1`/`cc2` $`L=3`$ ($`3000`$) |
+| **1D Near-Palindrome Rays** | $`b \le 15{,}000`$ ($`a \le 30{,}002`$) | Exhaustive scan **>9,032 decimal digits** along $`a = 2b + \delta`$ ($`\delta \in \{1, 2\}`$) via C99 Quadratic-BSGS; confirms $`(19, 9)`$ & $`(8, 3)`$ largest (HL tail $`\lt 6.92 \times 10^{-4}`$) |
+| **Hardened Suite** | `v5.2.1` + `Ray v1.3` | 14-mode unified C99/GMP sieve (`< 5 MB` RAM/worker), hardened AST Zero-RNG firewall, lossless `--resume`, **41/41** self-tests |
 
 ---
 
-## Flagship Discoveries (100% Bilaterally Proven)
+## Complete 14-Mode Sparse Binary Taxonomy
 
-### Mode `-1` Flagship — 3,708 bits / 1,117 exact decimal digits
-* **Certificate:** `(mode = -1, a = 3707, b = 1338, P_N = 8, P_R = 3)` · **Band check:** $`2677 \le 3707 \le 4012`$
-* **Formulas:**
-  * $`N_- = 2^{3708} - 2^{1338} - 1 =`$ `165662389785358248000531...935191972100537489293311`
-  * $`R_- = (2^{1339} - 1) \cdot 2^{2369} - 1 =`$ `165662389785358248000531...302490387900530419564543`
-* **Proof law:** Riesel LLR ($`Q = 1`$) + Bilateral Morrison ($`Q = -1`$) · **SHA-256:** `9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3`
-
-### Mode `+1` Flagship — 2,648 bits / 797 exact decimal digits
-* **Certificate:** `(mode = +1, a = 2647, b = 910, w_N = 5, w_R = 3)` · **Band check:** $`1821 \le 2647 \le 2730`$
-* **Formulas:**
-  * $`N_+ = 2^{2647} + 2^{910} + 1 =`$ `670499599162632988765528...024942331863720999780353`
-  * $`R_+ = (2^{910} + 1) \cdot 2^{1737} + 1 =`$ `670499599162632988765528...651775871211998596300801`
-* **Proof law:** Proth + Bilateral Pocklington · **SHA-256:** `ea79ae12c5c50374a29533d5564065bdd321131f40078b2990cb2de5f64daa56`
+| Mode | Prime Tuple | Deterministic Cubic Band | Proof Method | Dead-Floor Law | Level |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **`+1`** | $`(N_+, R_+)`$ | $`2b + 1 \le a \le 3b`$ | Proth + Pocklington | **25.00%** ($`4 \mid a`$) | A |
+| **`-1`** | $`(N_-, R_-)`$ | $`2b + 1 \le a \le 3b - 2`$ ($`b \ge 3`$) | Riesel LLR + Morrison | 0% obs. ($`M \le 2520`$) | B |
+| **`v4`** | $`(N_+, R_+, N_-, R_-)`$ | Full triangle (det. in band) | All 4 deterministic | **61.11%** ($`22/36 \bmod 36`$) | A |
+| **`antisense+`** | $`(N_+, R_-)`$ | $`2b + 1 \le a \le 3b`$ | Pocklington + Riesel LLR | 0% obs. ($`M \le 2520`$) | B |
+| **`antisense-`** | $`(N_-, R_+)`$ | $`2b + 1 \le a \le 3b - 2`$ ($`b \ge 3`$) | Morrison + Proth | 0% obs. ($`M \le 2520`$) | B |
+| **`goldbach`** | $`(R_+, R_-)`$, sum $`3 \cdot 2^a`$ | **Full triangle** $`1 \le b \lt a/2`$ | Proth + Riesel LLR | **8.33%** ($`a \equiv 2 \pmod{12}`$) | A |
+| **`goldbach-2k`** | $`(p, q)`$, $`p+q=2^k`$, $`p \mathbin{\&} q = 1`$ | $`2b + 1 \le a \lt k \le 3b - 1`$ ($`b \ge 3`$) | Pock. + Morr. + $`4D+1 \ne \square`$ | All $`k = 2^m \ge 8`$ dead; **37.5%** $`(k,a)`$ | A |
+| **`twin-`** | $`(U_-, U_+)`$ | $`2b + 1 \le a \le 3b - 2`$ ($`b \ge 3`$) | Morrison + Pocklington | 0% obs. + $`a \not\equiv b \pmod 2`$ | B |
+| **`twin+`** | $`(T_-, T_+)`$ | $`2b + 2 \le a \le 3b - 1`$ ($`b \ge 3`$) | Morrison + Pocklington | **16.67%** ($`a \equiv 2 \pmod 6`$) | A |
+| **`twin-v4`** | $`(T_-, T_+, U_-, U_+)`$ | $`2b + 2 \le a \le 3b - 2`$ ($`b \ge 3`$) | All 4 deterministic | **16.67%** ($`a \equiv 2 \pmod 6`$) | A |
+| **`cc1`** | $`N_-(a+j, b+j)_{j=0}^{L-1}`$ | $`2b + L \le a \le 3b - 2`$ ($`b \ge 3`$) | Morrison chain | 0% obs. (immune to 3) | B |
+| **`cc2`** | $`N_+(a+j, b+j)_{j=0}^{L-1}`$ | $`2b + L \le a \le 3b`$ | Pocklington chain | **33.33%** ($`3 \bmod 4 \lor 10 \bmod 12`$) | A |
+| **`sg-mirror`** | $`(N_-, 2N_- + 1, R_-)`$ | $`2b + 2 \le a \le 3b - 2`$ ($`b \ge 3`$) | Morrison + Riesel LLR | **25.00%** ($`a \equiv 1 \pmod 4`$) | A |
+| **`bitwin`** | $`(U_-(a+j,b+j), U_+)_{j=0}^{L-1}`$ | $`2b + L \le a \le 3b - 2`$ ($`b \ge 3`$) | Morrison + Pock. chain | 0% obs. + $`a \not\equiv b \pmod 2`$ | B |
 
 ---
 
-## Quick Start & 1-Second Independent Verification
+## Flagship Discoveries (100% Deterministically Proven)
+
+### 1. Carry-Free Goldbach on $`2^{6665}`$ (`goldbach-2k`) — 6,665 bits / 2,007 decimal digits
+* **5-Integer Certificate:** `(k = 6665, a = 6581, b = 2724, w_p = 7, P_q = 1)` · **Band:** $`5449 \le 6581 \lt 6665 \le 8171`$
+* **Exact Carry-Free Decomposition ($`p + q = 2^{6665}`$, $`p \mathbin{\&} q = 1`$):**
+  * $`p = 2^{6581} + 2^{2724} + 1 =`$ `119784731756492881215722...61482073920994541569` (**1,982 digits**)
+  * $`q = 2^{6665} - p =`$ `231697368025658649301248...37901506636534513663` (**2,007 digits**)
+* **Proof Law:** Pocklington + Morrison ($`Q = -1`$) + Ramanujan–Nagell Guard ($`4D + 1 \ne \square`$) · **SHA-256:** `312d7ade824ed91cbecbbc930d24675088f781187423902cce1969b7f642329b`
+
+### 2. Antisense Diagonal Flagship (`antisense+`) — 5,140 bits / 1,547–1,548 decimal digits
+* **4-Integer Certificate:** `(a = 5139, b = 2161, w_N = 3, P_R = 5)`
+* **Primes:** $`N_+ = 2^{5139} + 2^{2161} + 1 =`$ `984345855783...19942583701172387841` (1,547d) and $`R_- = (2^{2162}-1)2^{2978}-1 =`$ `196869171156...11547584032886751231` (1,548d)
+* **SHA-256:** `67d88d2a41d6109463a0e398619de9c72b81874700c9a921422e8ca8a6171ea9`
+
+### 3. Multi-1000-Digit Cunningham, Mirror, Twin & Goldbach Flagships
+* **`cc2` ($`L = 2`$):** `(a = 4293, b = 1590, wits = [5, 5])` — **1,293 digits** · `b411482c5c240042...`
+* **`cc1` ($`L = 2`$, Sophie Germain):** `(a = 4288, b = 1463, wits = [1, 1])` — **1,292 digits** · `876a27dc381a5528...`
+* **Mode `-1` Binary Emirp:** `(a = 3707, b = 1338, P_N = 8, P_R = 3)` — **1,117 digits** (largest bilateral `-1` up to $`a = 6500`$) · `9bb13f97ecdb345e...`
+* **`twin-` Sparse Twins:** `(a = 3445, b = 1596, P_U- = 1, w_U+ = 19)` — **1,038 digits** · `3f9032ad147439cb...`
+* **`goldbach-2k` ($`2^{3345}`$):** `(k = 3345, a = 2426, b = 1151, w_p = 5, P_q = 3)` — **1,007 digits** · `e389d014f13ea165...`
+* **Mode `+1` Binary Emirp:** `(a = 2647, b = 910, w_N = 5, w_R = 3)` — **797 digits** (largest bilateral `+1` up to $`a = 6000`$) · `ea79ae12c5c50374...`
+
+---
+
+## Quick Start & Independent Zero-Dependency Verification
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Dr-Logvinovich/klein-v4-mirror-primes.git
+git clone [https://github.com/Dr-Logvinovich/klein-v4-mirror-primes.git](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes.git)
 cd klein-v4-mirror-primes
 ```
 
-### 2. Independently verify both flagship records (Zero dependencies — Pure Python 3)
+### 2. Independently verify the flagships (Zero dependencies — Pure Python 3)
 
 ```bash
-# Mode -1 Flagship (1,117 decimal digits, < 1 second)
-python3 verify_certificate_standalone.py -1 3707 1338 8 3
+# 2,007-digit Carry-Free Goldbach Flagship on 2^6665 (~3.6s in pure Python)
+python3 verify_omni_standalone.py goldbach-2k 6665 6581 2724 7 1
 
-# Mode +1 Flagship (797 decimal digits, ~0.12 seconds)
-python3 verify_certificate_standalone.py +1 2647 910 5 3
+# 1,547-digit Antisense+ Flagship
+python3 verify_omni_standalone.py antisense+ 5139 2161 3 5
+
+# 1,117-digit Mode -1 Binary Mirror Prime Flagship (< 1s)
+python3 verify_omni_standalone.py -1 3707 1338 8 3
+
+# 1,038-digit Sparse Twin- Flagship
+python3 verify_omni_standalone.py twin- 3445 1596 1 19
+
+# 797-digit Mode +1 Binary Mirror Prime Flagship (~0.12s)
+python3 verify_omni_standalone.py +1 2647 910 5 3
 ```
 
-Expected output:
-
-```text
-[PROVEN 100% DETERMINISTICALLY in 0.81s]
-  Authors:     Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)
-  Mode & Law:  -1 | Riesel LLR (Q=1) + Bilateral Morrison (Q=-1)
-  Certificate: (a=3707, b=1338, w_N=8, w_R=3)
-  Size:        3708 bits | 1117 exact decimal digits
-  SHA-256:     9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3
-```
-
-### 3. Install `gmpy2` (30x–100x GMP speedup) & run the 10/10 Zero-RNG Self-Test Suite
+### 3. Install `gmpy2` (30x–100x GMP speedup) & run the full 41/41 Zero-RNG Self-Test Suite
 
 ```bash
 pip install gmpy2
-python3 bilateral_mirror_hunter_v4_1_apex.py --self-test
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --self-test   # 23/23 OMNI checks
+python3 near_palindrome_ray_hunter.py --self-test            #  8/8 1D Ray checks
+python3 verify_omni_standalone.py --self-test                # 10/10 Pure-Python checks
 ```
 
-`--self-test` verifies zero RNG imports/attributes/calls via Python AST inspection, auto-compiles the embedded C99 APEX sieve (`gcc`/`clang -O3 -march=native`), confirms bit-exact C99 == Python equivalence across `+1`, `-1`, and `v4`, and deterministically proves all **11/11** bilateral registry records.
+The startup suite enforces the **hardened AST Zero-RNG firewall** (blocking nested imports like `numpy.random`, `__import__`, `importlib`, `eval`, `exec`, `getattr`), compiles both embedded C99 engines (`-O3 -march=native`), verifies bit-exact `C99 == Python` equivalence across all 14 modes + 1D Quadratic-BSGS rays, tests the Ramanujan–Nagell pseudoprime blocker (`49,087 = 257 * 191` and `7,663 = 97 * 79`), verifies the Fermat $`k = 2^m \ge 8`$ theorem, and confirms `v1.3` SHA-256 backward compatibility.
 
 ---
 
-## Record Hunt Commands (Beat the 1,117-Digit World Record!)
+## Record Hunt Commands (World Frontier — Ready to Claim!)
 
-Every hunt command below automatically enforces the AST Zero-RNG firewall on startup, auto-compiles the C99 sieve, shows a live progress bar + exact quadratic-weighted ETA, supports crash-safe `--resume` checkpoints, and writes a signed SHA-256 scan certificate (`--scan-cert`).
+Every command enforces the AST Zero-RNG firewall at startup, auto-compiles the C99 sieve (`< 5 MB` RAM/worker), supports lossless SHA-256 config-fingerprinted `--resume`, and signs a cryptographic `--scan-cert`.
 
-### 1. Flagship World Record Hunt — First 2,000+ Digit Bilateral Mirror Prime (Mode `-1`, Sector `M-03`)
+### 1. First 3,000+ Digit Carry-Free Goldbach on $`2^k`$ (Sector `G2K-3K`)
 
-Scans the open sector immediately above our exhaustive Mode `-1` ceiling $`a = 6500`$ (1,957–2,409 decimal digits). Mode `-1` has **0% dead floors** and **1.81× higher Hardy–Littlewood fertility** ($`C_{\mathrm{band}}(-1) \approx 4.12`$ vs. $`C_{\mathrm{band}}(+1) \approx 2.28`$):
+By Theorem 5.3, the expected number of deterministically proven `goldbach-2k` pairs per floor $`k`$ is **scale-invariant** ($`\Theta(1) \approx 0.145`$ per floor), making multi-thousand-digit proven records reachable on standard laptops or Colab:
 
 ```bash
-python3 bilateral_mirror_hunter_v4_1_apex.py \
+python3 bilateral_mirror_hunter_v5_2_1_omni.py \
+  --mode goldbach-2k --a-start 10030 --a-end 10000 \
+  --sieve-limit 0 --max-hits 1 --resume \
+  --out-json G2K-3K_hits.json --out-txt G2K-3K_hits.txt \
+  --scan-cert G2K-3K_scan_cert.json
+```
+
+### 2. First 2,000+ Digit Bilateral Binary Mirror Prime (Mode `-1`, Sector `M-03`)
+
+Scans immediately above our closed Mode `-1` ceiling $`a = 6500`$ (1,957–2,409 decimal digits, includes super-shielded floor $`a = 7919`$, 28 primes blocked):
+
+```bash
+python3 bilateral_mirror_hunter_v5_2_1_omni.py \
   --mode -1 --a-start 8000 --a-end 6501 \
   --sieve-limit 0 --chunk-size 64 --max-hits 1 --resume \
   --out-json M-03_hits.json --out-txt M-03_hits.txt \
   --scan-cert M-03_scan_cert.json
 ```
 
-### 2. Turbo Super-Shielded Record Sniper — 3,000–3,600+ Digits (`--resonant-mod 360`)
+### 3. Super-Shielded Mode `-1` Sniper — 3,468 Digits (`a = 11519`, 6.47× Local Boost)
 
-By Proposition 5.1, whenever $`\mathrm{ord}_p(2) \mid (a + 1)`$ in Mode `-1`, the prime $`p`$ is **100% algebraically blocked** from dividing either $`N_-`$ or $`R_-`$ for every $`b`$. Running with `--resonant-mod 360` concentrates compute exclusively on super-shielded floors with up to **6.47× density boost**:
+By Theorem 4.5 (2-Adic Shielding Obstruction), Mode `-1` simultaneously shields every prime with $`\mathrm{ord}_p(2) \mid (a + 1)`$, whereas Mode `+1` can **never** simultaneously shield 3 and 5.
 
-```bash
-python3 bilateral_mirror_hunter_v4_1_apex.py \
-  --mode -1 --a-start 12000 --a-end 6501 \
-  --resonant-mod 360 --sieve-limit 0 --chunk-size 64 \
-  --max-hits 1 --resume \
-  --out-json resonant_record_hits.json --out-txt resonant_record_hits.txt
-```
-
-**Top Super-Shielded Mode `-1` Target Floors** (all 302 odd primes $`3 \le p \le 2000`$):
-
-| Floor $`a`$ | $`a + 1`$ | Digits | $`\mathfrak{S}_-(a)`$ | Boost vs. Avg ($`2.97`$) | Small Primes $`\le 200`$ Completely Blocked |
+| Floor $`a`$ | $`a + 1`$ | Digits | Score $`\mathfrak{S}_-(a)`$ | Boost vs. Avg ($`2.97`$) | Small Primes $`\le 200`$ Blocked |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| `3707` *(flagship)* | $`3708 = 36 \cdot 103`$ | 1,117 | `6.43` | `2.17x` | 22 primes: `3, 5, 7, 13, 19, 31, 37, 43, ...` |
-| `9359` | $`9360 = 2^4 \cdot 3^2 \cdot 5 \cdot 13`$ | 2,818 | `14.49` | `4.88x` | 28 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| `10079` | $`10080 = 2^5 \cdot 3^2 \cdot 5 \cdot 7`$ | 3,035 | `13.44` | `4.53x` | 25 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| `10799` | $`10800 = 2^4 \cdot 3^3 \cdot 5^2`$ | 3,252 | `16.10` | `5.42x` | 26 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| **`11519`** | $`\mathbf{11520 = 2^8 \cdot 3^2 \cdot 5}`$ | **3,468** | **`19.21`** | **`6.47x`** | **29 primes:** `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| `15119` | $`15120 = 2^4 \cdot 3^3 \cdot 5 \cdot 7`$ | 4,552 | `16.68` | `5.62x` | 29 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-
-**Single-Floor Sniper on the #1 Highest-Boost Floor (`a = 11519`, 3,468 digits, 6.47× boost):**
+| `3707` *(flagship)* | $`3708 = 36 \cdot 103`$ | 1,117 | `6.43` | `2.17x` | 22 primes |
+| `7919` *(Sector `M-03`)* | $`7920 = 2^4 \cdot 3^2 \cdot 5 \cdot 11`$ | 2,385 | `16.24` | `5.47x` | 28 primes |
+| `9359` *(Sector `M-04`)* | $`9360 = 2^4 \cdot 3^2 \cdot 5 \cdot 13`$ | 2,818 | `14.49` | `4.88x` | 28 primes |
+| `10799` *(Sector `M-05`)* | $`10800 = 2^4 \cdot 3^3 \cdot 5^2`$ | 3,252 | `16.10` | `5.42x` | 26 primes |
+| **`11519`** *(Sector `M-05`)* | $`\mathbf{11520 = 2^8 \cdot 3^2 \cdot 5}`$ | **3,468** | **`19.21`** | **`6.47x`** | **29 primes** |
+| `15119` | $`15120 = 2^4 \cdot 3^3 \cdot 5 \cdot 7`$ | 4,552 | `16.68` | `5.62x` | 29 primes |
 
 ```bash
-python3 bilateral_mirror_hunter_v4_1_apex.py \
+# Single-floor sniper on #1 super-shielded floor a = 11519 (3,468 digits)
+python3 bilateral_mirror_hunter_v5_2_1_omni.py \
   --mode -1 --a-start 11519 --a-end 11519 \
   --sieve-limit 4000000 --max-hits 0 \
   --out-json floor_11519_hits.json --out-txt floor_11519_hits.txt
+
+# Or sweep all resonant floors (a+1) == 0 mod 360 from 12000 down to 6501
+python3 bilateral_mirror_hunter_v5_2_1_omni.py \
+  --mode -1 --a-start 12000 --a-end 6501 \
+  --resonant-mod 360 --sieve-limit 0 --chunk-size 64 --max-hits 1 --resume
 ```
 
-### 3. Mode `+1` World Record Hunt — 1,800–2,559+ Digits (Sector `P-04`)
-
-Scans immediately above our exhaustive Mode `+1` ceiling $`a = 6000`$ (skips 25% of floors algebraically via Theorem 4.1 + fused cyclotomic filter):
+### 4. Push 1D Near-Palindrome Rays Past 15,000 Digits (Sector `RAY-02`)
 
 ```bash
-python3 bilateral_mirror_hunter_v4_1_apex.py \
-  --mode +1 --a-start 8500 --a-end 6001 \
-  --sieve-limit 0 --chunk-size 64 --max-hits 1 --resume \
-  --out-json P-04_hits.json --out-txt P-04_hits.txt \
-  --scan-cert P-04_scan_cert.json
+python3 near_palindrome_ray_hunter.py \
+  --ray all --b-min 15001 --b-max 25000 \
+  --sieve-limit 2000000 --out-json RAY-02_25000.json
 ```
 
-### 4. Exhaustive Klein $`V_4`$ Quartet Frontier — Beyond $`2^{10001}`$ (Sector `V4-02`)
-
-Extends the uniqueness proof of the 20-bit quartet $`(19, 9)`$ past 3,011 digits (eliminates 61.11% of floors in $`O(1)`$ via Theorem 4.2):
+### 5. Push Klein $`V_4`$ Quartet Uniqueness Past $`2^{15001}`$ (Sector `V4-02`) & Overnight `nohup`
 
 ```bash
-python3 bilateral_mirror_hunter_v4_1_apex.py \
+nohup python3 bilateral_mirror_hunter_v5_2_1_omni.py \
   --mode v4 --a-start 15000 --a-end 10001 \
-  --sieve-limit 0 --chunk-size 64 --max-hits 0 --resume \
+  --sieve-limit 0 --chunk-size 64 --max-hits 0 --resume --bar-style line \
   --out-json V4-02_hits.json --out-txt V4-02_hits.txt \
-  --scan-cert V4-02_scan_cert.json
-```
-
-### 5. Unattended Server / Overnight Run (`nohup` + log-friendly output)
-
-For remote Linux servers or multi-core desktops, switch to `--bar-style line` with `--resume` so you can monitor logs cleanly and safely resume if rebooted:
-
-```bash
-nohup python3 bilateral_mirror_hunter_v4_1_apex.py \
-  --mode -1 --a-start 8000 --a-end 6501 \
-  --sieve-limit 0 --chunk-size 64 --max-hits 0 --resume \
-  --bar-style line --out-json M-03_hits.json --out-txt M-03_hits.txt \
-  --scan-cert M-03_scan_cert.json > M-03.log 2>&1 &
-tail -f M-03.log
+  --scan-cert V4-02_scan_cert.json > V4-02.log 2>&1 &
+tail -f V4-02.log
 ```
 
 ### 6. One-Click Cloud Hunt (Google Colab)
 
-Click the **Open In Colab** badge at the top of this page (or open [`Klein_V4_World_Hunt.ipynb`](Klein_V4_World_Hunt.ipynb)) to run Sector `M-03` directly in Google Colab with automatic script download, `gmpy2` install, C99 sieve compilation, and live progress bar.
+Click **Open In Colab** at the top (or open [`Klein_V4_Omni_World_Hunt.ipynb`](Klein_V4_Omni_World_Hunt.ipynb)) to run any of the 14 OMNI modes or 1D rays in the browser with automatic `gmpy2` setup, C99 compilation, and signed certificate download.
 
 ---
 
-## Complete CLI Reference (`bilateral_mirror_hunter_v4_1_apex.py`)
+## Complete CLI Reference
 
-### Utility & Verification Commands
+### Utility & Verification Commands (`bilateral_mirror_hunter_v5_2_1_omni.py`)
 
 ```bash
-# Show full CLI help
-python3 bilateral_mirror_hunter_v4_1_apex.py --help
+# Run 23/23 AST Zero-RNG & C99-OMNI self-tests
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --self-test
 
-# Run full AST Zero-RNG audit + 10/10 self-test suite
-python3 bilateral_mirror_hunter_v4_1_apex.py --self-test
+# Independently verify a 5-integer Carry-Free Goldbach 2^k certificate
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --verify-g2k 6665 6581 2724 7 1
 
-# Independently verify any 4-integer certificate (outputs JSON + SHA-256)
-python3 bilateral_mirror_hunter_v4_1_apex.py --verify-cert -1 3707 1338 8 3
-python3 bilateral_mirror_hunter_v4_1_apex.py --verify-cert +1 2647 910 5 3
+# Independently verify a 4-integer 2D certificate (+1, -1, antisense+, antisense-, goldbach, twin+, twin-)
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --verify-cert -1 3707 1338 8 3
 
-# Rank top super-shielded Mode -1 resonant floors in any interval [A_MIN, A_MAX]
-python3 bilateral_mirror_hunter_v4_1_apex.py --list-resonant 6500 16000
+# Rank top super-shielded Mode -1 resonant floors in [A_MIN, A_MAX]
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --list-resonant 6500 16000
 
-# Export LaTeX table + OEIS/PrimePages certificate lines from a JSON hit archive
-python3 bilateral_mirror_hunter_v4_1_apex.py --export-latex M-03_hits.json
+# Run exact finite-modulus 2D/3D torus covering census for any of the 14 modes
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --torus-census goldbach-2k
+
+# Export C99-sieved Proth/Riesel candidates in GWNUM-ready ABC format (PRST/LLR2/PFGW)
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --mode goldbach --a-start 7000 --a-end 6500 --export-abcd gb_7000.abc
+
+# Export LaTeX table from any verified JSON archive (supports all 14 modes)
+python3 bilateral_mirror_hunter_v5_2_1_omni.py --export-latex records/verified_registry_v2_0.json
 ```
 
-### All Search Flags
+### Search Flags (`bilateral_mirror_hunter_v5_2_1_omni.py` & `near_palindrome_ray_hunter.py`)
 
 | Flag | Default | Description |
 | :--- | :--- | :--- |
-| `--mode {+1,-1,v4}` | `-1` | `-1` (Riesel–Morrison 1-zero), `+1` (Proth–Pocklington wt=3), `v4` (Klein $`V_4`$ quartet) |
-| `--a-start INT` | `11520` | Top floor exponent $`a`$ (search descends from `--a-start` down to `--a-end`) |
-| `--a-end INT` | `8000` | Bottom floor exponent $`a`$ |
-| `--sieve-limit INT` | `0` | Odd prime cutoff $`S`$ for C99 sieve (`0` = auto-tuned optimal limit, up to `6,000,000`) |
-| `--chunk-size INT` | `64` | Floors per C99 sieve chunk |
-| `--micro-batch INT` | `0` | Surviving pairs per worker batch (`0` = auto-tuned `8–64` for live 2–4s bar updates) |
-| `--workers INT` | CPU count | Number of parallel GMP worker processes |
-| `--max-hits INT` | `1` | Stop cleanly after finding $`N`$ hits (`0` = exhaustive scan of the full range) |
-| `--full-triangle` | off | Scan full triangle $`1 \le b \lt a/2`$ (outside bilateral band, $`N_\pm`$ verified via strong PRP) |
-| `--resonant-mod INT` | `1` | Mode `-1` resonant filter: scan only floors with $`(a + 1) \equiv 0 \pmod M`$ (e.g., `120`, `360`, `840`) |
-| `--bar-style {cr,line}` | `cr` | `cr` (single updating bar for terminal/Colab) or `line` (append log lines for `nohup`/files) |
-| `--no-c` | off | Disable `gcc`/`clang` auto-compilation and force pure-Python fallback sieve |
-| `--resume` | off | Enable crash-safe chunk checkpointing (`<out-json>.state.json`) |
-| `--out-json PATH` | `bilateral_mirror_records_v4.json` | JSON archive for verified hits |
-| `--out-txt PATH` | `bilateral_mirror_records_v4.txt` | Human-readable TXT log of hits |
-| `--scan-cert PATH` | *(empty)* | Write SHA-256 signed scan certificate JSON to `PATH` |
+| `--mode` | `-1` | Any of the 14 modes: `+1`, `-1`, `v4`, `antisense+`, `antisense-`, `goldbach`, `goldbach-2k`, `twin-`, `twin+`, `twin-v4`, `cc1`, `cc2`, `sg-mirror`, `bitwin` |
+| `--chain-len INT` | `2` | Chain length $`L`$ for `cc1`, `cc2` ($`L=2`$ Sophie Germain), and `bitwin` ($`L=2 \to 4`$ primes) |
+| `--a-start INT` / `--a-end INT` | — | Top / bottom floor exponent $`a`$ (or $`k`$ in `goldbach-2k`, descends from `--a-start` to `--a-end`) |
+| `--sieve-limit INT` | `0` | Odd prime cutoff $`S`$ for C99 sieve (`0` = auto-tuned optimal limit) |
+| `--chunk-size INT` / `--micro-batch INT` | `64` / `0` | Floors per C99 batch / surviving pairs per worker micro-batch (`0` = auto) |
+| `--workers INT` | CPU count | Parallel GMP worker processes |
+| `--max-hits INT` | `1` | Stop cleanly after $`N`$ hits (`0` = exhaustive scan of the full interval) |
+| `--full-triangle` | off | Scan full triangle ($`1 \le b \lt a/2`$ for 2D modes; $`1 \le b \lt a \lt k`$ for `goldbach-2k`) |
+| `--resonant-mod INT` | `1` | Mode `-1` super-shielded filter: scan only floors with $`(a + 1) \equiv 0 \pmod M`$ |
+| `--resume` | off | Lossless crash-safe chunk checkpointing with SHA-256 config fingerprinting |
+| `--bar-style {cr,line}` / `--no-c` | `cr` / off | Terminal progress bar vs. `nohup` log lines; `--no-c` forces pure-Python fallback |
+| `--out-json` / `--out-txt` / `--scan-cert` | — | Output paths for verified hit archives and signed SHA-256 scan certificate |
+| `near_palindrome_ray_hunter.py` | `--ray all` | `--ray {all,plus1,minus1,minus2,v4}`, `--b-min`, `--b-max` (default `15000`), `--sieve-limit`, `--out-json`, `--self-test` |
 
 ---
 
-## Verified 11-Entry Bilateral Registry (Release `v1.3`)
+## Verified 18-Entry Proven Registry (`records/verified_registry_v2_0.json`)
 
-Every pair below satisfies Theorem 3.1 (`+1`) or Theorem 3.2 (`-1`) and passes `verify_certificate_standalone.py` in `< 1 s`:
+Every record below is **100% deterministically proven** inside its cubic band (sorted by decimal digits):
 
-| Mode | $`a`$ | $`b`$ | $`a - b`$ | Bits | Digits | Cert $`(w_N, w_R)`$ / $`(P_N, P_R)`$ | SHA-256 Receipt (Prefix) |
-| :---: | ---: | ---: | ---: | ---: | ---: | :---: | :--- |
-| **`-1`** | **3707** | **1338** | **2369** | **3,708** | **1,117** | **`(8, 3)`** | `9bb13f97ecdb345e...` |
-| **`+1`** | **2647** | **910** | **1737** | **2,648** | **797** | **`(5, 3)`** | `ea79ae12c5c50374...` |
-| `-1` | 2176 | 761 | 1415 | 2,177 | 656 | `(12, 3)` | `950df28546b93dd7...` |
-| `+1` | 2105 | 815 | 1290 | 2,106 | 634 | `(3, 5)` | `e38f076f13738fdf...` |
-| `+1` | 1233 | 583 | 650 | 1,234 | 372 | `(3, 5)` | `454f658d52d6aefe...` |
-| `+1` | 1123 | 514 | 609 | 1,124 | 339 | `(5, 3)` | `37cd2ddf856fb095...` |
-| `-1` | 755 | 327 | 428 | 756 | 228 | `(1, 9)` | `9317070de105da7a...` |
-| `-1` | 463 | 170 | 293 | 464 | 140 | `(7, 3)` | `ff163c6bc77a7eb2...` |
-| `-1` | 390 | 151 | 239 | 391 | 118 | `(7, 5)` | `03dc2979c662e3c1...` |
-| `-1` | 19 | 9 | 10 | 20 | 7 | `(1, 5)` | `8ddf70bf1b43a46b...` |
-| `+1` | 19 | 9 | 10 | 20 | 6 | `(3, 5)` | `595e4ecf75f77147...` |
+| Mode | Key Params | Bits | Digits | Cert / Wits | Proof Method | SHA-256 Prefix |
+| :---: | :--- | ---: | ---: | :---: | :--- | :--- |
+| **`goldbach-2k`** | **`k=6665, a=6581, b=2724`** | **6,665** | **2,007** | **`(7, 1)`** | Pock. + Morr. + $`4D+1 \ne \square`$ | `312d7ade824ed91c...` |
+| **`antisense+`** | **`a=5139, b=2161`** | **5,140** | **1,547** | **`(3, 5)`** | Pocklington + Riesel LLR | `67d88d2a41d61094...` |
+| **`cc2` ($`L=2`$)** | **`a=4293, b=1590`** | **4,294** | **1,293** | **`[5, 5]`** | Bilateral Pocklington chain | `b411482c5c240042...` |
+| **`cc1` ($`L=2`$, SG)** | **`a=4288, b=1463`** | **4,289** | **1,292** | **`[1, 1]`** | Bilateral Morrison chain | `876a27dc381a5528...` |
+| **`-1`** | **`a=3707, b=1338`** | **3,708** | **1,117** | **`(8, 3)`** | Riesel LLR + Morrison | `9bb13f97ecdb345e...` |
+| **`twin-`** | **`a=3445, b=1596`** | **3,446** | **1,038** | **`(1, 19)`** | Morrison + Pocklington | `3f9032ad147439cb...` |
+| **`goldbach-2k`** | **`k=3345, a=2426, b=1151`** | **3,345** | **1,007** | **`(5, 3)`** | Pock. + Morr. + $`4D+1 \ne \square`$ | `e389d014f13ea165...` |
+| **`+1`** | **`a=2647, b=910`** | **2,648** | **797** | **`(5, 3)`** | Proth + Pocklington | `ea79ae12c5c50374...` |
+| `-1` | `a=2176, b=761` | 2,177 | 656 | `(12, 3)` | Riesel LLR + Morrison | `950df28546b93dd7...` |
+| `+1` | `a=2105, b=815` | 2,106 | 634 | `(3, 5)` | Proth + Pocklington | `e38f076f13738fdf...` |
+| `+1` | `a=1233, b=583` | 1,234 | 372 | `(3, 5)` | Proth + Pocklington | `454f658d52d6aefe...` |
+| `+1` | `a=1123, b=514` | 1,124 | 339 | `(5, 3)` | Proth + Pocklington | `37cd2ddf856fb095...` |
+| `-1` | `a=755, b=327` | 756 | 228 | `(1, 9)` | Riesel LLR + Morrison | `9317070de105da7a...` |
+| `-1` | `a=463, b=170` | 464 | 140 | `(7, 3)` | Riesel LLR + Morrison | `ff163c6bc77a7eb2...` |
+| `-1` | `a=390, b=151` | 391 | 118 | `(7, 5)` | Riesel LLR + Morrison | `03dc2979c662e3c1...` |
+| `goldbach-2k` | `k=142, a=141, b=51` | 142 | 43 | `(3, 1)` | Pock. + Morr. + $`4D+1 \ne \square`$ | `8caca5cf9720ce0e...` |
+| `-1` ($`V_4`$) | `a=19, b=9` | 20 | 7 | `(1, 5)` | Riesel LLR + Morrison | `8ddf70bf1b43a46b...` |
+| `+1` ($`V_4`$) | `a=19, b=9` | 20 | 6 | `(3, 5)` | Proth + Pocklington | `595e4ecf75f77147...` |
 
 <details>
-<summary><b>Click to expand full 64-character SHA-256 provenance ledger (all 11 certificates + 3 bundled scan receipts)</b></summary>
-
-Canonical certificate hash string: `KLEIN_V4_MIRROR_V2|{mode}|{a}|{b}|{w_N}|{w_R}`
+<summary><b>Click to expand full 64-character SHA-256 provenance ledger (all 18 proven records)</b></summary>
 
 ```text
--1 | (3707, 1338, 8, 3)  [1,117d] : 9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3
-+1 | (2647,  910, 5, 3)  [  797d] : ea79ae12c5c50374a29533d5564065bdd321131f40078b2990cb2de5f64daa56
--1 | (2176,  761, 12, 3) [  656d] : 950df28546b93dd7f7fc557c45566681809bfaae53fa7e267a0874ac890f3754
-+1 | (2105,  815, 3, 5)  [  634d] : e38f076f13738fdfe6fe535f316d6f6f6c2f006d5fd724cce98725cf9ece4037
-+1 | (1233,  583, 3, 5)  [  372d] : 454f658d52d6aefe58786266aa6262756e1b89cb55138aa583999bdcc7214be4
-+1 | (1123,  514, 5, 3)  [  339d] : 37cd2ddf856fb09545c9940e3f6fb260994923287271d53dafb00cc809c0d0a1
--1 | ( 755,  327, 1, 9)  [  228d] : 9317070de105da7a1b3cccea9fc275710c4727b889b41643fb70beeea0c3c112
--1 | ( 463,  170, 7, 3)  [  140d] : ff163c6bc77a7eb200040a2eb097ca4b4f2fd8a9dd5233edf610f4d291cd57e1
--1 | ( 390,  151, 7, 5)  [  118d] : 03dc2979c662e3c1fcfac698a07d7e49e828d2da6cdaa9e7e7d5c32f19deab0c
--1 | (  19,    9, 1, 5)  [20b V4] : 8ddf70bf1b43a46bfab136378dc2f0455fcd181e8c7b9e0d396fc53febfbdb71
-+1 | (  19,    9, 3, 5)  [20b V4] : 595e4ecf75f77147110fb6a1fbb4adbc7b684451e14462bc2fc919f2dfb78c51
-
-minus_cert_4097_6500.json         : 6ad2c4f9c1e9073b0a825c19dcd7a2856ffede815851cbc90dd098252a6cdba6
-plus_cert_4097_6000.json          : a4b8b987bf7de9b9bae58b678556a8c85b7f594a7b1254549d716be0c61d7f24
-plus_cert_2106_2999.json          : 5471a3d78f3e619c35c7c33ff0d8ff82d4a84bcf6a931b0b9d46c67fe2582a3a
+goldbach-2k | (6665, 6581, 2724, 7, 1)  [2,007d] : 312d7ade824ed91cbecbbc930d24675088f781187423902cce1969b7f642329b
+antisense+  | (5139, 2161, 3, 5)        [1,547d] : 67d88d2a41d6109463a0e398619de9c72b81874700c9a921422e8ca8a6171ea9
+cc2 (L=2)   | (4293, 1590, [5, 5])      [1,293d] : b411482c5c240042f92c85f871d5a44b6f8b056f91c7a291d626f19f42d2f350
+cc1 (L=2)   | (4288, 1463, [1, 1])      [1,292d] : 876a27dc381a5528e5066f852b29f554875d5b234ace939c5b4afaf3ee9a24d1
+-1          | (3707, 1338, 8, 3)        [1,117d] : 9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3
+twin-       | (3445, 1596, 1, 19)       [1,038d] : 3f9032ad147439cb1c71d49d82dda4300c4dae1b62e0107755ff5abc475714f7
+goldbach-2k | (3345, 2426, 1151, 5, 3)  [1,007d] : e389d014f13ea165e078dbc4582c7af80022308a66587c0b60830664719e0a08
++1          | (2647,  910, 5, 3)        [  797d] : ea79ae12c5c50374a29533d5564065bdd321131f40078b2990cb2de5f64daa56
+-1          | (2176,  761, 12, 3)       [  656d] : 950df28546b93dd7f7fc557c45566681809bfaae53fa7e267a0874ac890f3754
++1          | (2105,  815, 3, 5)        [  634d] : e38f076f13738fdfe6fe535f316d6f6f6c2f006d5fd724cce98725cf9ece4037
++1          | (1233,  583, 3, 5)        [  372d] : 454f658d52d6aefe58786266aa6262756e1b89cb55138aa583999bdcc7214be4
++1          | (1123,  514, 5, 3)        [  339d] : 37cd2ddf856fb09545c9940e3f6fb260994923287271d53dafb00cc809c0d0a1
+-1          | ( 755,  327, 1, 9)        [  228d] : 9317070de105da7a1b3cccea9fc275710c4727b889b41643fb70beeea0c3c112
+-1          | ( 463,  170, 7, 3)        [  140d] : ff163c6bc77a7eb200040a2eb097ca4b4f2fd8a9dd5233edf610f4d291cd57e1
+-1          | ( 390,  151, 7, 5)        [  118d] : 03dc2979c662e3c1fcfac698a07d7e49e828d2da6cdaa9e7e7d5c32f19deab0c
+goldbach-2k | ( 142,  141, 51, 3, 1)    [   43d] : 8caca5cf9720ce0e33edfb0d44c60c2b0449033465202453e90b4b8e2d7c5228
+-1 (V4)     | (  19,    9, 1, 5)        [20b V4] : 8ddf70bf1b43a46bfab136378dc2f0455fcd181e8c7b9e0d396fc53febfbdb71
++1 (V4)     | (  19,    9, 3, 5)        [20b V4] : 595e4ecf75f77147110fb6a1fbb4adbc7b684451e14462bc2fc919f2dfb78c51
 ```
 
 </details>
 
 ---
 
-## Exhaustive Scan Certificates & Open Distributed Hunt
+## Exhaustive Scan Certificates, 1D Ray Ceilings & Open Hunt
 
-### Completed Exhaustive Blocks
+### 1. Signed `v5.2.1` Scan Certificates (`records/scan_certs/`) & Legacy `v1.3` Ceilings
 
-| Certificate / Sector | Mode | Range $`a`$ | Floors (DeadFW) | Live Cands | Survivors | Hits | SHA-256 Prefix |
-| :--- | :---: | :---: | ---: | ---: | ---: | :---: | :--- |
-| `v4_cert_10000.json` | `v4` | `20–10000` | 9,981 (6,100) | 9,719,964 | 5,172 | 0 | `0d855c28c2667f9a` |
-| [`minus_cert_4097_6500.json`](minus_cert_4097_6500.json) | `-1` | `4097–6500` | 2,404 (0) | 2,121,129 | 40,360 | 0 | `6ad2c4f9c1e9073b` |
-| [`plus_cert_4097_6000.json`](plus_cert_4097_6000.json) | `+1` | `4097–6000` | 1,904 (476) | 1,201,424 | 16,407 | 0 | `a4b8b987bf7de9b9` |
-| [`plus_cert_2106_2999.json`](plus_cert_2106_2999.json) | `+1` | `2106–2999` | 894 (223) | 285,473 | 4,490 | 1 | `5471a3d78f3e619c` |
-| `P-01` (`v2.1` archive) | `+1` | `3000–4096` | 1,097 (—) | 648,601 | 10,581 | 0 | *logged* |
-| `M-01` (`v2.1` archive) | `-1` | `2113–4096` | 1,984 (—) | 1,025,067 | 30,870 | 2 | *logged* |
+All **17** new `v5.2.1-OMNI-HARDENED` scan certificates plus the 1D ray certificate are archived in [`records/scan_certs/`](records/scan_certs/) (indexed in `MASTER_SCAN_CERTS_SUMMARY.json`), alongside **3** legacy `v1.3` exhaustive ceiling files preserved in the repository root (and archived in [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0)):
 
-### Open Sectors (see [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md))
+| Certificate / Sector | Mode | Range | Exhaustive? | Live Cands | Survivors | Hits | SHA-256 Prefix |
+| :--- | :---: | :---: | :---: | ---: | ---: | ---: | :--- |
+| [`minus_cert_4097_6500.json`](minus_cert_4097_6500.json) *(root, v1.3)* | `-1` | `4097–6500` | Yes | 2,121,129 | 40,360 | 0 | `6ad2c4f9c1e9073b` |
+| [`w3_M01_minus_2113_4096_scan_cert.json`](records/scan_certs/w3_M01_minus_2113_4096_scan_cert.json) | `-1` | `2113–4096` | Yes | 1,025,067 | 22,794 | 2 | `57a19e595e989c16` |
+| [`plus_cert_4097_6000.json`](plus_cert_4097_6000.json) *(root, v1.3)* | `+1` | `4097–6000` | Yes | 1,201,424 | 16,407 | 0 | `a4b8b987bf7de9b9` |
+| [`w3_P01_plus_3000_4096_scan_cert.json`](records/scan_certs/w3_P01_plus_3000_4096_scan_cert.json) | `+1` | `3000–4096` | Yes | 486,076 | 7,890 | 0 | `f2d8c0087b7b0ed6` |
+| [`plus_cert_2106_2999.json`](plus_cert_2106_2999.json) *(root, v1.3)* | `+1` | `2106–2999` | Yes | 285,473 | 4,490 | 1 | `5471a3d78f3e619c` |
+| `V4-01` *(logged v1.3 receipt¹)* | `v4` | `20–10000` | Yes | 9,719,964 | 5,172 | 0 | `0d855c28c2667f9a` |
+| [`w1_g2k_full_4_150_scan_cert.json`](records/scan_certs/w1_g2k_full_4_150_scan_cert.json) | `g2k` (full) | `4–150` | Yes | 344,591 | 2,746 | 631 | `21ef489255244d55` |
+| [`goldbach-2k_3322_3350_scan_cert.json`](records/scan_certs/goldbach-2k_3322_3350_scan_cert.json) | `goldbach-2k` | `3322–3350` | Hit | 1,242,947 | 9,088 | 1 | `e8cb3d36957e70ec` |
+| [`w4_g2k_2000d_6645_6665_scan_cert.json`](records/scan_certs/w4_g2k_2000d_6645_6665_scan_cert.json) | `goldbach-2k` | `6645–6665` | Hit | 1,233,210 | 352 | 1 | `bbadeb5adb476864` |
+| [`w2_antisense_p_1000d_scan_cert.json`](records/scan_certs/w2_antisense_p_1000d_scan_cert.json) | `antisense+` | `3322–5500` | Hit | 339,712 | 3,308 | 1 | `a3d0dfe45a9bc8fb` |
+| [`w2_antisense_m_1000d_scan_cert.json`](records/scan_certs/w2_antisense_m_1000d_scan_cert.json) | `antisense-` | `3322–5500` | Yes | 1,600,294 | 16,617 | 0 | `aaae9981748866da` |
+| [`w2_goldbach_1000d_scan_cert.json`](records/scan_certs/w2_goldbach_1000d_scan_cert.json) | `goldbach` | `3322–5000` | Yes | 3,200,840 | 29,306 | 0 | `c733e7e41ca6c448` |
+| [`w2_twin_minus_1000d_scan_cert.json`](records/scan_certs/w2_twin_minus_1000d_scan_cert.json) | `twin-` | `3322–5500` | Hit | 1,562,880 | 15,130 | 1 | `9c2b60cbd89b5689` |
+| [`w2_twin_plus_1000d_scan_cert.json`](records/scan_certs/w2_twin_plus_1000d_scan_cert.json) | `twin+` | `3322–5500` | Yes | 1,333,126 | 7,086 | 0 | `a97fcf0ac306e1ae` |
+| [`w2_cc1_sg_1000d_scan_cert.json`](records/scan_certs/w2_cc1_sg_1000d_scan_cert.json) | `cc1` ($`L=2`$) | `3322–5500` | Hit | 990,027 | 10,663 | 1 | `1ee60023ce56013a` |
+| [`w2_cc2_sg_1000d_scan_cert.json`](records/scan_certs/w2_cc2_sg_1000d_scan_cert.json) | `cc2` ($`L=2`$) | `3322–5500` | Hit | 660,863 | 4,477 | 1 | `50f07909b5f1d10b` |
+| [`w3_twin_v4_4_5000_scan_cert.json`](records/scan_certs/w3_twin_v4_4_5000_scan_cert.json) | `twin-v4` | `4–5000` | Yes | 1,730,976 | 322 | 0 | `a7068dbf48d39c0d` |
+| [`w3_bitwin_L2_4_5000_scan_cert.json`](records/scan_certs/w3_bitwin_L2_4_5000_scan_cert.json) | `bitwin` ($`L=2`$) | `4–5000` | Yes | 2,077,504 | 579 | 0 | `8a5dd9a43eaba36b` |
+| [`w3_sg_mirror_4_4000_scan_cert.json`](records/scan_certs/w3_sg_mirror_4_4000_scan_cert.json) | `sg-mirror` | `4–4000` | Yes | 997,002 | 2,874 | 0 | `bcf65f27668896f4` |
+| [`w3_cc1_L3_4_3000_scan_cert.json`](records/scan_certs/w3_cc1_L3_4_3000_scan_cert.json) | `cc1` ($`L=3`$) | `4–3000` | Yes | 745,008 | 1,416 | 0 | `b72e30524e520cb2` |
+| [`w3_cc2_L3_4_3000_scan_cert.json`](records/scan_certs/w3_cc2_L3_4_3000_scan_cert.json) | `cc2` ($`L=3`$) | `4–3000` | Yes | 497,753 | 168 | 0 | `17c1eaa50cb11aa2` |
 
-* **`M-03`** (`Mode -1`, $`a \in [6501, 8000]`$) — Target: first **2,000+ digit** bilaterally proven binary mirror prime!
-* **`M-04`** (`Mode -1`, $`a \in [8001, 10000]`$) — 2,409–3,011 digits.
-* **`M-05`** (`Mode -1`, $`a \in [10001, 12000]`$) — 3,011–3,613 digits (contains #1 super-shielded floor $`a = 11519`$, 6.47× boost).
-* **`P-04`** (`Mode +1`, $`a \in [6001, 8500]`$) — Target: first **1,800+ digit** Mode `+1` bilateral record.
-* **`V4-02`** (`Mode v4`, $`a \in [10001, 15000]`$) — Extend Klein $`V_4`$ quartet uniqueness beyond 3,011 digits.
+> ¹ *Note on `V4-01`:* The original `v1.3` JSON file `v4_cert_10000.json` (digest `0d855c28c2667f9a`, logged in [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0)) is not bundled in `main`; anyone can independently reproduce and re-sign the exhaustive $`a \in [20, 10000]`$ `v4` proof in ~10 minutes via `python3 bilateral_mirror_hunter_v5_2_1_omni.py --mode v4 --a-start 10000 --a-end 20 --max-hits 0 --scan-cert v4_cert_10000.json`.
 
-### How to Contribute a Discovery or Scan Certificate (4 Steps)
+### 2. Exhaustive 1D Near-Palindrome Ray Certification (`> 9,032 Digits`)
 
-1. Pick an open sector in [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) and run `bilateral_mirror_hunter_v4_1_apex.py` (locally or in Colab) with `--resume` and `--scan-cert`.
-2. Independently verify any hit with `python3 verify_certificate_standalone.py <mode> <a> <b> <w_N> <w_R>`.
-3. Add your `*_hits.json` and `*_scan_cert.json` and update `SECTOR_REGISTRY.md` / `records/`.
-4. Open a Pull Request — every 4-integer certificate and SHA-256 scan receipt is verified deterministically without any central trust server.
+Archived in [`records/scan_certs/w3_near_palindrome_rays_15000.json`](records/scan_certs/w3_near_palindrome_rays_15000.json) ($`a = 2b + \delta`$, $`b \in [1, 15{,}000]`$, $`S = 2 \times 10^6`$):
+
+| Ray | Max Bits | Survivors | Hits | All Proven $`(a, b)`$ Pairs | HL Tail ($`b \gt 15\mathrm{k}`$) | SHA-256 Prefix |
+| :--- | ---: | ---: | ---: | :--- | ---: | :--- |
+| `+1`, $`\delta = 1`$ | 30,002 | 259 | 4 | `(3,1), (5,2), (11,5), (19,9)` | $`2.24 \times 10^{-4}`$ | `a7fd84e5c51e8de4...` |
+| `-1`, $`\delta = 1`$ | 30,002 | 441 | 3 | `(3,1), (17,8), (19,9)` | $`6.92 \times 10^{-4}`$ | `7b3134daa24f7fcb...` |
+| `-1`, $`\delta = 2`$ | 30,003 | 290 | 2 | `(4,1), (8,3)` | $`4.18 \times 10^{-4}`$ | `66e3d736d00ab791...` |
+| `+1`, $`\delta = 2`$ | $`\infty`$ | 0 | 0 | *Algebraically dead for all $`b \ge 1`$* | `0` | *Theorem 4.1* |
+
+### 3. Open Frontier Sectors & How to Contribute
+
+See [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) for the live board (`M-03`, `M-04`, `M-05`, `P-03`, `G2K-3K`, `GB-02`, `TP-02`, `AM-02`, `V4-02`, `RAY-02`):
+1. Claim an open sector and run `bilateral_mirror_hunter_v5_2_1_omni.py` (or `near_palindrome_ray_hunter.py`) with `--resume --scan-cert`.
+2. Independently verify any hit via `verify_omni_standalone.py`.
+3. Add your `*_hits.json` and `*_scan_cert.json` under `records/scan_certs/` and update `SECTOR_REGISTRY.md`.
+4. Open a Pull Request — every certificate and SHA-256 receipt is verified deterministically with zero central trust server.
 
 ---
 
 ## Epistemic Standards & Anti-Overclaim Firewall
 
-* **Zero-RNG AST Firewall:** `bilateral_mirror_hunter_v4_1_apex.py` statically audits its own AST (`Import`, `ImportFrom`, `Attribute`, `Call`) on every `--self-test` and automatically at the start of every search run to guarantee bit-for-bit determinism.
-* **Zero-Dependency Verification:** Every record is independently verifiable with `verify_certificate_standalone.py` using only the Python 3 standard library.
-* **Strict Level-A Separation:** All theorems, propositions, certificates, and exhaustive ceilings are strictly proven and explicitly separated from open conjectures (neither infinitude of bilateral mirror pairs nor finiteness of Klein $`V_4`$ quartets beyond $`(19, 9)`$ is proved by finite covering systems; $`1.676\%`$ of $`V_4`$ cells survive modulo $`2520`$).
+* **Level A (Proven Algebraically / Deterministically Certified):** All 11 theorems and propositions in the monograph, all 18 primality certificates, and all signed SHA-256 scan/ray receipts.
+* **Level B (Finite-Modulus Census / Heuristic Score):** Finite torus survival tables up to $`M = 2520`$, truncated local singular-series resonant rankings (`--list-resonant`), and Hardy–Littlewood density constants (including whether Mode `-1` has 0% dead floors globally).
+* **Level O (Open Problems / Explicitly Refuted Hypotheses):** Infinitude of mirror pairs, twins, or Cunningham chains; finiteness of $`V_4`$ quartets beyond $`(19, 9)`$; and the classical Goldbach conjecture for arbitrary even $`2n`$ (indeed, Theorem 5.2 proves that weight-3 carry-free Goldbach on $`2^k`$ **fails unconditionally** on all $`k = 2^m \ge 8`$ and on 25 values of $`k \in [4, 150]`$).
 
 ---
 
@@ -331,35 +389,41 @@ plus_cert_2106_2999.json          : 5471a3d78f3e619c35c7c33ff0d8ff82d4a84bcf6a93
 
 ```text
 klein-v4-mirror-primes/
-├── bilateral_mirror_hunter_v4_1_apex.py                 # Zero-RNG C99/GMP search engine (v4.1-APEX-LIVE)
-├── verify_certificate_standalone.py                     # Zero-dependency pure-Python 3 certificate verifier
-├── Klein_V4_World_Hunt.ipynb                            # 1-click Google Colab distributed hunt notebook
-├── Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.pdf    # Full 17-page monograph (Release v1.3)
-├── Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.tex    # Complete reproducible LaTeX source
-├── SECTOR_REGISTRY.md                                   # Open distributed hunt sector board
-├── records/                                             # Verified certificate registry & provenance archives
-├── minus_cert_4097_6500.json                            # Signed exhaustive Mode -1 ceiling receipt (a <= 6500)
-├── plus_cert_4097_6000.json                             # Signed exhaustive Mode +1 ceiling receipt (a <= 6000)
-├── plus_cert_2106_2999.json                             # Signed Mode +1 discovery block receipt (2647, 910)
-├── README.md                                            # Project documentation & record hunt guide
-└── LICENSE                                              # MIT License
+├── bilateral_mirror_hunter_v5_2_1_omni.py       # 14-mode Zero-RNG C99/GMP engine (v5.2.1-OMNI-HARDENED)
+├── near_palindrome_ray_hunter.py                # 1D Quadratic-BSGS near-palindrome ray engine (v1.3)
+├── verify_omni_standalone.py                    # Zero-dependency pure-Python 3 verifier (10/10 self-tests)
+├── Klein_V4_Omni_World_Hunt.ipynb               # 1-click Google Colab 14-mode distributed hunt notebook
+├── Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf     # Full 15-page monograph (Release v2.0-OMNI)
+├── Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex     # Complete reproducible LaTeX source
+├── SECTOR_REGISTRY.md                           # Live global distributed hunt sector board
+├── records/
+│   ├── verified_registry_v2_0.json              # 18-entry 100% proven JSON provenance ledger
+│   └── scan_certs/                              # 17 signed v5.2.1 scan certs, 1D ray cert, 41/41 logs & census
+├── minus_cert_4097_6500.json                    # Legacy v1.3 exhaustive Mode -1 ceiling (a <= 6500)
+├── plus_cert_4097_6000.json                     # Legacy v1.3 exhaustive Mode +1 ceiling (a <= 6000)
+├── plus_cert_2106_2999.json                     # Legacy v1.3 Mode +1 discovery block (2647, 910)
+├── .github/workflows/verify_pr.yml              # Automated Zero-RNG CI verification workflow
+├── README.md                                    # Project documentation & frontier hunt guide
+└── LICENSE                                      # MIT License
 ```
+
+*(Legacy `v1.3` / `v4.1-APEX-LIVE` codebase and 17-page v1.3 monograph remain archived at [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0).)*
 
 ---
 
 ## Citation
 
-If you use the theorems, certificates, or C99/GMP verification suite in your research, please cite:
+If you use the theorems, certificates, or Zero-RNG C99/GMP verification suite in your research, please cite:
 
 ```bibtex
-@misc{logvinovich_perez_2026_klein_v4_mirror_primes,
+@misc{logvinovich_perez_2026_klein_v4_omni,
   author       = {Logvinovich, Victor and Perez, Jean-Claude},
-  title        = {Bilateral Klein $V_4$ Binary Mirror Primes: Deterministic 4-Integer Certificates, Covering-System Dead-Floor Theorems, and Exhaustive Verification of the $(19, 9)$ Quartet to $2^{10001}$},
+  title        = {Bilateral Klein $V_4$ Sparse Binary Prime Architectures: Cubic-Band Primality Certificates, Six Covering-System Dead-Floor Theorems, 2-Adic Shielding Obstructions, and Carry-Free Goldbach Decompositions up to 2,007 Decimal Digits},
   year         = {2026},
   month        = {dec},
-  version      = {v1.3},
+  version      = {v2.0-OMNI},
   publisher    = {GitHub / Zenodo},
-  url          = {https://github.com/Dr-Logvinovich/klein-v4-mirror-primes}
+  url          = {[https://github.com/Dr-Logvinovich/klein-v4-mirror-primes](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes)}
 }
 ```
 
