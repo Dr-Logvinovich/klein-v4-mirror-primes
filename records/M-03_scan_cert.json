@@ -1,0 +1,39 @@
+{
+  "author": "Axon (@yungsaiyan), Quantos Generations",
+  "engine": "Quantos independent C++17/GMP search",
+  "mode": "-1",
+  "a_start": 6501,
+  "a_end": 8000,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 5000000,
+  "exhaustive_completed": true,
+  "floors_scanned": 1500,
+  "floors_eliminated_by_covering_theorems": 0,
+  "live_candidates_sieved": 1811500,
+  "survivors_tested": 30190,
+  "excluded_by_trial_division": 1781310,
+  "failed_euler_N": 30025,
+  "failed_euler_R": 164,
+  "hits_count": 1,
+  "hits": [
+    {
+      "author": "Axon (@yungsaiyan), Quantos Generations",
+      "engine": "Quantos independent C++17/GMP search",
+      "mode": "-1",
+      "a": 7783,
+      "b": 2673,
+      "a_minus_b": 5110,
+      "bits": 7784,
+      "decimal_digits": 2344,
+      "witness_N": 1,
+      "witness_R": 5,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+      "sha256_cert": "10347abe0281a4f5dac576600874d5a1648e8025da46fe50c6e3ce3fa2be1ce6",
+      "verify_sec": 6.06
+    }
+  ],
+  "elapsed_sec": 415.03,
+  "survivor_ledger_sha256": "6b5f33e1706b3b2b291367132d107afd04b096f4dc715e58e5171276e403a3e3",
+  "sha256_scan_certificate": "f7a09bc179b03b58ce13330f5fe4894e876cf69f16622d252758d9f738d69a58"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Axon (@yungsaiyan), Quantos Generations",
+    "engine": "Quantos independent C++17/GMP search",
+    "mode": "+1",
+    "a": 6813,
+    "b": 2606,
+    "a_minus_b": 4207,
+    "bits": 6814,
+    "decimal_digits": 2051,
+    "witness_N": 5,
+    "witness_R": 3,
+    "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Proth + Bilateral Pocklington)",
+    "sha256_cert": "05f5bc07529f038235635c4c0d13007538c3df6bc2c1e789be5a3560d832ab3c",
+    "verify_sec": 0.5073
+  }
+]

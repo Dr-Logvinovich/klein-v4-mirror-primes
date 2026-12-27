@@ -12,7 +12,7 @@ Every sector below can be run in Google Colab (`Klein_V4_World_Hunt.ipynb`) or o
 | :---: | :---: | :---: | :--- | :--- |
 | `M-01` | `4096 -> 2113` | 636–1,234 | **COMPLETE** | **V. Logvinovich & J.-C. Perez** — Hits: `(3707, 1338)` [1,117d], `(2176, 761)` [656d] |
 | `M-02` | `6500 -> 4097` | 1,234–1,957 | `OPEN` | ~28 min on 2-core Colab (`λ ≈ 1.08`, 66% chance of ≥1 hit) |
-| `M-03` | `8000 -> 6501` | 1,957–2,409 | `OPEN` | Target: First 2,000+ digit bilaterally proven binary emirp |
+| `M-03` | `8000 -> 6501` | 1,957–2,409 | **SUBMITTED** | **Axon (@yungsaiyan), Quantos Generations** · [(7783, 2673)](records/M-03_hits.json) · 2,344 digits · [scan](records/M-03_scan_cert.json) |
 | `M-04` | `10000 -> 8001` | 2,409–3,011 | `OPEN` | Target: 2,500–3,000 digits |
 | `M-05` | `12000 -> 10001` | 3,011–3,613 | `OPEN` | Includes super-shielded resonant floor `a = 11519` (`HL Boost = 18.97`) |
 | `M-06` | `15000 -> 12001` | 3,613–4,516 | `OPEN` | Multi-core workstation / Colab Pro High-RAM |
@@ -26,7 +26,7 @@ Every sector below can be run in Google Colab (`Klein_V4_World_Hunt.ipynb`) or o
 | `P-01` | `4096 -> 3000` | 904–1,234 | **COMPLETE** | **V. Logvinovich & J.-C. Perez** — 0 hits (`648,601` cands verified) |
 | `P-02` | `2999 -> 2106` | 634–903 | `OPEN` | **< 1 min on Colab** — completes full `+1` catalog up to `a = 4096` |
 | `P-03` | `6000 -> 4097` | 1,234–1,806 | `OPEN` | **~9 min on 2-core Colab** (`λ ≈ 0.89`, first 1,200+ digit `+1` record!) |
-| `P-04` | `8500 -> 6001` | 1,807–2,559 | `OPEN` | Target: 2,000+ digit Hamming-weight-3 bilateral mirror pair |
+| `P-04` | `8500 -> 6001` | 1,807–2,559 | **SUBMITTED** | **Axon (@yungsaiyan), Quantos Generations** · [(6813, 2606)](records/P-04_hits.json) · 2,051 digits · [scan](records/P-04_scan_cert.json) |
 | `P-05` | `12000 -> 8501` | 2,559–3,613 | `OPEN` | Target: 3,000+ digit Hamming-weight-3 bilateral mirror pair |
 
 ---

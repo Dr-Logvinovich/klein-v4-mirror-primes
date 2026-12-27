@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Axon (@yungsaiyan), Quantos Generations",
+    "engine": "Quantos independent C++17/GMP search",
+    "mode": "-1",
+    "a": 7783,
+    "b": 2673,
+    "a_minus_b": 5110,
+    "bits": 7784,
+    "decimal_digits": 2344,
+    "witness_N": 1,
+    "witness_R": 5,
+    "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+    "sha256_cert": "10347abe0281a4f5dac576600874d5a1648e8025da46fe50c6e3ce3fa2be1ce6",
+    "verify_sec": 6.06
+  }
+]
