@@ -1,0 +1,39 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v5.2.1-OMNI-HARDENED",
+  "config_fingerprint": "1d0d45872bfc5da055e2a6bcb9183ef9bb11bb0c81284ee8a5f3d0f880de98c4",
+  "mode": "goldbach-2k",
+  "chain_len": 2,
+  "a_start": 6665,
+  "a_end": 6645,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 2000000,
+  "exhaustive_completed": false,
+  "floors_scanned": 0,
+  "floors_eliminated_by_covering_theorems": 0,
+  "live_candidates_sieved": 1233210,
+  "survivors_tested": 352,
+  "hits_count": 1,
+  "hits": [
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v5.2.1-OMNI-HARDENED",
+      "mode": "goldbach-2k",
+      "k": 6665,
+      "a": 6581,
+      "b": 2724,
+      "bits": 6665,
+      "digits_p": 1982,
+      "digits_q": 2007,
+      "decimal_digits": 2007,
+      "witness_p": 7,
+      "witness_q": 1,
+      "proof_status": "100% DETERMINISTIC CARRY-FREE GOLDBACH 2^k PROVEN (Pocklington + Morrison Q=-1 + 4D+1!=sq)",
+      "sha256_cert": "312d7ade824ed91cbecbbc930d24675088f781187423902cce1969b7f642329b",
+      "verify_sec": 0.7313
+    }
+  ],
+  "elapsed_sec": 34.3,
+  "sha256_scan_certificate": "bbadeb5adb47686450717bd20aeea77561b5e79734934e8eac55d2b20bfa772a"
+}

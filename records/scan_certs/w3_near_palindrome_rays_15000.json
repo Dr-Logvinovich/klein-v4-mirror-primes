@@ -1,0 +1,170 @@
+[
+  {
+    "engine": "NEAR-PALINDROME-RAY-v1.3",
+    "mode": "+1",
+    "delta": 1,
+    "b_min": 1,
+    "b_max": 15000,
+    "a_max": 30001,
+    "sieve_limit": 2000000,
+    "survivors_tested": 259,
+    "hits_count": 4,
+    "hits": [
+      {
+        "mode": "+1",
+        "delta": 1,
+        "a": 3,
+        "b": 1,
+        "a_minus_b": 2,
+        "bits": 4,
+        "decimal_digits": 2,
+        "witness_N": 2,
+        "witness_R": 2,
+        "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Proth + Bilateral Pocklington)",
+        "sha256_cert": "66f026bc5ebf67d0cfad00bf72a9fe20b132d5abbf0313fd2f50317e42ce6b2b"
+      },
+      {
+        "mode": "+1",
+        "delta": 1,
+        "a": 5,
+        "b": 2,
+        "a_minus_b": 3,
+        "bits": 6,
+        "decimal_digits": 2,
+        "witness_N": 2,
+        "witness_R": 3,
+        "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Proth + Bilateral Pocklington)",
+        "sha256_cert": "f37989665d9bb22b6317b5d23fa7c7691a7d4f12f03b4e8b4f45a48e46c588c7"
+      },
+      {
+        "mode": "+1",
+        "delta": 1,
+        "a": 11,
+        "b": 5,
+        "a_minus_b": 6,
+        "bits": 12,
+        "decimal_digits": 4,
+        "witness_N": 3,
+        "witness_R": 5,
+        "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Proth + Bilateral Pocklington)",
+        "sha256_cert": "d0d2cfbe1735e1a1bc0999f1f8b4f0ba2b22a18ed9ee29d4acd8af7f51c8e06d"
+      },
+      {
+        "mode": "+1",
+        "delta": 1,
+        "a": 19,
+        "b": 9,
+        "a_minus_b": 10,
+        "bits": 20,
+        "decimal_digits": 6,
+        "witness_N": 3,
+        "witness_R": 5,
+        "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Proth + Bilateral Pocklington)",
+        "sha256_cert": "595e4ecf75f77147110fb6a1fbb4adbc7b684451e14462bc2fc919f2dfb78c51"
+      }
+    ],
+    "hl_singular_series_M2520_p5000": 1.614239,
+    "hl_expected_tail_above_b_max": 0.00022398099821006523,
+    "elapsed_sec": 268.11,
+    "sha256_ray_certificate": "a7fd84e5c51e8de41ba2ddb53431ea8bec32a31cd0ad1d74aa451f0df6c7b9c2"
+  },
+  {
+    "engine": "NEAR-PALINDROME-RAY-v1.3",
+    "mode": "-1",
+    "delta": 1,
+    "b_min": 1,
+    "b_max": 15000,
+    "a_max": 30001,
+    "sieve_limit": 2000000,
+    "survivors_tested": 441,
+    "hits_count": 3,
+    "hits": [
+      {
+        "mode": "-1",
+        "delta": 1,
+        "a": 3,
+        "b": 1,
+        "a_minus_b": 2,
+        "bits": 4,
+        "decimal_digits": 2,
+        "witness_N": -1,
+        "witness_R": -1,
+        "proof_status": "100% DETERMINISTIC PROVEN (Exact Trial Division, small b)",
+        "sha256_cert": "6f40ac949d0c34cb0358676b29fb218e850c0a254b446b396cbd8f2d5dac9600"
+      },
+      {
+        "mode": "-1",
+        "delta": 1,
+        "a": 17,
+        "b": 8,
+        "a_minus_b": 9,
+        "bits": 18,
+        "decimal_digits": 6,
+        "witness_N": 1,
+        "witness_R": 4,
+        "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+        "sha256_cert": "515c5578d308e678fd439a3a0fcfea2b0a68ed7918e6032aec3bdcb9d2702e36"
+      },
+      {
+        "mode": "-1",
+        "delta": 1,
+        "a": 19,
+        "b": 9,
+        "a_minus_b": 10,
+        "bits": 20,
+        "decimal_digits": 7,
+        "witness_N": 1,
+        "witness_R": 5,
+        "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+        "sha256_cert": "8ddf70bf1b43a46bfab136378dc2f0455fcd181e8c7b9e0d396fc53febfbdb71"
+      }
+    ],
+    "hl_singular_series_M2520_p5000": 4.985979,
+    "hl_expected_tail_above_b_max": 0.0006918211334444057,
+    "elapsed_sec": 370.53,
+    "sha256_ray_certificate": "7b3134daa24f7fcb0c5ebe80d4c0a4761c779c72f3b25ff60220f639da7e84dc"
+  },
+  {
+    "engine": "NEAR-PALINDROME-RAY-v1.3",
+    "mode": "-1",
+    "delta": 2,
+    "b_min": 1,
+    "b_max": 15000,
+    "a_max": 30002,
+    "sieve_limit": 2000000,
+    "survivors_tested": 290,
+    "hits_count": 2,
+    "hits": [
+      {
+        "mode": "-1",
+        "delta": 2,
+        "a": 4,
+        "b": 1,
+        "a_minus_b": 3,
+        "bits": 5,
+        "decimal_digits": 2,
+        "witness_N": -1,
+        "witness_R": 3,
+        "proof_status": "100% DETERMINISTIC PROVEN (Exact Trial Division, small b)",
+        "sha256_cert": "4f1a69510813a2c0adf50c5fab26ce7d539d3a5f71276d1d833b26d0050d9834"
+      },
+      {
+        "mode": "-1",
+        "delta": 2,
+        "a": 8,
+        "b": 3,
+        "a_minus_b": 5,
+        "bits": 9,
+        "decimal_digits": 3,
+        "witness_N": -1,
+        "witness_R": 11,
+        "proof_status": "100% DETERMINISTIC PROVEN (Exact Trial Division, small b)",
+        "sha256_cert": "70ab0af6f3e428861337ba7df242ca85a3ca031ed525a8ce8f64144b98f0c0ca"
+      }
+    ],
+    "hl_singular_series_M2520_p5000": 3.009053,
+    "hl_expected_tail_above_b_max": 0.00041750210425067595,
+    "elapsed_sec": 277.91,
+    "sha256_ray_certificate": "66e3d736d00ab7916d3ee8645342032fc088ab0a65cb2387732a36b3e2c08f9e"
+  }
+]

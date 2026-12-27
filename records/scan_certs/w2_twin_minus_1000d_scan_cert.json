@@ -1,0 +1,37 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v5.2.1-OMNI-HARDENED",
+  "config_fingerprint": "addfa96857b172ce7d836874a748ad2068717237bdd169afd4d3a12dac674449",
+  "mode": "twin-",
+  "chain_len": 2,
+  "a_start": 5500,
+  "a_end": 3322,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 2000000,
+  "exhaustive_completed": false,
+  "floors_scanned": 2048,
+  "floors_eliminated_by_covering_theorems": 0,
+  "live_candidates_sieved": 1562880,
+  "survivors_tested": 15130,
+  "hits_count": 1,
+  "hits": [
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v5.2.1-OMNI-HARDENED",
+      "mode": "twin-",
+      "a": 3445,
+      "b": 1596,
+      "a_minus_b": 1849,
+      "bits": 3446,
+      "decimal_digits": 1038,
+      "witness_N": 1,
+      "witness_R": 19,
+      "proof_status": "100% DETERMINISTIC BILATERAL TWIN- PROVEN (Morrison Q=-1 U- + Pocklington U+)",
+      "sha256_cert": "3f9032ad147439cb1c71d49d82dda4300c4dae1b62e0107755ff5abc475714f7",
+      "verify_sec": 0.1114
+    }
+  ],
+  "elapsed_sec": 521.15,
+  "sha256_scan_certificate": "9c2b60cbd89b56894fc26ec3f9f44fa8b69680953a015a3bfd03fc741bbc0c78"
+}

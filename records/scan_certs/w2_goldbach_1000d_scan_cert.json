@@ -1,0 +1,21 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v5.2.1-OMNI-HARDENED",
+  "config_fingerprint": "3c501df200817c3de035232c604a97f2d113f65b8cb67296647a4f60a416aa1f",
+  "mode": "goldbach",
+  "chain_len": 2,
+  "a_start": 5000,
+  "a_end": 3322,
+  "full_triangle": true,
+  "resonant_mod": 1,
+  "sieve_limit": 2000000,
+  "exhaustive_completed": true,
+  "floors_scanned": 1679,
+  "floors_eliminated_by_covering_theorems": 140,
+  "live_candidates_sieved": 3200840,
+  "survivors_tested": 29306,
+  "hits_count": 0,
+  "hits": [],
+  "elapsed_sec": 894.52,
+  "sha256_scan_certificate": "c733e7e41ca6c44858d0a88fb3c7cee388af1ee7d96b7d6e743c039a4b5addee"
+}

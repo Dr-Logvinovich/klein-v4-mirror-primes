@@ -1,0 +1,52 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v5.2.1-OMNI-HARDENED",
+  "config_fingerprint": "19213ef6683c302c1436b27bae79c50bb2c414cdf8946ac41360a5f6125c2d9e",
+  "mode": "-1",
+  "chain_len": 2,
+  "a_start": 4096,
+  "a_end": 2113,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 600000,
+  "exhaustive_completed": true,
+  "floors_scanned": 1984,
+  "floors_eliminated_by_covering_theorems": 0,
+  "live_candidates_sieved": 1025067,
+  "survivors_tested": 22794,
+  "hits_count": 2,
+  "hits": [
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v5.2.1-OMNI-HARDENED",
+      "mode": "-1",
+      "a": 3707,
+      "b": 1338,
+      "a_minus_b": 2369,
+      "bits": 3708,
+      "decimal_digits": 1117,
+      "witness_N": 8,
+      "witness_R": 3,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+      "sha256_cert": "9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3",
+      "verify_sec": 0.2706
+    },
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v5.2.1-OMNI-HARDENED",
+      "mode": "-1",
+      "a": 2176,
+      "b": 761,
+      "a_minus_b": 1415,
+      "bits": 2177,
+      "decimal_digits": 656,
+      "witness_N": 12,
+      "witness_R": 3,
+      "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)",
+      "sha256_cert": "950df28546b93dd7f7fc557c45566681809bfaae53fa7e267a0874ac890f3754",
+      "verify_sec": 0.0934
+    }
+  ],
+  "elapsed_sec": 300.99,
+  "sha256_scan_certificate": "57a19e595e989c16fb5c9a41811a38fa66f1152e175aac66f330fb496d1ffcd6"
+}

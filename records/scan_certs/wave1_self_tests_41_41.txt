@@ -1,0 +1,57 @@
+==============================================================================================
+RUNNING 23/23 ZERO-RNG & C99-OMNI SELF-TEST SUITE (v5.2.1-OMNI-HARDENED)
+Author: Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)
+==============================================================================================
+[PASS  1/23] Strict AST Zero-RNG Firewall (Import/From/Attribute/Call) verified.
+[PASS  2/23] Producer Sieve Engine: C99 OMNI Unified (-O3)
+[PASS  3/23] Dead-Floor Theorems (+1: 25% mod 4; V_4: 61.11% mod 36) PROVEN.
+[PASS  4/23] 4 NEW Dead-Floor Theorems (goldbach 8.3%, twin+ 16.7%, cc2 33.3%, sg-mirror 25%) PROVEN.
+[PASS  5/23] All 5 Bilateral +1 records up to 797-digit (2647, 910, 5, 3) PROVEN.
+[PASS  6/23] All 6 Bilateral -1 records up to 1,117-digit (3707, 1338, 8, 3) PROVEN.
+[PASS  7/23] Klein V_4 quartet (19, 9) end-to-end verified.
+[PASS  8/23] Antisense diagonals (N+,R-)/(N-,R+) & Goldbach (R++R-=3*2^a) deterministically PROVEN.
+[PASS  9/23] Sparse Twins (twin+, twin-) & Double-Twin V_4 (17,19)<->(29,31) PROVEN.
+[PASS 10/23] Sparse Cunningham 1st-Kind (Sophie Germain) & 2nd-Kind Chains (L=2,3) PROVEN.
+[PASS 11/23] Mirror Sophie Germain Triplets (N-, 2N-+1, R-) PROVEN (5 hits in a=4..29).
+[PASS 12/23] Sparse Bi-Twin Chains PROVEN (landmark (29,31)->(59,61) + 1 hits in a=4..29).
+[PASS 13/23] Bit-exact equivalence: C99 OMNI Sieve == Pure-Python across all 13 2D modes!
+[PASS 14/23] Exact Fermat-Mersenne pole duality & anti-palindrome factorizations verified.
+[PASS 15/23] 11,520-bit Stress Sieve (32 floors, p<=1,500,000): 2.63s, killed 97.81%, <5 MB RAM!
+[PASS 16/23] Backward-compatible SHA-256 flagship receipt verified (9bb13f97ecdb345e...).
+[PASS 17/23] goldbach-2k: Stern bijection, Ramanujan-Nagell guard, and 2^75/2^79 certs PROVEN.
+[PASS 18/23] Bit-exact equivalence: C99 == Pure-Python for goldbach-2k + (79,76,33) end-to-end.
+[PASS 19/23] Chain-band strict determinism (all k=0..L-1 in band) & Bug #2/#3 fixes verified.
+[PASS 20/23] Hardened AST Firewall rejects nested numpy.random, __import__, importlib.
+[PASS 21/23] Unconditional Fermat k=2^m>=8 Theorem, Theorem B mod-4 lock & 43d (142,141,51) PROVEN.
+[PASS 22/23] Self-kill fix (k=7,10), full-triangle fix (k=9: 73+439), & (u,v)!=(2,1) guard PROVEN.
+[PASS 23/23] Exhaustive goldbach-2k full-triangle brute-force match on k=4..16 (incl. 4: 11+5=16).
+----------------------------------------------------------------------------------------------
+ALL 23/23 SELF-TESTS PASSED in 3.79s | Arithmetic: gmpy2 (GMP) | Sieve: C99 OMNI Unified (-O3)
+==============================================================================================
+
+============================================================================================
+RUNNING 8/8 ZERO-RNG SELF-TEST SUITE (NEAR-PALINDROME-RAY-v1.3)
+============================================================================================
+[PASS 1/8] Strict AST Zero-RNG Firewall (Import/Call/Attribute) verified.
+[PASS 2/8] Sieve Engine: C99 Quadratic-BSGS (-O3)
+[PASS 3/8] Dead-Ray Theorem (Mode +1, delta=2) & S_ray = 0.0 verified.
+[PASS 4/8] Exact quadratic identities verified.
+[PASS 5/8] Bit-exact equivalence: C99 Quadratic-BSGS == Pure-Python across ALL rays.
+[PASS 6/8] Landmark pairs verified: (3,1), (19,9) on delta=1; (4,1), (8,3) on delta=2.
+[PASS 7/8] 40,002-bit Stress Sieve (b=1..20,000, p<=1M): 0.79s, 638 survivors!
+[PASS 8/8] SHA-256 receipt determinism verified (8ddf70bf1b43a46b...).
+--------------------------------------------------------------------------------------------
+ALL 8/8 SELF-TESTS PASSED in 0.95s!
+============================================================================================
+
+[PROVEN 100% DETERMINISTIC] mode=-1 | a=3707, b=1338 (3708 bits, 1117 digits) | cert=(8, 3) | 1.286s | SHA-256: 9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3
+[PROVEN 100% DETERMINISTIC] mode=+1 | a=2647, b=910 (2648 bits, 797 digits) | cert=(5, 3) | 0.180s | SHA-256: ea79ae12c5c50374a29533d5564065bdd321131f40078b2990cb2de5f64daa56
+[PROVEN 100% DETERMINISTIC] mode=goldbach | a=19, b=9 (20 bits, 6 digits) | cert=(5, 5) | 0.000s | SHA-256: 7a4f0665d1513b806eda56d53d05794d4e0d1644ae58054edf49f978e6db245b
+[PROVEN 100% DETERMINISTIC] mode=antisense+ | a=19, b=9 (20 bits, 6 digits) | cert=(3, 5) | 0.000s | SHA-256: 09555e3ed046461ff1978212157c663eb795f8a7a9380bce72e1c9e61ee3df63
+[PROVEN 100% DETERMINISTIC] mode=antisense- | a=19, b=9 (20 bits, 7 digits) | cert=(1, 5) | 0.000s | SHA-256: 4aa647dc56feaf6498862333e3975fdbc180312b3592d4f2fa026c8981fceb7c
+[PROVEN 100% DETERMINISTIC] mode=twin+ | a=15, b=6 (16 bits, 5 digits) | cert=(3, 5) | 0.000s | SHA-256: 4608602459834162647374f3af40376369b1b2d2e0734fe1fa9286da740fac90
+[PROVEN 100% DETERMINISTIC] mode=twin- | a=89, b=32 (90 bits, 28 digits) | cert=(1, 7) | 0.000s | SHA-256: 2215bb8323ca3c5efab276641f680d103a0bbc9ad5aa5a0847b64e3b0973f224
+[PROVEN 100% DETERMINISTIC] mode=goldbach-2k | 2^142 = (2^141+2^51+1) + q (p&q=1, 43d) | cert=(3, 1) | 0.001s | SHA-256: 8caca5cf9720ce0e33edfb0d44c60c2b0449033465202453e90b4b8e2d7c5228
+[PROVEN 100% DETERMINISTIC] mode=goldbach-2k | 2^79 = (2^76+2^33+1) + q (p&q=1, 24d) | cert=(11, 3) | 0.000s | SHA-256: b02618e1dbfda01003f0003ce5889edfb734df6ec2a1365dd84caa1c2ea7f693
+[PROVEN 100% DETERMINISTIC] mode=goldbach-2k | 2^75 = (2^69+2^34+1) + q (p&q=1, 23d) | cert=(5, 3) | 0.000s | SHA-256: f9a954a1efed16137d3ceec69acdd874b38e0ddad76aac2bc770fc2ee2372b01
+ALL 10/10 STANDALONE PURE-PYTHON VERIFICATIONS PASSED!

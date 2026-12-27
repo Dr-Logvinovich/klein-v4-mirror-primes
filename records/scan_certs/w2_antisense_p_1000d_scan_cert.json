@@ -1,0 +1,37 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v5.2.1-OMNI-HARDENED",
+  "config_fingerprint": "9c454adaf94907551b54e3fe4a4ea018c1a5e8cd3d86eab5ffbf4b60e8ffbbfa",
+  "mode": "antisense+",
+  "chain_len": 2,
+  "a_start": 5500,
+  "a_end": 3322,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 2000000,
+  "exhaustive_completed": false,
+  "floors_scanned": 320,
+  "floors_eliminated_by_covering_theorems": 0,
+  "live_candidates_sieved": 339712,
+  "survivors_tested": 3308,
+  "hits_count": 1,
+  "hits": [
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v5.2.1-OMNI-HARDENED",
+      "mode": "antisense+",
+      "a": 5139,
+      "b": 2161,
+      "a_minus_b": 2978,
+      "bits": 5140,
+      "decimal_digits": 1547,
+      "witness_N": 3,
+      "witness_R": 5,
+      "proof_status": "100% DETERMINISTIC PROVEN (Bilateral Pocklington N+ + Riesel LLR R-)",
+      "sha256_cert": "67d88d2a41d6109463a0e398619de9c72b81874700c9a921422e8ca8a6171ea9",
+      "verify_sec": 0.1865
+    }
+  ],
+  "elapsed_sec": 176.06,
+  "sha256_scan_certificate": "a3d0dfe45a9bc8fb8c4a71907eb1ddcd84941938d8b37af6ec180be1e850c109"
+}

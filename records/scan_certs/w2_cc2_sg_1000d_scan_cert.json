@@ -1,0 +1,40 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v5.2.1-OMNI-HARDENED",
+  "config_fingerprint": "c73df4b26f301762994acdd7d5aea1582a2a28dfb130d044c5f8da0826f19968",
+  "mode": "cc2",
+  "chain_len": 2,
+  "a_start": 5500,
+  "a_end": 3322,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 2000000,
+  "exhaustive_completed": false,
+  "floors_scanned": 1152,
+  "floors_eliminated_by_covering_theorems": 405,
+  "live_candidates_sieved": 660863,
+  "survivors_tested": 4477,
+  "hits_count": 1,
+  "hits": [
+    {
+      "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+      "engine": "v5.2.1-OMNI-HARDENED",
+      "mode": "cc2",
+      "chain_len": 2,
+      "a": 4293,
+      "b": 1590,
+      "a_minus_b": 2703,
+      "bits": 4294,
+      "decimal_digits": 1293,
+      "witnesses": [
+        5,
+        5
+      ],
+      "proof_status": "100% DETERMINISTIC CUNNINGHAM 2ND-KIND CHAIN (L=2, Bilateral Pocklington)",
+      "sha256_cert": "b411482c5c240042f92c85f871d5a44b6f8b056f91c7a291d626f19f42d2f350",
+      "verify_sec": 0.0888
+    }
+  ],
+  "elapsed_sec": 194.76,
+  "sha256_scan_certificate": "50f07909b5f1d10b962ae5a00583c3d6953d095bc0ee98549acf79bcb72ba3b9"
+}
