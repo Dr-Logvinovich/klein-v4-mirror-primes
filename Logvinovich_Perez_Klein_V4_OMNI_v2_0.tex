@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[a4paper, margin=2.15cm]{geometry}
+\usepackage[a4paper, margin=2.10cm]{geometry}
 \usepackage[english]{babel}
 
 \usepackage{amsmath, amssymb, amsthm, mathtools}
@@ -53,13 +53,13 @@
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
-\setlength{\floatsep}{9pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 
 % Recursion-safe line breaks after \_ inside \texttt{...}
 \DeclareRobustCommand{\_}{\textunderscore\allowbreak}
 
-% Shrink wide tables ONLY when natural width exceeds \textwidth
+% Shrink wide tables/figures ONLY when natural width exceeds \textwidth
 \newsavebox{\fitbox}
 \newcommand{\fittable}[1]{%
     \sbox{\fitbox}{#1}%
@@ -105,12 +105,12 @@ We generalize the bilateral Klein four-group $V_4 = \langle \mathrm{rev}_{a+1}, 
 \label{sec:intro}
 %==============================================================================
 
-In Release~\texttt{v1.3} of this research program~\cite{oeis_a080790}, we introduced the Klein four-group $V_4 = \langle \mathrm{rev}_{a+1}, \mathrm{comp}_{a+1}\rangle$ acting on odd $(a+1)$-bit dyadic floors $\mathcal{O}_{a+1} \subset [2^a, 2^{a+1}-1]$, proving deterministic 4-integer primality certificates for two sparse mirror families: Hamming-weight-3 trinomials $N_+ = 2^a + 2^b + 1 \leftrightarrow R_+ = (2^b+1)2^{a-b}+1$ (Mode~$+1$) and single-zero anti-trinomials $N_- = 2^{a+1} - 2^b - 1 \leftrightarrow R_- = (2^{b+1}-1)2^{a-b}-1$ (Mode~$-1$). That initial study produced an 11-entry registry up to 1,117~digits and proved uniqueness of the 20-bit Klein $V_4$ quartet $(19,9)$ up to $a = 10{,}000$.
+In Release~\texttt{v1.3} of this research program~\cite{logvinovich2026_v13}, we introduced the Klein four-group $V_4 = \langle \mathrm{rev}_{a+1}, \mathrm{comp}_{a+1}\rangle$ acting on odd $(a+1)$-bit dyadic floors $\mathcal{O}_{a+1} \subset [2^a, 2^{a+1}-1]$, proving deterministic 4-integer primality certificates for two sparse families of base-2 emirps (OEIS~\texttt{A080790}~\cite{oeis_a080790}): Hamming-weight-3 trinomials $N_+ = 2^a + 2^b + 1 \leftrightarrow R_+ = (2^b+1)2^{a-b}+1$ (Mode~$+1$) and single-zero anti-trinomials $N_- = 2^{a+1} - 2^b - 1 \leftrightarrow R_- = (2^{b+1}-1)2^{a-b}-1$ (Mode~$-1$). That initial study produced an 11-entry registry up to 1,117~digits and proved uniqueness of the 20-bit Klein $V_4$ quartet $(19,9)$ up to $a = 10{,}000$.
 
-The present monograph (\textbf{Release~\texttt{v2.0-OMNI}}, powered by the audit-hardened engine \texttt{v5.2.1-OMNI-HARDENED}) expands that foundation in four fundamental directions:
+The present monograph (\textbf{Release~\texttt{v2.0-OMNI}}, engine \texttt{v5.2.1-OMNI-HARDENED}; Table~\ref{tab:scope_v2}) expands that foundation in four directions:
 \begin{enumerate}
     \item \textbf{From 3 Modes to 14 Unified Sparse Binary Modes:} The same dyadic geometry and cubic-band proof machinery unify mirror pairs ($+1, -1, V_4$), antisense reverse-complements (\texttt{antisense+}, \texttt{antisense-}), vertical Goldbach complements $R_+ + R_- = 3\cdot 2^a$ (\textup{\texttt{goldbach}}), carry-free Goldbach decompositions $p + q = 2^k$ (\texttt{goldbach-2k}), sparse twins and double-twin quartets (\texttt{twin-}, \textup{\texttt{twin+}}, \textup{\texttt{twin-v4}}), and sparse Cunningham, Sophie Germain, and bi-twin chains (\texttt{cc1}, \textup{\texttt{cc2}}, \textup{\texttt{sg-mirror}}, \texttt{bitwin}).
-    \item \textbf{Complete Proofs of Six Covering Theorems and the 2-Adic Shielding Law:} We add four new exact dead-floor covering theorems (Sections~\ref{sec:covering}), supply an explicit algebraic proof of the 2-adic shielding obstruction explaining why Mode~$-1$ outperforms Mode~$+1$ by $\sim 1.81\times$, and document explicit 2-factor contradiction proofs for all five cubic-band primality criteria ($N_+, U_+, N_-, T_-, q$).
+    \item \textbf{Complete Proofs of Six Covering Theorems and the 2-Adic Shielding Law:} We add four new exact dead-floor covering theorems (Section~\ref{sec:covering}), supply an explicit algebraic proof of the 2-adic shielding obstruction explaining why Mode~$-1$ outperforms Mode~$+1$ by $\sim 1.81\times$, and document explicit 2-factor contradiction proofs for all five cubic-band primality criteria ($N_+, U_+, N_-, T_-, q$).
     \item \textbf{Carry-Free Binary Goldbach Theory on $2^k$:} We prove the exact Stern--Goldbach XOR-hypercube partition bijection (OEIS~\texttt{A002487}), prove unconditionally that \emph{every} power of two $k = 2^m \ge 8$ has zero weight-3 carry-free decompositions via $F_{v_2(a-b)} \mid q$, establish the exact $\{3,5\}$ mod-4 lock, and prove the Ramanujan--Nagell discriminant guard $4D + 1 \neq \square$ blocking composite Morrison pseudoprimes.
     \item \textbf{Multi-Thousand-Digit Proven Registry \& Full Cryptographic Closure:} We present 18 deterministically proven certificates up to \textbf{2,007 decimal digits} ($2^{6665}$), formally close the two previously logged \texttt{v2.1} sectors (\texttt{P-01}, \texttt{M-01}) with \texttt{v5.2.1} SHA-256 certificates, certify exhaustive ceilings for five rare 3-to-4-prime families, and certify 1D near-palindrome rays up to $b = 15{,}000$ ($a \le 30{,}002$, $>9{,}032$ digits).
 \end{enumerate}
@@ -216,7 +216,7 @@ On $\mathcal{O}_{a+1}$: (1) every even-bit-length binary palindrome ($a$ odd) is
 \label{sec:bilateral}
 %==============================================================================
 
-Classical Proth~\cite{proth1878} and Riesel~\cite{riesel1969} theorems require a factored part $F > \sqrt{N}$. A frequent misconception when auditing cubic-band criteria ($F = 2^b \approx N^{1/3}$) is to assume that generic Pocklington~\cite{pocklington1914} or Morrison~\cite{morrison1975} theorems fail without factoring the odd cofactor or adding GCD and lower-index checks. Because $F = 2^b$ is a \emph{pure power of two}, both theorems automatically force every prime divisor $r \mid N$ into $r \equiv 1 \pmod F$ (Euler--Jacobi) or $r \equiv \left(\frac{\Delta}{r}\right) \pmod F$ (Morrison $Q=-1$):
+Classical Proth~\cite{proth1878}, Riesel~\cite{riesel1956,riesel1969}, and Brillhart--Lehmer--Selfridge~\cite{bls1975} criteria require $F > \sqrt{N}$ (or $N^{1/3}$ with auxiliary cofactor checks). A frequent misconception when auditing cubic-band proofs ($F = 2^b \approx N^{1/3}$) is to assume that Pocklington~\cite{pocklington1914} or Morrison~\cite{morrison1975} Lucas-sequence~\cite{lucas1878,lehmer1930} theorems fail without factoring the odd cofactor or adding GCD and lower-index checks. Because $F = 2^b$ is a \emph{pure power of two}, both theorems automatically force every prime divisor $r \mid N$ into $r \equiv 1 \pmod F$ (Euler--Jacobi) or $r \equiv \left(\frac{\Delta}{r}\right) \pmod F$ (Morrison $Q=-1$):
 \begin{itemize}
     \item In the Euler--Jacobi test, $w^{(N-1)/2} \equiv -1 \pmod N$ implies $w^{(N-1)/2} \equiv -1 \pmod r$ for every prime $r \mid N$, fixing the $2$-adic valuation $v_2(\mathrm{ord}_r(w)) = v_2(N - 1) = b$ with zero GCD checks.
     \item In the Morrison ($Q = -1$, $\Delta = P^2 + 4$) test, $\left(\frac{\Delta}{N}\right) = -1$ rules out $r \mid \Delta$ and squares $N = r^2$, while $V_{(N+1)/2} \equiv 0 \pmod N$ combined with $V_m^2 - \Delta U_m^2 = 4(-1)^m$ guarantees $r \nmid U_{(N+1)/2}$ for every odd $r \mid N$, fixing $v_2(\omega(r)) = v_2(N + 1) = b$ with zero lower-index checks.
@@ -266,21 +266,22 @@ In chain modes of effective length $L \ge 2$, shifting $(a, b) \mapsto (a + j, b
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.90, >=Stealth, font=\small]
+\fittable{%
+\begin{tikzpicture}[scale=0.88, >=Stealth, font=\small]
 % ================= PANEL A: KLEIN V_4 + TWIN + CHAIN DIAGRAM =================
 \begin{scope}[shift={(0, 0)}]
-    \node[anchor=south west, font=\bfseries\small, text=accentblue] at (-0.4, 4.45) {A. Klein $V_4$ Orbit \& Extended OMNI Couplings};
+    \node[anchor=south west, font=\bfseries\footnotesize, text=accentblue] at (-0.45, 4.55) {A. Klein $V_4$ Orbit \& Extended OMNI Couplings};
 
-    \node[draw=accentblue, fill=softbg, rounded corners=4pt, thick, minimum width=2.75cm, minimum height=1.15cm, align=center] (Np) at (1.05, 3.35)
+    \node[draw=accentblue, fill=softbg, rounded corners=4pt, thick, minimum width=2.65cm, minimum height=1.15cm, align=center] (Np) at (1.05, 3.40)
         {\textbf{$N_+$ ($T_+$)}\\ [-1pt]\scriptsize $2^a + 2^b + 1$\\[-1pt]\scriptsize Pocklington};
 
-    \node[draw=accentblue, fill=softbg, rounded corners=4pt, thick, minimum width=2.85cm, minimum height=1.15cm, align=center] (Rp) at (6.05, 3.35)
+    \node[draw=accentblue, fill=softbg, rounded corners=4pt, thick, minimum width=2.75cm, minimum height=1.15cm, align=center] (Rp) at (5.95, 3.40)
         {\textbf{$R_+$} (Proth $+1$)\\[-1pt]\scriptsize $(2^b+1)2^{a-b} + 1$\\[-1pt]\scriptsize Full triangle};
 
-    \node[draw=accentamber, fill=accentamber!7, rounded corners=4pt, thick, minimum width=2.75cm, minimum height=1.15cm, align=center] (Nm) at (1.05, 0.70)
+    \node[draw=accentamber, fill=accentamber!7, rounded corners=4pt, thick, minimum width=2.65cm, minimum height=1.15cm, align=center] (Nm) at (1.05, 0.70)
         {\textbf{$N_-$ ($U_-$)}\\ [-1pt]\scriptsize $2^{a+1} - 2^b - 1$\\[-1pt]\scriptsize Morrison $Q=-1$};
 
-    \node[draw=accentamber, fill=accentamber!7, rounded corners=4pt, thick, minimum width=2.85cm, minimum height=1.15cm, align=center] (Rm) at (6.05, 0.70)
+    \node[draw=accentamber, fill=accentamber!7, rounded corners=4pt, thick, minimum width=2.75cm, minimum height=1.15cm, align=center] (Rm) at (5.95, 0.70)
         {\textbf{$R_-$} (Riesel $-1$)\\[-1pt]\scriptsize $(2^{b+1}-1)2^{a-b} - 1$\\[-1pt]\scriptsize Full triangle};
 
     \draw[<->, thick, accentblue] (Np.east) -- (Rp.west) node[midway, above, font=\scriptsize] {\texttt{+1} ($\mathrm{rev}_{a+1}$)};
@@ -291,15 +292,14 @@ In chain modes of effective length $L \ge 2$, shifting $(a, b) \mapsto (a + j, b
     % Antisense diagonals
     \draw[<->, dashed, accentpurple] (Np.south east) -- (Rm.north west);
     \draw[<->, dashed, accentpurple] (Nm.north east) -- (Rp.south west);
-    \node[font=\tiny\bfseries, text=accentpurple, fill=white, inner sep=1.5pt] at (3.55, 2.02) {\texttt{antisense+} / \texttt{antisense-}};
+    \node[font=\tiny\bfseries, text=accentpurple, fill=white, inner sep=1.5pt] at (3.50, 2.05) {\texttt{antisense+} / \texttt{antisense-}};
 \end{scope}
 
 % ================= PANEL B: PROVEN v2.0 OMNI FLAGSHIPS IN (b, a) PLANE =================
-\begin{scope}[shift={(9.1, 0.10)}, scale=0.84]
-    \node[anchor=south west, font=\bfseries\small, text=accentblue] at (-0.3, 5.45) {B. Proven \texttt{v2.0-OMNI} Flagships in $(b, a)$-Plane};
+\begin{scope}[shift={(10.25, 0.10)}, scale=0.84]
+    \node[anchor=south west, font=\bfseries\footnotesize, text=accentblue] at (-0.40, 5.30) {B. Proven \texttt{v2.0-OMNI} Flagships in $(b, a)$-Plane};
 
     % Axes: x = b / 1000 (0..3.6 -> b=0..3600), y = a / 1500 (0..4.6 -> a=0..6900)
-    % Note: a = 2b => y = (2000/1500)*x = 1.333*x; a = 3b => y = 2.0*x
     \fill[accentteal!16] (0,0) -- (2.30, 4.60) -- (3.45, 4.60) -- cycle;
     \fill[mutedgray!10] (0,0) -- (0, 4.60) -- (2.30, 4.60) -- cycle;
 
@@ -323,43 +323,37 @@ In chain modes of effective length $L \ge 2$, shifting $(a, b) \mapsto (a + j, b
     \node[font=\tiny, text=mutedgray, align=center] at (0.85, 3.60) {Outside\\cubic band};
 
     % Plot v2.0 flagships: x = b/1000, y = a/1500
-    % g2k 6665: a=6581, b=2724 -> (2.724, 4.387)
     \fill[accentred] (2.724, 4.387) circle (2.6pt);
     \draw[accentred!70, thin] (2.724, 4.387) -- (3.55, 4.10);
     \node[right, font=\tiny\bfseries, text=accentred, inner sep=1pt] at (3.57, 4.10) {\texttt{g2k} $2^{6665}$ (2,007d)};
 
-    % antisense+: a=5139, b=2161 -> (2.161, 3.426)
     \fill[accentpurple] (2.161, 3.426) circle (2.3pt);
     \draw[accentpurple!70, thin] (2.161, 3.426) -- (3.10, 3.42);
     \node[right, font=\tiny\bfseries, text=accentpurple, inner sep=1pt] at (3.12, 3.42) {\texttt{anti+} (1,547d)};
 
-    % cc2: a=4293, b=1590 -> (1.590, 2.862); cc1: a=4288, b=1463 -> (1.463, 2.859)
     \fill[accentteal] (1.590, 2.862) circle (2.1pt);
     \fill[accentteal] (1.463, 2.859) circle (2.1pt);
     \draw[accentteal!70, thin] (1.590, 2.862) -- (2.82, 2.86);
     \node[right, font=\tiny, text=accentteal, inner sep=1pt] at (2.84, 2.86) {\texttt{cc1/cc2} (1,292--3d)};
 
-    % Mode -1: a=3707, b=1338 -> (1.338, 2.471)
     \fill[accentamber] (1.338, 2.471) circle (2.3pt);
     \draw[accentamber!70, thin] (1.338, 2.471) -- (2.68, 2.38);
     \node[right, font=\tiny\bfseries, text=accentamber, inner sep=1pt] at (2.70, 2.38) {\texttt{-1} (1,117d)};
 
-    % twin-: a=3445, b=1596 -> (1.596, 2.297)
     \fill[accentblue] (1.596, 2.297) circle (2.1pt);
     \draw[accentblue!70, thin] (1.596, 2.297) -- (2.68, 1.92);
     \node[right, font=\tiny, text=accentblue, inner sep=1pt] at (2.70, 1.92) {\texttt{twin-} (1,038d)};
 
-    % g2k 3345: a=2426, b=1151 -> (1.151, 1.617)
     \fill[accentred!80] (1.151, 1.617) circle (2.0pt);
     \draw[accentred!60, thin] (1.151, 1.617) -- (2.68, 1.46);
     \node[right, font=\tiny, text=accentred, inner sep=1pt] at (2.70, 1.46) {\texttt{g2k} $2^{3345}$ (1,007d)};
 
-    % +1: a=2647, b=910 -> (0.910, 1.765)
     \fill[accentblue!80] (0.910, 1.765) circle (2.0pt);
     \draw[accentblue!60, thin] (0.910, 1.765) -- (2.68, 1.00);
     \node[right, font=\tiny, text=accentblue, inner sep=1pt] at (2.70, 1.00) {\texttt{+1} (797d)};
 \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \caption{\textbf{(A)} Commutative Klein $V_4$ orbit on $\mathcal{O}_{a+1}$ showing the mirror, vertical Goldbach, and antisense couplings. \textbf{(B)} Scale plot of all new 100\%-proven \texttt{v2.0-OMNI} flagships inside the cubic deterministic band $2b+1 \le a \le 3b$ (up to the 2,007-digit carry-free Goldbach flagship $2^{6665}$).}
 \label{fig:v4_and_band}
 \end{figure}
@@ -529,48 +523,45 @@ Let $b \ge 3$ ($F \coloneqq 2^b \ge 8$) and $2b + 1 \le a < k \le 3b - 1$. Set $
 Part~(1) follows from Theorem~\ref{thm:cubic_plus}. In Part~(2), since $D < F/2$, the 3-factor contradiction and $m \ne 0$ subcases of the 2-factor equation $(xF+1)(yF-1) = DF^2 - F - 1$ follow identically to Theorem~\ref{thm:cubic_minus}. The sole remaining case is $m = 0$: $x = y + 1$ and $y(y+1) = D \iff (2y+1)^2 = 4D + 1$, which is strictly excluded by condition~(2a) and gives the exact factorization of Part~(3) whenever $4D + 1 = z^2$.
 \end{proof}
 
-Direct verification confirms that condition~(2a) cannot be omitted: composite $q$ on both branches produce genuine Morrison ($Q = -1$) pseudoprimes! Specifically, at $(k=16, a=14, b=6)$ ($t = s = 2$), composite $q = 49{,}087 = 257 \times 191$ passes $V_{(q+1)/2}(47, -1) \equiv 0 \pmod q$ with $\left(\frac{47^2+4}{q}\right) = -1$; and at the sporadic Ramanujan--Nagell point $(k=13, a=9, b=4)$ ($s = 1, t = 4$), composite $q = 7{,}663 = 97 \times 79$ passes $V_{(q+1)/2}(24, -1) \equiv 0 \pmod q$ with $\left(\frac{24^2+4}{q}\right) = -1$. Both are strictly blocked by \texttt{is\_goldbach2k\_ramanujan\_nagell\_composite()} (Self-Test~\texttt{PASS 17/23}).
+Direct verification confirms that condition~(2a) cannot be omitted: composite $q$ on both branches produce genuine Morrison ($Q = -1$) pseudoprimes! Specifically, at $(k=16, a=14, b=6)$ ($t = s = 2$), composite $q = 49{,}087 = 257 \times 191$ passes $V_{(q+1)/2}(47, -1) \equiv 0 \pmod q$ with $\left(\frac{47^2+4}{q}\right) = -1$; and at the sporadic Ramanujan--Nagell point $(k=13, a=9, b=4)$ ($s = 1, t = 4$), composite $q = 7{,}663 = 97 \times 79$ passes $V_{(q+1)/2}(24, -1) \equiv 0 \pmod q$ with $\left(\frac{24^2+4}{q}\right) = -1$. Both are strictly blocked by \texttt{is\_goldbach2k\_ramanujan\_nagell\_composite()} (Self-Test~\texttt{PASS 17/23}; see Figure~\ref{fig:g2k_and_torus} for the empirical census and torus survival ranking).
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.80, font=\scriptsize]
+\fittable{%
+\begin{tikzpicture}[scale=0.84, font=\scriptsize]
 % ================= PANEL A: GOLDBACH-2K MOD 4 DISTRIBUTION (k=5..150) =================
 \begin{scope}[shift={(0,0)}]
-    \node[anchor=south west, font=\bfseries\small, text=accentblue] at (-0.2, 4.10) {A. \texttt{goldbach-2k} Full-Triangle Census ($k = 5\dots 150$)};
+    \node[anchor=south west, font=\bfseries\footnotesize, text=accentblue] at (-0.30, 4.15) {A. \texttt{goldbach-2k} Census ($k = 5\dots 150$)};
     \draw[->, thick] (0,0) -- (6.5,0);
-    \draw[->, thick] (0,0) -- (0,3.55) node[above] {Avg pairs / floor};
+    \draw[->, thick] (0,0) -- (0,3.55) node[above, font=\scriptsize] {Avg pairs / floor};
     \foreach \y/\lbl in {0.5/1, 1.0/2, 1.5/3, 2.0/4, 2.5/5, 3.0/6} {
         \draw (-0.08,\y) -- (0.08,\y);
         \node[left, font=\tiny] at (-0.08,\y) {\lbl};
         \draw[mutedgray!20] (0,\y) -- (6.3,\y);
     }
     % Scale: 1 pair/floor = 0.5 cm
-    % k=0 mod 4: 0.61 -> 0.305 (22/36 empty)
     \fill[accentred] (0.55,0) rectangle (1.45, 0.305);
     \node[above, font=\tiny\bfseries, text=accentred] at (1.00, 0.32) {0.61};
     \node[above, font=\tiny, text=mutedgray] at (1.00, 0.64) {(22 empty)};
     \node[below, align=center, font=\tiny] at (1.00, -0.08) {$k \equiv 0$\\(mod 4)};
 
-    % k=1 mod 4: 5.57 -> 2.785 (1/37 empty)
     \fill[accentteal] (2.05,0) rectangle (2.95, 2.785);
     \node[above, font=\tiny\bfseries, text=accentteal] at (2.50, 2.80) {5.57};
     \node[below, align=center, font=\tiny] at (2.50, -0.08) {$k \equiv 1$\\(mod 4)};
 
-    % k=2 mod 4: 5.19 -> 2.595 (2/37 empty)
     \fill[accentblue] (3.55,0) rectangle (4.45, 2.595);
     \node[above, font=\tiny\bfseries, text=accentblue] at (4.00, 2.61) {5.19};
     \node[below, align=center, font=\tiny] at (4.00, -0.08) {$k \equiv 2$\\(mod 4)};
 
-    % k=3 mod 4: 5.81 -> 2.905 (0/36 empty!)
     \fill[accentamber] (5.05,0) rectangle (5.95, 2.905);
     \node[above, font=\tiny\bfseries, text=accentamber] at (5.50, 2.92) {5.81};
     \node[below, align=center, font=\tiny] at (5.50, -0.08) {$k \equiv 3$\\(0 empty!)};
 \end{scope}
 
 % ================= PANEL B: 14-MODE M=120 TORUS SURVIVAL RANKING =================
-\begin{scope}[shift={(7.8,0)}]
-    \node[anchor=south west, font=\bfseries\small, text=accentblue] at (-0.2, 4.10) {B. Exact $M=120$ Torus Survival (Selected Modes)};
-    \draw[->, thick] (0,0) -- (6.5,0) node[right, font=\tiny] {Surv.\ \%};
+\begin{scope}[shift={(8.85,0)}]
+    \node[anchor=south west, font=\bfseries\footnotesize, text=accentblue] at (-1.10, 4.15) {B. Exact $M = 120$ Torus Survival (Selected Modes)};
+    \draw[->, thick] (0,0) -- (6.55,0) node[right, font=\tiny] {Surv.\ \%};
     \draw[->, thick] (0,0) -- (0,3.60);
     % Horizontal bars: scale 10% = 2.0 cm (max 28.7% = 5.74 cm)
     \foreach \x/\lbl in {1.0/5\%, 2.0/10\%, 3.0/15\%, 4.0/20\%, 5.0/25\%, 6.0/30\%} {
@@ -578,7 +569,6 @@ Direct verification confirms that condition~(2a) cannot be omitted: composite $q
         \node[below, font=\tiny] at (\x,-0.07) {\lbl};
         \draw[mutedgray!20] (\x,0) -- (\x,3.55);
     }
-    % Bars y = 3.15 down to 0.35
     \fill[accentamber] (0,3.12) rectangle (5.74,3.38); \node[left, font=\tiny] at (-0.05,3.25) {\texttt{-1}}; \node[right, font=\tiny\bfseries] at (5.76,3.25) {28.7\%};
     \fill[accentteal]  (0,2.67) rectangle (3.42,2.93); \node[left, font=\tiny] at (-0.05,2.80) {\texttt{cc1}}; \node[right, font=\tiny] at (3.44,2.80) {17.1\%};
     \fill[accentpurple](0,2.22) rectangle (3.33,2.48); \node[left, font=\tiny] at (-0.05,2.35) {\texttt{anti}$\pm$}; \node[right, font=\tiny] at (3.35,2.35) {16.7\%};
@@ -588,8 +578,9 @@ Direct verification confirms that condition~(2a) cannot be omitted: composite $q
     \fill[accentred]   (0,0.42) rectangle (0.65,0.68); \node[left, font=\tiny] at (-0.05,0.55) {\texttt{v4}}; \node[right, font=\tiny\bfseries, text=accentred] at (0.67,0.55) {3.3\%};
     \fill[accentred!70](0,0.04) rectangle (0.51,0.28); \node[left, font=\tiny] at (-0.05,0.16) {\texttt{twin-v4}}; \node[right, font=\tiny] at (0.53,0.16) {2.6\%};
 \end{scope}
-\end{tikzpicture}
-\caption{\textbf{(A)} Exhaustive \texttt{goldbach-2k --full-triangle} census across $k \in [5, 150]$ (\texttt{w1\_g2k\_full\_4\_150\_hits.json}, 631 total pairs), empirically confirming Theorem~\ref{thm:mod4_lock} (9$\times$ suppression on $k \equiv 0 \pmod 4$, 0 empty floors on $k \equiv 3 \pmod 4$) and Theorem~\ref{thm:fermat_impossibility} (0 solutions on $k \in \{8, 16, 32, 64, 128\}$). \textbf{(B)} Exact $M = 120$ 2D torus survival ranking across the OMNI suite (Table~\ref{tab:census14}).}
+\end{tikzpicture}%
+}
+\caption{\textbf{(A)} Exhaustive \texttt{goldbach-2k --full-triangle} census across $k \in [5, 150]$ (\texttt{w1\_g2k\_full\_4\_150\_scan\_cert.json}, 629 pairs on $k \in [5, 150]$, 631 total on $k \in [4, 150]$), empirically confirming Theorem~\ref{thm:mod4_lock} ($9\times$ suppression on $k \equiv 0 \pmod 4$, 0 empty floors on $k \equiv 3 \pmod 4$) and Theorem~\ref{thm:fermat_impossibility} (0 solutions on $k \in \{8, 16, 32, 64, 128\}$). \textbf{(B)} Exact $M = 120$ 2D torus survival ranking across the OMNI suite (Table~\ref{tab:census14}).}
 \label{fig:g2k_and_torus}
 \end{figure}
 
@@ -603,7 +594,7 @@ Direct verification confirms that condition~(2a) cannot be omitted: composite $q
 For fixed floor $a$ and odd prime $p \ge 3$ with $o_p = \mathrm{ord}_p(2)$, define $t_+(a,p) = (-1 - 2^a) \bmod p$ and $t_-(a,p) = (2^{a+1} - 1) \bmod p$. Relative to independent odd integers, the local survival multiplier $f_p^\pm(a)$ is $(p/(p-1))^2$ if $t_\pm(a,p) \notin \langle 2 \rangle$, $(1 - 1/o_p)/(1 - 1/p)^2$ if $t_\pm \in \langle 2 \rangle$ with $t_\pm^2 \equiv 2^a \pmod p$, and $(1 - 2/o_p)/(1 - 1/p)^2$ otherwise.
 \end{proposition}
 
-Combining the exact joint $M = 2520$ torus survival factor with the disjoint tail product ($3 \le p \le 2000$, $\mathrm{ord}_p(2) \nmid 2520$) yields the band-averaged constants $C_{\mathrm{band}}(+1) \approx 2.28$ ($\overline{\mathfrak{S}}_+ = 1.640$) and $C_{\mathrm{band}}(-1) \approx 4.12$ ($\overline{\mathfrak{S}}_- = 2.970$, $1.81\times$ higher). In \texttt{v5.2.1}, \texttt{--list-resonant} scans step $M = 12k$ (explicitly labeled \emph{Truncated Local Singular-Series Score}, Level~B) and identifies super-shielded Mode~$-1$ targets above our $a = 6{,}500$ ceiling: $a = 11{,}519$ ($3{,}468$d, score $19.21$, 29 primes $\le 200$ blocked), $a = 15{,}119$ ($4{,}552$d, score $16.68$, 29 blocked), $a = 7{,}919$ ($2{,}385$d, score $16.24$, 28 blocked), and $a = 10{,}799$ ($3{,}252$d, score $16.10$, 26 blocked).
+Following the Hardy--Littlewood singular-series framework~\cite{hardylittlewood1923}, combining the exact joint $M = 2520$ torus survival factor with the disjoint tail product ($3 \le p \le 2000$, $\mathrm{ord}_p(2) \nmid 2520$) yields the band-averaged constants $C_{\mathrm{band}}(+1) \approx 2.28$ ($\overline{\mathfrak{S}}_+ = 1.640$) and $C_{\mathrm{band}}(-1) \approx 4.12$ ($\overline{\mathfrak{S}}_- = 2.970$, $1.81\times$ higher). In \texttt{v5.2.1}, \texttt{--list-resonant} scans step $M = 12k$ (explicitly labeled \emph{Truncated Local Singular-Series Score}, Level~B) and identifies super-shielded Mode~$-1$ targets above our $a = 6{,}500$ ceiling: $a = 11{,}519$ ($3{,}468$d, score $19.21$, 29 primes $\le 200$ blocked), $a = 15{,}119$ ($4{,}552$d, score $16.68$, 29 blocked), $a = 7{,}919$ ($2{,}385$d, score $16.24$, 28 blocked), and $a = 10{,}799$ ($3{,}252$d, score $16.10$, 26 blocked).
 
 %==============================================================================
 \section{Hardened Algorithmic Architecture (\texorpdfstring{\texttt{v5.2.1-OMNI-HARDENED}}{v5.2.1-OMNI-HARDENED})}
@@ -694,7 +685,7 @@ Table~\ref{tab:scans_v2} consolidates all exhaustive and record-producing scan c
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
-\caption{Consolidated ledger of signed SHA-256 scan certificates archived in \texttt{records/scan\_certs/} (all 21/21 SHA-256 digests verified).}
+\caption{Consolidated ledger of signed SHA-256 scan certificates archived in \texttt{records/scan\_certs/} and legacy \texttt{v1.3} root receipts (21/21 SHA-256 digests verified).}
 \label{tab:scans_v2}
 \fittable{%
 \begin{tabular}{@{}llcrrrrrrc@{}}
@@ -758,7 +749,7 @@ $+1,\; \delta=2$ & $\infty$ & 0 & 0 & \textit{Algebraically dead for all $b \ge 
 %==============================================================================
 
 \begin{conjecture}[Finiteness of Rare Convergent Klein Orbits]
-The 20-bit Klein $V_4$ quartet $(a=19, b=9)$ (unique to $a = 10{,}000$; tail $< 6.58\times 10^{-7}$), the 5-bit double-twin quartet $(a=4, b=1)$ $(17,19) \leftrightarrow (29,31)$ (no band hits to $a = 5{,}000$), and the 5-bit bi-twin chain $(29,31) \to (59,61)$ (no band hits to $a = 5{,}000$) lie in rapidly convergent $\sum a^{-3}$ families with finitely many members in $\mathbb{Z}$.
+The 20-bit Klein $V_4$ quartet $(a=19, b=9)$ (unique to $a = 10{,}000$; Cram\'er tail $< 6.58\times 10^{-7}$~\cite{cramer1936}), the 5-bit double-twin quartet $(a=4, b=1)$ $(17,19) \leftrightarrow (29,31)$ (no band hits to $a = 5{,}000$), and the 5-bit bi-twin chain $(29,31) \to (59,61)$ (no band hits to $a = 5{,}000$) lie in rapidly convergent $\sum a^{-3}$ families with finitely many members in $\mathbb{Z}$.
 \end{conjecture}
 
 \begin{conjecture}[Positive-Density Carry-Free Goldbach on $2^k$]
@@ -848,6 +839,7 @@ Table~\ref{tab:sha256_v2} archives the complete 64-hex SHA-256 cryptographic rec
 
 %==============================================================================
 \clearpage
+{\small\setlength{\itemsep}{2.2pt}
 \begin{thebibliography}{99}
 
 \bibitem{proth1878}
@@ -904,6 +896,9 @@ V.~Logvinovich and J.-C.~Perez, ``From Form to Program: Zero-RNG Spectral Geomet
 \bibitem{logvinovich2026_duplex}
 V.~Logvinovich and J.-C.~Perez, ``The Double-Stranded Codon Torus: Exact Antisense Parity Constraints and Duplex-Safe Gene Compilation,'' \textit{Zenodo Preprint}, DOI: \texttt{10.5281/zenodo.23508080}, October 2026.
 
-\end{thebibliography}
+\bibitem{logvinovich2026_v13}
+V.~Logvinovich and J.-C.~Perez, ``Bilateral Klein $V_4$ Binary Mirror Primes: Deterministic 4-Integer Certificates, Covering-System Dead-Floor Theorems, and Exhaustive Verification of the $(19,9)$ Quartet to $2^{10001}$,'' Release~\texttt{v1.3} (GitHub Tag~\texttt{v1.0.0}), December 2026, \url{https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0}.
+
+\end{thebibliography}}
 
 \end{document}

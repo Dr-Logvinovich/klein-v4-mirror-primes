@@ -52,7 +52,7 @@ Because $`F = 2^b`$ is a **pure power of two**, every prime divisor $`r \mid N`$
 | **Exact Theory (Level A)** | 11 Theorems & Props. | 5 cubic-band proofs ($`N_+, U_+, N_-, T_-, q`$), 6 dead-floor covering theorems, 2-adic shielding obstruction, Stern–Goldbach XOR-hypercube bijection (`A002487`), Unconditional Fermat $`k = 2^m \ge 8`$ impossibility, Mod-4 lock, Ramanujan–Nagell guard ($`4D + 1 \ne \square`$) |
 | **2,007-Digit Flagship** | `goldbach-2k` $`2^{6665}`$ | **6,665 bits / 2,007 digits** — carry-free Goldbach $`2^{6665} = (2^{6581} + 2^{2724} + 1) + q`$, 5-integer cert `(6665, 6581, 2724, 7, 1)` |
 | **Multi-1000d OMNI Suite** | 18 Proven Certificates | `1,547d` `antisense+`, `1,293d` `cc2`, `1,292d` `cc1` (SG), `1,117d` `-1`, `1,038d` `twin-`, `1,007d` `goldbach-2k`, `797d` `+1` + 11 legacy/smaller records |
-| **Mirror & Legacy Closure** | $`+1 \le 6000`$, $`-1 \le 6500`$ | 100% end-to-end SHA-256 coverage (legacy `P-01` & `M-01` re-verified under `v5.2.1`); $`V_4`$ quartet $`(19, 9)`$ unique to $`a = 10{,}000`$ |
+| **Mirror & Legacy Closure** | $`+1 \le 6000`$, $`-1 \le 6500`$ | 100% end-to-end SHA-256 coverage (legacy `P-01`, `M-01`, and `V4-01` re-verified under `v5.2.1`); $`V_4`$ quartet $`(19, 9)`$ unique to $`a = 10{,}000`$ (`7d74390e...`) |
 | **Rare 3–4-Prime Ceilings** | $`a \le 3000\text{--}5000`$ | Exhaustive 0-hit bilateral-band proofs: `twin-v4` ($`5000`$), `bitwin` ($`5000`$), `sg-mirror` ($`4000`$), `cc1`/`cc2` $`L=3`$ ($`3000`$) |
 | **1D Near-Palindrome Rays** | $`b \le 15{,}000`$ ($`a \le 30{,}002`$) | Exhaustive scan **>9,032 decimal digits** along $`a = 2b + \delta`$ ($`\delta \in \{1, 2\}`$) via C99 Quadratic-BSGS; confirms $`(19, 9)`$ & $`(8, 3)`$ largest (HL tail $`\lt 6.92 \times 10^{-4}`$) |
 | **Hardened Suite** | `v5.2.1` + `Ray v1.3` | 14-mode unified C99/GMP sieve (`< 5 MB` RAM/worker), hardened AST Zero-RNG firewall, lossless `--resume`, **41/41** self-tests |
@@ -109,7 +109,7 @@ Because $`F = 2^b`$ is a **pure power of two**, every prime divisor $`r \mid N`$
 ### 1. Clone the repository
 
 ```bash
-git clone [https://github.com/Dr-Logvinovich/klein-v4-mirror-primes.git](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes.git)
+git clone https://github.com/Dr-Logvinovich/klein-v4-mirror-primes.git
 cd klein-v4-mirror-primes
 ```
 
@@ -326,18 +326,18 @@ goldbach-2k | ( 142,  141, 51, 3, 1)    [   43d] : 8caca5cf9720ce0e33edfb0d44c60
 
 ## Exhaustive Scan Certificates, 1D Ray Ceilings & Open Hunt
 
-### 1. Signed `v5.2.1` Scan Certificates (`records/scan_certs/`) & Legacy `v1.3` Ceilings
+### 1. Signed `v5.2.1` Scan Certificates (`records/scan_certs/` & Root) + Legacy `v1.3` Ceilings
 
-All **17** new `v5.2.1-OMNI-HARDENED` scan certificates plus the 1D ray certificate are archived in [`records/scan_certs/`](records/scan_certs/) (indexed in `MASTER_SCAN_CERTS_SUMMARY.json`), alongside **3** legacy `v1.3` exhaustive ceiling files preserved in the repository root (and archived in [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0)):
+All **18** newly signed `v5.2.1-OMNI-HARDENED` scan certificates (**17** archived in [`records/scan_certs/`](records/scan_certs/) plus the re-certified $`V_4`$ ceiling [`v4_cert_10000.json`](v4_cert_10000.json) in the repository root) and the 1D ray certificate are accompanied by **3** immutable legacy `v1.3` exhaustive ceiling files in the root (**21/21** scan certificates + **3/3** 1D ray certificates automatically SHA-256 verified by CI):
 
 | Certificate / Sector | Mode | Range | Exhaustive? | Live Cands | Survivors | Hits | SHA-256 Prefix |
 | :--- | :---: | :---: | :---: | ---: | ---: | ---: | :--- |
+| [`v4_cert_10000.json`](v4_cert_10000.json) *(root, v5.2.1)* | `v4` | `20–10000` | Yes | 9,719,964 | 5,172 | 0 | `7d74390ec4ad6047` |
 | [`minus_cert_4097_6500.json`](minus_cert_4097_6500.json) *(root, v1.3)* | `-1` | `4097–6500` | Yes | 2,121,129 | 40,360 | 0 | `6ad2c4f9c1e9073b` |
 | [`w3_M01_minus_2113_4096_scan_cert.json`](records/scan_certs/w3_M01_minus_2113_4096_scan_cert.json) | `-1` | `2113–4096` | Yes | 1,025,067 | 22,794 | 2 | `57a19e595e989c16` |
 | [`plus_cert_4097_6000.json`](plus_cert_4097_6000.json) *(root, v1.3)* | `+1` | `4097–6000` | Yes | 1,201,424 | 16,407 | 0 | `a4b8b987bf7de9b9` |
 | [`w3_P01_plus_3000_4096_scan_cert.json`](records/scan_certs/w3_P01_plus_3000_4096_scan_cert.json) | `+1` | `3000–4096` | Yes | 486,076 | 7,890 | 0 | `f2d8c0087b7b0ed6` |
 | [`plus_cert_2106_2999.json`](plus_cert_2106_2999.json) *(root, v1.3)* | `+1` | `2106–2999` | Yes | 285,473 | 4,490 | 1 | `5471a3d78f3e619c` |
-| `V4-01` *(logged v1.3 receipt¹)* | `v4` | `20–10000` | Yes | 9,719,964 | 5,172 | 0 | `0d855c28c2667f9a` |
 | [`w1_g2k_full_4_150_scan_cert.json`](records/scan_certs/w1_g2k_full_4_150_scan_cert.json) | `g2k` (full) | `4–150` | Yes | 344,591 | 2,746 | 631 | `21ef489255244d55` |
 | [`goldbach-2k_3322_3350_scan_cert.json`](records/scan_certs/goldbach-2k_3322_3350_scan_cert.json) | `goldbach-2k` | `3322–3350` | Hit | 1,242,947 | 9,088 | 1 | `e8cb3d36957e70ec` |
 | [`w4_g2k_2000d_6645_6665_scan_cert.json`](records/scan_certs/w4_g2k_2000d_6645_6665_scan_cert.json) | `goldbach-2k` | `6645–6665` | Hit | 1,233,210 | 352 | 1 | `bbadeb5adb476864` |
@@ -353,8 +353,6 @@ All **17** new `v5.2.1-OMNI-HARDENED` scan certificates plus the 1D ray certific
 | [`w3_sg_mirror_4_4000_scan_cert.json`](records/scan_certs/w3_sg_mirror_4_4000_scan_cert.json) | `sg-mirror` | `4–4000` | Yes | 997,002 | 2,874 | 0 | `bcf65f27668896f4` |
 | [`w3_cc1_L3_4_3000_scan_cert.json`](records/scan_certs/w3_cc1_L3_4_3000_scan_cert.json) | `cc1` ($`L=3`$) | `4–3000` | Yes | 745,008 | 1,416 | 0 | `b72e30524e520cb2` |
 | [`w3_cc2_L3_4_3000_scan_cert.json`](records/scan_certs/w3_cc2_L3_4_3000_scan_cert.json) | `cc2` ($`L=3`$) | `4–3000` | Yes | 497,753 | 168 | 0 | `17c1eaa50cb11aa2` |
-
-> ¹ *Note on `V4-01`:* The original `v1.3` JSON file `v4_cert_10000.json` (digest `0d855c28c2667f9a`, logged in [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0)) is not bundled in `main`; anyone can independently reproduce and re-sign the exhaustive $`a \in [20, 10000]`$ `v4` proof in ~10 minutes via `python3 bilateral_mirror_hunter_v5_2_1_omni.py --mode v4 --a-start 10000 --a-end 20 --max-hits 0 --scan-cert v4_cert_10000.json`.
 
 ### 2. Exhaustive 1D Near-Palindrome Ray Certification (`> 9,032 Digits`)
 
@@ -399,10 +397,11 @@ klein-v4-mirror-primes/
 ├── records/
 │   ├── verified_registry_v2_0.json              # 18-entry 100% proven JSON provenance ledger
 │   └── scan_certs/                              # 17 signed v5.2.1 scan certs, 1D ray cert, 41/41 logs & census
+├── v4_cert_10000.json                           # Re-certified v5.2.1 exhaustive Klein V4 ceiling (a <= 10,000)
 ├── minus_cert_4097_6500.json                    # Legacy v1.3 exhaustive Mode -1 ceiling (a <= 6500)
 ├── plus_cert_4097_6000.json                     # Legacy v1.3 exhaustive Mode +1 ceiling (a <= 6000)
 ├── plus_cert_2106_2999.json                     # Legacy v1.3 Mode +1 discovery block (2647, 910)
-├── .github/workflows/verify_pr.yml              # Automated Zero-RNG CI verification workflow
+├── .github/workflows/verify_pr.yml              # Automated Zero-RNG CI verification workflow (41/41 + SHA-256)
 ├── README.md                                    # Project documentation & frontier hunt guide
 └── LICENSE                                      # MIT License
 ```
@@ -423,7 +422,7 @@ If you use the theorems, certificates, or Zero-RNG C99/GMP verification suite in
   month        = {dec},
   version      = {v2.0-OMNI},
   publisher    = {GitHub / Zenodo},
-  url          = {[https://github.com/Dr-Logvinovich/klein-v4-mirror-primes](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes)}
+  url          = {https://github.com/Dr-Logvinovich/klein-v4-mirror-primes}
 }
 ```
 
