@@ -25,7 +25,7 @@ Every sector below can be run in Google Colab (`Klein_V4_World_Hunt.ipynb`) or o
 | :---: | :---: | :---: | :--- | :--- |
 | `P-01` | `4096 -> 3000` | 904–1,234 | **COMPLETE** | **V. Logvinovich & J.-C. Perez** — 0 hits (`648,601` cands verified) |
 | `P-02` | `2999 -> 2106` | 634–903 | `OPEN` | **< 1 min on Colab** — completes full `+1` catalog up to `a = 4096` |
-| `P-03` | `6000 -> 4097` | 1,234–1,806 | `OPEN` | **~9 min on 2-core Colab** (`λ ≈ 0.89`, first 1,200+ digit `+1` record!) |
+| `P-03` | `6000 -> 4097` | 1,234–1,806 | **SUBMITTED** | **André Slabber (MooreTech)** — 0 hits ([scan cert](records/P-03_scan_cert.json)) |
 | `P-04` | `8500 -> 6001` | 1,807–2,559 | `OPEN` | Target: 2,000+ digit Hamming-weight-3 bilateral mirror pair |
 | `P-05` | `12000 -> 8501` | 2,559–3,613 | `OPEN` | Target: 3,000+ digit Hamming-weight-3 bilateral mirror pair |
 

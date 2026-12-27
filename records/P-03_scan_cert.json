@@ -1,0 +1,19 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+  "engine": "v4.1-APEX-LIVE",
+  "mode": "+1",
+  "a_start": 6000,
+  "a_end": 4097,
+  "full_triangle": false,
+  "resonant_mod": 1,
+  "sieve_limit": 2000000,
+  "exhaustive_completed": true,
+  "floors_scanned": 1904,
+  "floors_eliminated_by_covering_theorems": 476,
+  "live_candidates_sieved": 1201424,
+  "survivors_tested": 16407,
+  "hits_count": 0,
+  "hits": [],
+  "elapsed_sec": 109.08,
+  "sha256_scan_certificate": "b0cb8baba987c17fa1b058840dc7a5e4b468c87cb9ffce88d20e1eec39434a44"
+}

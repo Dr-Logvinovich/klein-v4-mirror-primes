@@ -64,6 +64,21 @@
           761
         ]
       ]
+    },
+    {
+      "mode": "+1",
+      "band": "2b+1 <= a <= 3b",
+      "range": [
+        4097,
+        6000
+      ],
+      "floors_total": 1904,
+      "candidates_sieved": 1201424,
+      "survivors_tested": 16407,
+      "hits_found": 0,
+      "hits_pairs": [],
+      "sha256_prefix": "b0cb8baba987c17f",
+      "contributor": "André Slabber (MooreTech)"
     }
   ],
   "bilateral_certificates": [
