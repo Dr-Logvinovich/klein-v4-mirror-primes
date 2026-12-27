@@ -11,7 +11,7 @@ Every sector below can be run in Google Colab (`Klein_V4_World_Hunt.ipynb`) or o
 | Sector ID | Range $a$ | Digit Scale | Status | Discoverer / Notes |
 | :---: | :---: | :---: | :--- | :--- |
 | `M-01` | `4096 -> 2113` | 636–1,234 | **COMPLETE** | **V. Logvinovich & J.-C. Perez** — Hits: `(3707, 1338)` [1,117d], `(2176, 761)` [656d] |
-| `M-02` | `6500 -> 4097` | 1,234–1,957 | `OPEN` | ~28 min on 2-core Colab (`λ ≈ 1.08`, 66% chance of ≥1 hit) |
+| `M-02` | `6500 -> 4097` | 1,234–1,957 | **COMPLETE** | **André Slabber (MooreTech)** — 0 hits (2,404 floors scanned, SHA-256 `a4e9982e4e299ab43ad658a28c76d2d59d96ea287ea28b802b0b9fc9d4631e90`) |
 | `M-03` | `8000 -> 6501` | 1,957–2,409 | `OPEN` | Target: First 2,000+ digit bilaterally proven binary emirp |
 | `M-04` | `10000 -> 8001` | 2,409–3,011 | `OPEN` | Target: 2,500–3,000 digits |
 | `M-05` | `12000 -> 10001` | 3,011–3,613 | `OPEN` | Includes super-shielded resonant floor `a = 11519` (`HL Boost = 18.97`) |
