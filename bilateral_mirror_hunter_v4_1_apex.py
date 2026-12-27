@@ -1631,7 +1631,7 @@ def main():
                    help="Pairs per worker micro-batch (0 = auto-tuned 8-64 for live progress bar every ~2-4s)")
     p.add_argument("--workers", type=int, default=max(1, os.cpu_count() or 1), help="CPU worker processes")
     p.add_argument("--max-hits", type=int, default=1, help="Stop after finding N hits (0 = exhaustive scan)")
-    p.add_argument("--full-triangle", action="store_true", help="Scan 1 <= b < a/2 (instead of 100% bilateral proven band)")
+    p.add_argument("--full-triangle", action="store_true", help="Scan 1 <= b < a/2 (instead of 100%% bilateral proven band)")
     p.add_argument("--resonant-mod", type=int, default=1,
                    help="Mode '-1' super-shielded floors only: (a+1) == 0 mod M (e.g. 120, 360, 840; 1 = all floors)")
     p.add_argument("--bar-style", choices=["cr", "line"], default="cr",
