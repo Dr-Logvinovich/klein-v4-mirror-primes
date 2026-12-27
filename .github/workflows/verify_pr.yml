@@ -42,18 +42,33 @@ jobs:
           python3 verify_omni_standalone.py twin- 3445 1596 1 19
           python3 verify_omni_standalone.py +1 2647 910 5 3
 
-      - name: Deterministically Verify All 18 Registry Records & All Signed SHA-256 Scan/Ray Certs
+      - name: Deterministically Verify All Registry Records & All Signed SHA-256 Scan/Ray Certs
         run: |
           python3 - <<'PY'
-          import glob, hashlib, importlib.util, json, pathlib, time
+          import hashlib, importlib.util, json, pathlib, time
 
-          # 1. Verify all 18 entries in records/verified_registry_v2_0.json
+          # 1. Verify all entries in records/verified_registry_v2_0.json (explicit non-zero count)
           spec = importlib.util.spec_from_file_location("omni", "bilateral_mirror_hunter_v5_2_1_omni.py")
           omni = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(omni)
 
           reg_path = pathlib.Path("records/verified_registry_v2_0.json")
-          reg = json.loads(reg_path.read_text(encoding="utf-8"))
+          raw_reg = json.loads(reg_path.read_text(encoding="utf-8"))
+          if isinstance(raw_reg, dict):
+              reg = (
+                  raw_reg.get("bilateral_certificates")
+                  or raw_reg.get("records")
+                  or raw_reg.get("entries")
+                  or raw_reg.get("pairs")
+                  or []
+              )
+          else:
+              reg = raw_reg
+
+          assert isinstance(reg, list) and len(reg) >= 18, (
+              f"Expected >= 18 registry records in {reg_path}, found {len(reg)}"
+          )
+
           t0 = time.time()
           for rec in reg:
               mode = rec["mode"]
@@ -74,12 +89,16 @@ jobs:
               )
           print(f"[PASS] Verified {len(reg)}/{len(reg)} deterministic registry proofs in {time.time() - t0:.2f}s")
 
-          # 2. Verify SHA-256 integrity of all scan & 1D-ray certificates (root + records/scan_certs/)
-          cert_files = sorted(set(glob.glob("*_cert_*.json") + glob.glob("records/scan_certs/*.json")))
+          # 2. Recursively discover and verify EVERY scan/ray certificate anywhere in the repo
           scan_ok = 0
           ray_ok = 0
-          for fp in cert_files:
-              data = json.loads(pathlib.Path(fp).read_text(encoding="utf-8"))
+          for fp in sorted(pathlib.Path(".").rglob("*.json")):
+              if any(part.startswith(".") for part in fp.parts):
+                  continue
+              name_l = fp.name.lower()
+              is_cert_named = ("cert" in name_l) and ("summary" not in name_l)
+              data = json.loads(fp.read_text(encoding="utf-8"))
+
               if isinstance(data, dict) and "sha256_scan_certificate" in data:
                   body = {k: v for k, v in data.items() if k != "sha256_scan_certificate"}
                   digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
@@ -91,6 +110,8 @@ jobs:
                       digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
                       assert digest == entry["sha256_ray_certificate"], f"Bad ray SHA-256 in {fp}"
                       ray_ok += 1
+              elif is_cert_named:
+                  raise AssertionError(f"Certificate-named file missing valid SHA-256 field: {fp}")
 
           assert scan_ok >= 21, f"Expected >= 21 scan certs, found {scan_ok}"
           assert ray_ok >= 3, f"Expected >= 3 ray certs, found {ray_ok}"
