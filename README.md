@@ -1,5 +1,5 @@
 # Bilateral Klein $`V_4`$ Binary Mirror Primes
-
+[![Zero-RNG Deterministic Verification](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml/badge.svg)](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v1.3-183e6c.svg)](Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.pdf)
 [![Engine](https://img.shields.io/badge/Engine-v4.1--APEX--LIVE-0f766e.svg)](bilateral_mirror_hunter_v4_1_apex.py)
