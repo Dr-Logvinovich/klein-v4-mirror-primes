@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[a4paper, margin=2.10cm]{geometry}
+\usepackage[a4paper, margin=2.05cm]{geometry}
 \usepackage[english]{babel}
 
 \usepackage{amsmath, amssymb, amsthm, mathtools}
@@ -53,8 +53,8 @@
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
 
 % Recursion-safe line breaks after \_ inside \texttt{...}
 \DeclareRobustCommand{\_}{\textunderscore\allowbreak}
@@ -134,7 +134,7 @@ Following our Zero-RNG open-science discipline~\cite{perez2010,logvinovich2026_f
 \midrule
 Exact theory (Level~A) & 11 theorems/props. & 5 cubic-band proofs, 6 dead-floor coverings, 2-adic shielding obstruction, Stern XOR-cube bijection, Fermat $k=2^m\ge 8$ impossibility, mod-4 lock, Ramanujan--Nagell guard \\
 Proven OMNI registry & 18 proven records & \textbf{2,007d} \texttt{goldbach-2k} ($2^{6665}$), \textbf{1,547d} \texttt{antisense+}, \textbf{1,293d} \texttt{cc2}, \textbf{1,292d} \texttt{cc1} (SG), \textbf{1,117d} $-1$, \textbf{1,038d} \texttt{twin-}, \textbf{1,007d} \texttt{goldbach-2k} ($2^{3345}$), \textbf{797d} $+1$ \\
-Legacy + mirror ceilings & $+1 \le 6000,\; -1 \le 6500$ & 100\% SHA-256 closed including re-run \texttt{P-01} (\texttt{f2d8c008\ldots}) and \texttt{M-01} (\texttt{57a19e59\ldots}); $V_4$ unique to $a = 10{,}000$ (\texttt{0d855c28\ldots}) \\
+Legacy + mirror ceilings & $+1 \le 6000,\; -1 \le 6500$ & 100\% SHA-256 closed including re-run \texttt{P-01} (\texttt{f2d8c008\ldots}) and \texttt{M-01} (\texttt{57a19e59\ldots}); $V_4$ unique to $a = 10{,}000$ (\texttt{7d74390e\ldots}) \\
 Rare 3--4-prime ceilings & $a \le 3000\text{--}5000$ & Exhaustive 0-hit bilateral band proofs for \texttt{twin-v4} ($5000$), \texttt{bitwin} ($5000$), \textup{\texttt{sg-mirror}} ($4000$), \texttt{cc1}/\texttt{cc2} $L=3$ ($3000$) \\
 1D near-palindrome rays & $b \le 15{,}000$ ($a \le 30002$) & Exhaustive scan $>9{,}032$ digits along $a=2b+\delta$ ($\delta \in \{1,2\}$); confirms $(19,9)$ and $(8,3)$ largest; tail $< 6.92\times 10^{-4}$ \\
 Hardened engine & \texttt{v5.2.1-OMNI-HARDENED} & 14-mode C99/GMP engine, hardened AST Zero-RNG firewall, lossless \texttt{--resume}, 41/41 self-tests, MIT License \\
@@ -560,7 +560,7 @@ Direct verification confirms that condition~(2a) cannot be omitted: composite $q
 
 % ================= PANEL B: 14-MODE M=120 TORUS SURVIVAL RANKING =================
 \begin{scope}[shift={(8.85,0)}]
-    \node[anchor=south west, font=\bfseries\footnotesize, text=accentblue] at (-1.10, 4.15) {B. Exact $M = 120$ Torus Survival (Selected Modes)};
+    \node[anchor=south west, font=\bfseries\footnotesize, text=accentblue] at (-0.95, 4.15) {B. $M = 120$ Torus Survival (Selected Modes)};
     \draw[->, thick] (0,0) -- (6.55,0) node[right, font=\tiny] {Surv.\ \%};
     \draw[->, thick] (0,0) -- (0,3.60);
     % Horizontal bars: scale 10% = 2.0 cm (max 28.7% = 5.74 cm)
@@ -679,7 +679,7 @@ Selected new multi-thousand-digit flagship discoveries from Table~\ref{tab:regis
 
 \subsection{Exhaustive Cryptographic Scan Certificates and 1D Ray Ceilings}
 
-Table~\ref{tab:scans_v2} consolidates all exhaustive and record-producing scan certificates across \texttt{v1.3} (4 immutable ceilings) and \texttt{v2.0} (17 newly signed \texttt{v5.2.1} SHA-256 certificates). Notably, the two formerly ``logged'' \texttt{v2.1} sectors \texttt{P-01} ($+1$, $3000\text{--}4096$) and \texttt{M-01} ($-1$, $2113\text{--}4096$) have now been re-run under \texttt{v5.2.1}, giving 100\% end-to-end cryptographic SHA-256 coverage of the $+1$ ceiling to $a = 6{,}000$ and the $-1$ ceiling to $a = 6{,}500$. In addition, exhaustive scans inside the bilateral proof band establish zero hits for \texttt{twin-v4} ($a \le 5{,}000$), \texttt{bitwin} ($L=2, a \le 5{,}000$), \textup{\texttt{sg-mirror}} ($a \le 4{,}000$), and \texttt{cc1}/\texttt{cc2} ($L=3, a \le 3{,}000$).
+Table~\ref{tab:scans_v2} consolidates all exhaustive and record-producing scan certificates across \texttt{v1.3} (3 immutable legacy ceilings) and \texttt{v2.0} (18 newly signed \texttt{v5.2.1} SHA-256 certificates, including the re-certified $V_4$ ceiling \texttt{v4\_cert\_10000.json}). Notably, the two formerly ``logged'' \texttt{v2.1} sectors \texttt{P-01} ($+1$, $3000\text{--}4096$) and \texttt{M-01} ($-1$, $2113\text{--}4096$) have now been re-run under \texttt{v5.2.1}, giving 100\% end-to-end cryptographic SHA-256 coverage of the $+1$ ceiling to $a = 6{,}000$ and the $-1$ ceiling to $a = 6{,}500$. In addition, exhaustive scans inside the bilateral proof band establish zero hits for \texttt{twin-v4} ($a \le 5{,}000$), \texttt{bitwin} ($L=2, a \le 5{,}000$), \textup{\texttt{sg-mirror}} ($a \le 4{,}000$), and \texttt{cc1}/\texttt{cc2} ($L=3, a \le 3{,}000$).
 
 \begin{table}[htbp]
 \centering
@@ -692,7 +692,7 @@ Table~\ref{tab:scans_v2} consolidates all exhaustive and record-producing scan c
 \toprule
 \textbf{Certificate File} & \textbf{Mode} & \textbf{Range} & \textbf{Exh.?} & \textbf{Floors (FW)} & \textbf{Live Cands} & \textbf{Surv.} & \textbf{Hits} & \textbf{Time (s)} & \textbf{SHA-256 Prefix} \\
 \midrule
-\texttt{v4\_cert\_10000.json} & \texttt{v4} & $20\text{--}10000$ & Yes & 9,981 (6,100) & 9,719,964 & 5,172 & 0 & 651.58 & \texttt{0d855c28c2667f9a} \\
+\texttt{v4\_cert\_10000.json} & \texttt{v4} & $20\text{--}10000$ & Yes & 9,981 (6,100) & 9,719,964 & 5,172 & 0 & 611.06 & \texttt{7d74390ec4ad6047} \\
 \texttt{minus\_cert\_4097\_6500.json} & \texttt{-1} & $4097\text{--}6500$ & Yes & 2,404 (0) & 2,121,129 & 40,360 & 0 & 2,187.63 & \texttt{6ad2c4f9c1e9073b} \\
 \texttt{w3\_M01\_minus\_2113\_4096} & \texttt{-1} & $2113\text{--}4096$ & Yes & 1,984 (0) & 1,025,067 & 22,794 & 2 & 300.99 & \texttt{57a19e595e989c16} \\
 \texttt{plus\_cert\_4097\_6000.json} & \texttt{+1} & $4097\text{--}6000$ & Yes & 1,904 (476) & 1,201,424 & 16,407 & 0 & 824.47 & \texttt{a4b8b987bf7de9b9} \\
