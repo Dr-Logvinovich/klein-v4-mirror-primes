@@ -1,0 +1,1 @@
+[-1] Author=Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/) | a=16229 b=7820 c=8409 bits=16230 digits=4886 w_N=1 w_R=4 sha256=a1a19334eed817ee417bc7a0e980da98827c3ba723547b4a4b311c199feaf3d2 | 100% DETERMINISTIC BILATERAL PROVEN (Riesel LLR + Bilateral Morrison Q=-1)
