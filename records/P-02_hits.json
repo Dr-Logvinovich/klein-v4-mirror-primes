@@ -1,0 +1,17 @@
+[
+  {
+    "author": "Victor Logvinovich & Jean-Claude Perez (https://github.com/Dr-Logvinovich/)",
+    "engine": "v4.1-APEX-LIVE",
+    "mode": "+1",
+    "a": 2647,
+    "b": 910,
+    "a_minus_b": 1737,
+    "bits": 2648,
+    "decimal_digits": 797,
+    "witness_N": 5,
+    "witness_R": 3,
+    "proof_status": "100% DETERMINISTIC BILATERAL PROVEN (Proth + Bilateral Pocklington)",
+    "sha256_cert": "ea79ae12c5c50374a29533d5564065bdd321131f40078b2990cb2de5f64daa56",
+    "verify_sec": 0.0084
+  }
+]
