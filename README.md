@@ -1,4 +1,4 @@
-# Bilateral Klein $V_4$ Binary Mirror Primes
+# Bilateral Klein $`V_4`$ Binary Mirror Primes
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v1.3-183e6c.svg)](Logvinovich_Perez_Klein_V4_Mirror_Primes_v1_3.pdf)
@@ -7,7 +7,7 @@
 [![OEIS A080790](https://img.shields.io/badge/OEIS-A080790-b45309.svg)](https://oeis.org/A080790)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dr-Logvinovich/klein-v4-mirror-primes/blob/main/Klein_V4_World_Hunt.ipynb)
 
-**Deterministic 4-Integer Certificates, Covering-System Dead-Floor Theorems, and Exhaustive Verification of the $(19, 9)$ Quartet to $2^{10001}$**
+### Deterministic 4-Integer Certificates, Covering-System Dead-Floor Theorems, and Exhaustive Verification of the $`(19, 9)`$ Quartet to $`2^{10001}`$
 
 **Authors:**
 * **Victor Logvinovich** ([ORCID 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955) · [GitHub](https://github.com/Dr-Logvinovich/)) — Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics), Kobrin, Belarus.
@@ -20,9 +20,9 @@
 
 ## Why This Matters
 
-A **binary mirror prime** (base-2 emirp) is a prime $N$ whose binary reversal $R = \mathrm{rev}_2(N) \ne N$ is also prime. For generic large primes, reversing the bits destroys any known algebraic factorization of $N \pm 1$, forcing probabilistic primality tests (Miller–Rabin / Baillie–PSW) or heavy ECPP proofs.
+A **binary mirror prime** (base-2 emirp) is a prime $`N`$ whose binary reversal $`R = \mathrm{rev}_2(N) \ne N`$ is also prime. For generic large primes, reversing the bits destroys any known algebraic factorization of $`N \pm 1`$, forcing probabilistic primality tests (Miller–Rabin / Baillie–PSW) or heavy ECPP proofs.
 
-We resolve this bottleneck by acting with the **Klein four-group** $V_4 = \langle \mathrm{rev}_{a+1}, \mathrm{comp}_{a+1} \rangle$ on each $(a+1)$-bit odd dyadic floor $\mathcal{O}_{a+1} \subset (2^a, 2^{a+1})$ with $1 \le b < a/2$ and $c = a - b$:
+We resolve this bottleneck by acting with the **Klein four-group** $`V_4 = \langle \mathrm{rev}_{a+1}, \mathrm{comp}_{a+1} \rangle`$ on each $`(a+1)`$-bit odd dyadic floor $`\mathcal{O}_{a+1} \subset (2^a, 2^{a+1})`$ with $`1 \le b \lt a/2`$ and $`c = a - b`$:
 
 ```text
           N+ (Hamming weight 3)             rev_(a+1)             R+ (Proth +1)
@@ -35,16 +35,16 @@ We resolve this bottleneck by acting with the **Klein four-group** $V_4 = \langl
     2^(a+1) - 2^b - 1  [= 3 mod 4]     <----------------->   (2^(b+1) - 1) * 2^(a-b) - 1
 ```
 
-Inside two explicit linear bands—$2b+1 \le a \le 3b$ (**Mode `+1`**) and $2b+1 \le a \le 3b-2,\, b \ge 3$ (**Mode `-1`**)—the known factor $2^b$ in $N_+ - 1$ or $N_- + 1$ exceeds $N^{1/3}$ while the mirror $R_\pm$ satisfies the Proth/Riesel threshold $k < 2^{a-b}$. Consequently, **both primes in every pair** admit a **100% deterministic proof** compressed into **4 integers** $(a, b, w_N, w_R)$ or $(a, b, P_N, P_R)$, independently verifiable in **under 1 second** with zero external libraries.
+Inside two explicit linear bands — $`2b + 1 \le a \le 3b`$ (**Mode `+1`**) and $`2b + 1 \le a \le 3b - 2`$ with $`b \ge 3`$ (**Mode `-1`**) — the known factor $`2^b`$ in $`N_+ - 1`$ or $`N_- + 1`$ exceeds $`N^{1/3}`$ while the mirror $`R_\pm`$ satisfies the Proth/Riesel threshold $`k \lt 2^{a-b}`$. Consequently, **both primes in every pair** admit a **100% deterministic proof** compressed into **4 integers** $`(a, b, w_N, w_R)`$ or $`(a, b, P_N, P_R)`$, independently verifiable in **under 1 second** with zero external libraries.
 
 ### Proven Milestones (Level A — Zero Free Parameters)
 
 | Component | Scope / Bound | Verified Result |
 | :--- | :--- | :--- |
-| **Exact Theorems** | 5 Theorems + 2 Props. | Klein $V_4$ coprimality, palindrome impossibility, Bilateral Proth–Pocklington, Bilateral Riesel–Morrison ($Q=-1$), 25% `+1` & 61.11% $V_4$ dead-floor coverings, Hardy–Littlewood density law |
-| **Mode `-1` Flagship** | `(3707, 1338, 8, 3)` | **3,708 bits / 1,117 digits** — exhaustively proven largest bilateral `-1` pair up to $a = 6500$ ($2^{6501}$, 1,957 digits) |
-| **Mode `+1` Flagship** | `(2647, 910, 5, 3)` | **2,648 bits / 797 digits** — exhaustively proven largest bilateral `+1` pair up to $a = 6000$ ($2^{6001}$, 1,807 digits) |
-| **$V_4$ Quartet Uniqueness** | $a \in [20, 10000]$ | **24,994,919 pairs** verified (0 hits) — proves $(19, 9)$ is the unique nontrivial Klein $V_4$ prime quartet up to $2^{10001} \approx 10^{3010.6}$ (Cramér tail $< 6.58 \times 10^{-7}$) |
+| **Exact Theorems** | 5 Theorems + 2 Props. | Klein $`V_4`$ coprimality, palindrome impossibility, Bilateral Proth–Pocklington, Bilateral Riesel–Morrison ($`Q = -1`$), 25% `+1` & 61.11% $`V_4`$ dead-floor coverings, Hardy–Littlewood density law |
+| **Mode `-1` Flagship** | `(3707, 1338, 8, 3)` | **3,708 bits / 1,117 digits** — exhaustively proven largest bilateral `-1` pair up to $`a = 6500`$ ($`2^{6501}`$, 1,957 digits) |
+| **Mode `+1` Flagship** | `(2647, 910, 5, 3)` | **2,648 bits / 797 digits** — exhaustively proven largest bilateral `+1` pair up to $`a = 6000`$ ($`2^{6001}`$, 1,807 digits) |
+| $`\mathbf{V_4}`$ **Quartet Uniqueness** | $`a \in [20, 10000]`$ | **24,994,919 pairs** verified (0 hits) — proves $`(19, 9)`$ is the unique nontrivial Klein $`V_4`$ prime quartet up to $`2^{10001} \approx 10^{3010.6}`$ (Cramér tail $`\lt 6.58 \times 10^{-7}`$) |
 | **Zero-RNG Engine** | `v4.1-APEX-LIVE` | Auto-compiled C99 APEX unified sieve (`< 5 MB` RAM/worker), GMP Base-2 Euler pre-filter, automatic AST Zero-RNG firewall, 10/10 self-tests |
 
 ---
@@ -52,17 +52,17 @@ Inside two explicit linear bands—$2b+1 \le a \le 3b$ (**Mode `+1`**) and $2b+1
 ## Flagship Discoveries (100% Bilaterally Proven)
 
 ### Mode `-1` Flagship — 3,708 bits / 1,117 exact decimal digits
-* **Certificate:** `(mode = -1, a = 3707, b = 1338, P_N = 8, P_R = 3)` · **Band check:** $2677 \le 3707 \le 4012$
+* **Certificate:** `(mode = -1, a = 3707, b = 1338, P_N = 8, P_R = 3)` · **Band check:** $`2677 \le 3707 \le 4012`$
 * **Formulas:**
-  * $N_- = 2^{3708} - 2^{1338} - 1 = \texttt{165662389785358248000531}\dots\texttt{935191972100537489293311}$
-  * $R_- = (2^{1339} - 1)\cdot 2^{2369} - 1 = \texttt{165662389785358248000531}\dots\texttt{302490387900530419564543}$
-* **Proof law:** Riesel LLR ($Q = 1$) + Bilateral Morrison ($Q = -1$) · **SHA-256:** `9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3`
+  * $`N_- = 2^{3708} - 2^{1338} - 1 =`$ `165662389785358248000531...935191972100537489293311`
+  * $`R_- = (2^{1339} - 1) \cdot 2^{2369} - 1 =`$ `165662389785358248000531...302490387900530419564543`
+* **Proof law:** Riesel LLR ($`Q = 1`$) + Bilateral Morrison ($`Q = -1`$) · **SHA-256:** `9bb13f97ecdb345e62cec7d057541286de01cdf1203b0b69baf01e542def99b3`
 
 ### Mode `+1` Flagship — 2,648 bits / 797 exact decimal digits
-* **Certificate:** `(mode = +1, a = 2647, b = 910, w_N = 5, w_R = 3)` · **Band check:** $1821 \le 2647 \le 2730$
+* **Certificate:** `(mode = +1, a = 2647, b = 910, w_N = 5, w_R = 3)` · **Band check:** $`1821 \le 2647 \le 2730`$
 * **Formulas:**
-  * $N_+ = 2^{2647} + 2^{910} + 1 = \texttt{670499599162632988765528}\dots\texttt{024942331863720999780353}$
-  * $R_+ = (2^{910} + 1)\cdot 2^{1737} + 1 = \texttt{670499599162632988765528}\dots\texttt{651775871211998596300801}$
+  * $`N_+ = 2^{2647} + 2^{910} + 1 =`$ `670499599162632988765528...024942331863720999780353`
+  * $`R_+ = (2^{910} + 1) \cdot 2^{1737} + 1 =`$ `670499599162632988765528...651775871211998596300801`
 * **Proof law:** Proth + Bilateral Pocklington · **SHA-256:** `ea79ae12c5c50374a29533d5564065bdd321131f40078b2990cb2de5f64daa56`
 
 ---
@@ -114,7 +114,7 @@ Every hunt command below automatically enforces the AST Zero-RNG firewall on sta
 
 ### 1. Flagship World Record Hunt — First 2,000+ Digit Bilateral Mirror Prime (Mode `-1`, Sector `M-03`)
 
-Scans the open sector immediately above our exhaustive Mode `-1` ceiling $a = 6500$ (1,957–2,409 decimal digits). Mode `-1` has **0% dead floors** and **$1.81\times$ higher Hardy–Littlewood fertility** ($C_{\mathrm{band}}(-1) \approx 4.12$ vs. $C_{\mathrm{band}}(+1) \approx 2.28$):
+Scans the open sector immediately above our exhaustive Mode `-1` ceiling $`a = 6500`$ (1,957–2,409 decimal digits). Mode `-1` has **0% dead floors** and **1.81× higher Hardy–Littlewood fertility** ($`C_{\mathrm{band}}(-1) \approx 4.12`$ vs. $`C_{\mathrm{band}}(+1) \approx 2.28`$):
 
 ```bash
 python3 bilateral_mirror_hunter_v4_1_apex.py \
@@ -126,7 +126,7 @@ python3 bilateral_mirror_hunter_v4_1_apex.py \
 
 ### 2. Turbo Super-Shielded Record Sniper — 3,000–3,600+ Digits (`--resonant-mod 360`)
 
-By Proposition 5.1, whenever $\mathrm{ord}_p(2) \mid (a + 1)$ in Mode `-1`, the prime $p$ is **100% algebraically blocked** from dividing either $N_-$ or $R_-$ for every $b$. Running with `--resonant-mod 360` concentrates compute exclusively on super-shielded floors with up to **$6.47\times$ density boost**:
+By Proposition 5.1, whenever $`\mathrm{ord}_p(2) \mid (a + 1)`$ in Mode `-1`, the prime $`p`$ is **100% algebraically blocked** from dividing either $`N_-`$ or $`R_-`$ for every $`b`$. Running with `--resonant-mod 360` concentrates compute exclusively on super-shielded floors with up to **6.47× density boost**:
 
 ```bash
 python3 bilateral_mirror_hunter_v4_1_apex.py \
@@ -136,18 +136,18 @@ python3 bilateral_mirror_hunter_v4_1_apex.py \
   --out-json resonant_record_hits.json --out-txt resonant_record_hits.txt
 ```
 
-**Top Super-Shielded Mode `-1` Target Floors** (all 302 odd primes $3 \le p \le 2000$):
+**Top Super-Shielded Mode `-1` Target Floors** (all 302 odd primes $`3 \le p \le 2000`$):
 
-| Floor $a$ | $a + 1$ | Digits | $\mathfrak{S}_-(a)$ | Boost vs. Avg ($2.97$) | Small Primes $\le 200$ Completely Blocked |
+| Floor $`a`$ | $`a + 1`$ | Digits | $`\mathfrak{S}_-(a)`$ | Boost vs. Avg ($`2.97`$) | Small Primes $`\le 200`$ Completely Blocked |
 | :--- | :--- | ---: | ---: | ---: | :--- |
-| `3707` *(flagship)* | $3708 = 36 \cdot 103$ | 1,117 | `6.43` | `2.17x` | 22 primes: `3, 5, 7, 13, 19, 31, 37, 43, ...` |
-| `9359` | $9360 = 2^4 \cdot 3^2 \cdot 5 \cdot 13$ | 2,818 | `14.49` | `4.88x` | 28 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| `10079` | $10080 = 2^5 \cdot 3^2 \cdot 5 \cdot 7$ | 3,035 | `13.44` | `4.53x` | 25 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| `10799` | $10800 = 2^4 \cdot 3^3 \cdot 5^2$ | 3,252 | `16.10` | `5.42x` | 26 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| **`11519`** | **$11520 = 2^8 \cdot 3^2 \cdot 5$** | **3,468** | **`19.21`** | **`6.47x`** | **29 primes:** `3, 5, 7, 11, 13, 17, 19, 23, ...` |
-| `15119` | $15120 = 2^4 \cdot 3^3 \cdot 5 \cdot 7$ | 4,552 | `16.68` | `5.62x` | 29 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
+| `3707` *(flagship)* | $`3708 = 36 \cdot 103`$ | 1,117 | `6.43` | `2.17x` | 22 primes: `3, 5, 7, 13, 19, 31, 37, 43, ...` |
+| `9359` | $`9360 = 2^4 \cdot 3^2 \cdot 5 \cdot 13`$ | 2,818 | `14.49` | `4.88x` | 28 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
+| `10079` | $`10080 = 2^5 \cdot 3^2 \cdot 5 \cdot 7`$ | 3,035 | `13.44` | `4.53x` | 25 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
+| `10799` | $`10800 = 2^4 \cdot 3^3 \cdot 5^2`$ | 3,252 | `16.10` | `5.42x` | 26 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
+| **`11519`** | $`\mathbf{11520 = 2^8 \cdot 3^2 \cdot 5}`$ | **3,468** | **`19.21`** | **`6.47x`** | **29 primes:** `3, 5, 7, 11, 13, 17, 19, 23, ...` |
+| `15119` | $`15120 = 2^4 \cdot 3^3 \cdot 5 \cdot 7`$ | 4,552 | `16.68` | `5.62x` | 29 primes: `3, 5, 7, 11, 13, 17, 19, 23, ...` |
 
-**Single-Floor Sniper on the #1 Highest-Boost Floor (`a = 11519`, 3,468 digits, 6.47x boost):**
+**Single-Floor Sniper on the #1 Highest-Boost Floor (`a = 11519`, 3,468 digits, 6.47× boost):**
 
 ```bash
 python3 bilateral_mirror_hunter_v4_1_apex.py \
@@ -158,7 +158,7 @@ python3 bilateral_mirror_hunter_v4_1_apex.py \
 
 ### 3. Mode `+1` World Record Hunt — 1,800–2,559+ Digits (Sector `P-04`)
 
-Scans immediately above our exhaustive Mode `+1` ceiling $a = 6000$ (skips 25% of floors algebraically via Theorem 4.1 + fused cyclotomic filter):
+Scans immediately above our exhaustive Mode `+1` ceiling $`a = 6000`$ (skips 25% of floors algebraically via Theorem 4.1 + fused cyclotomic filter):
 
 ```bash
 python3 bilateral_mirror_hunter_v4_1_apex.py \
@@ -168,9 +168,9 @@ python3 bilateral_mirror_hunter_v4_1_apex.py \
   --scan-cert P-04_scan_cert.json
 ```
 
-### 4. Exhaustive Klein $V_4$ Quartet Frontier — Beyond $2^{10001}$ (Sector `V4-02`)
+### 4. Exhaustive Klein $`V_4`$ Quartet Frontier — Beyond $`2^{10001}`$ (Sector `V4-02`)
 
-Extends the uniqueness proof of the 20-bit quartet $(19, 9)$ past 3,011 digits (eliminates 61.11% of floors in $O(1)$ via Theorem 4.2):
+Extends the uniqueness proof of the 20-bit quartet $`(19, 9)`$ past 3,011 digits (eliminates 61.11% of floors in $`O(1)`$ via Theorem 4.2):
 
 ```bash
 python3 bilateral_mirror_hunter_v4_1_apex.py \
@@ -225,16 +225,16 @@ python3 bilateral_mirror_hunter_v4_1_apex.py --export-latex M-03_hits.json
 
 | Flag | Default | Description |
 | :--- | :--- | :--- |
-| `--mode {+1,-1,v4}` | `-1` | `-1` (Riesel–Morrison 1-zero), `+1` (Proth–Pocklington wt=3), `v4` (Klein $V_4$ quartet) |
-| `--a-start INT` | `11520` | Top floor exponent $a$ (search descends from `--a-start` down to `--a-end`) |
-| `--a-end INT` | `8000` | Bottom floor exponent $a$ |
-| `--sieve-limit INT` | `0` | Odd prime cutoff $S$ for C99 sieve (`0` = auto-tuned optimal limit, up to `6,000,000`) |
+| `--mode {+1,-1,v4}` | `-1` | `-1` (Riesel–Morrison 1-zero), `+1` (Proth–Pocklington wt=3), `v4` (Klein $`V_4`$ quartet) |
+| `--a-start INT` | `11520` | Top floor exponent $`a`$ (search descends from `--a-start` down to `--a-end`) |
+| `--a-end INT` | `8000` | Bottom floor exponent $`a`$ |
+| `--sieve-limit INT` | `0` | Odd prime cutoff $`S`$ for C99 sieve (`0` = auto-tuned optimal limit, up to `6,000,000`) |
 | `--chunk-size INT` | `64` | Floors per C99 sieve chunk |
 | `--micro-batch INT` | `0` | Surviving pairs per worker batch (`0` = auto-tuned `8–64` for live 2–4s bar updates) |
 | `--workers INT` | CPU count | Number of parallel GMP worker processes |
-| `--max-hits INT` | `1` | Stop cleanly after finding $N$ hits (`0` = exhaustive scan of the full range) |
-| `--full-triangle` | off | Scan full triangle $1 \le b < a/2$ (outside bilateral band, $N_\pm$ verified via strong PRP) |
-| `--resonant-mod INT` | `1` | Mode `-1` resonant filter: scan only floors with $(a+1) \equiv 0 \pmod M$ (e.g., `120`, `360`, `840`) |
+| `--max-hits INT` | `1` | Stop cleanly after finding $`N`$ hits (`0` = exhaustive scan of the full range) |
+| `--full-triangle` | off | Scan full triangle $`1 \le b \lt a/2`$ (outside bilateral band, $`N_\pm`$ verified via strong PRP) |
+| `--resonant-mod INT` | `1` | Mode `-1` resonant filter: scan only floors with $`(a + 1) \equiv 0 \pmod M`$ (e.g., `120`, `360`, `840`) |
 | `--bar-style {cr,line}` | `cr` | `cr` (single updating bar for terminal/Colab) or `line` (append log lines for `nohup`/files) |
 | `--no-c` | off | Disable `gcc`/`clang` auto-compilation and force pure-Python fallback sieve |
 | `--resume` | off | Enable crash-safe chunk checkpointing (`<out-json>.state.json`) |
@@ -248,7 +248,7 @@ python3 bilateral_mirror_hunter_v4_1_apex.py --export-latex M-03_hits.json
 
 Every pair below satisfies Theorem 3.1 (`+1`) or Theorem 3.2 (`-1`) and passes `verify_certificate_standalone.py` in `< 1 s`:
 
-| Mode | $a$ | $b$ | $a-b$ | Bits | Digits | Cert $(w_N, w_R)$ / $(P_N, P_R)$ | SHA-256 Receipt (Prefix) |
+| Mode | $`a`$ | $`b`$ | $`a - b`$ | Bits | Digits | Cert $`(w_N, w_R)`$ / $`(P_N, P_R)`$ | SHA-256 Receipt (Prefix) |
 | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :--- |
 | **`-1`** | **3707** | **1338** | **2369** | **3,708** | **1,117** | **`(8, 3)`** | `9bb13f97ecdb345e...` |
 | **`+1`** | **2647** | **910** | **1737** | **2,648** | **797** | **`(5, 3)`** | `ea79ae12c5c50374...` |
@@ -293,7 +293,7 @@ plus_cert_2106_2999.json          : 5471a3d78f3e619c35c7c33ff0d8ff82d4a84bcf6a93
 
 ### Completed Exhaustive Blocks
 
-| Certificate / Sector | Mode | Range $a$ | Floors (DeadFW) | Live Cands | Survivors | Hits | SHA-256 Prefix |
+| Certificate / Sector | Mode | Range $`a`$ | Floors (DeadFW) | Live Cands | Survivors | Hits | SHA-256 Prefix |
 | :--- | :---: | :---: | ---: | ---: | ---: | :---: | :--- |
 | `v4_cert_10000.json` | `v4` | `20–10000` | 9,981 (6,100) | 9,719,964 | 5,172 | 0 | `0d855c28c2667f9a` |
 | [`minus_cert_4097_6500.json`](minus_cert_4097_6500.json) | `-1` | `4097–6500` | 2,404 (0) | 2,121,129 | 40,360 | 0 | `6ad2c4f9c1e9073b` |
@@ -304,11 +304,11 @@ plus_cert_2106_2999.json          : 5471a3d78f3e619c35c7c33ff0d8ff82d4a84bcf6a93
 
 ### Open Sectors (see [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md))
 
-* **`M-03`** (`Mode -1`, $a \in [6501, 8000]$) — Target: first **2,000+ digit** bilaterally proven binary mirror prime!
-* **`M-04`** (`Mode -1`, $a \in [8001, 10000]$) — 2,409–3,011 digits.
-* **`M-05`** (`Mode -1`, $a \in [10001, 12000]$) — 3,011–3,613 digits (contains #1 super-shielded floor $a = 11519$, $6.47\times$ boost).
-* **`P-04`** (`Mode +1`, $a \in [6001, 8500]$) — Target: first **1,800+ digit** Mode `+1` bilateral record.
-* **`V4-02`** (`Mode v4`, $a \in [10001, 15000]$) — Extend Klein $V_4$ quartet uniqueness beyond 3,011 digits.
+* **`M-03`** (`Mode -1`, $`a \in [6501, 8000]`$) — Target: first **2,000+ digit** bilaterally proven binary mirror prime!
+* **`M-04`** (`Mode -1`, $`a \in [8001, 10000]`$) — 2,409–3,011 digits.
+* **`M-05`** (`Mode -1`, $`a \in [10001, 12000]`$) — 3,011–3,613 digits (contains #1 super-shielded floor $`a = 11519`$, 6.47× boost).
+* **`P-04`** (`Mode +1`, $`a \in [6001, 8500]`$) — Target: first **1,800+ digit** Mode `+1` bilateral record.
+* **`V4-02`** (`Mode v4`, $`a \in [10001, 15000]`$) — Extend Klein $`V_4`$ quartet uniqueness beyond 3,011 digits.
 
 ### How to Contribute a Discovery or Scan Certificate (4 Steps)
 
@@ -323,7 +323,7 @@ plus_cert_2106_2999.json          : 5471a3d78f3e619c35c7c33ff0d8ff82d4a84bcf6a93
 
 * **Zero-RNG AST Firewall:** `bilateral_mirror_hunter_v4_1_apex.py` statically audits its own AST (`Import`, `ImportFrom`, `Attribute`, `Call`) on every `--self-test` and automatically at the start of every search run to guarantee bit-for-bit determinism.
 * **Zero-Dependency Verification:** Every record is independently verifiable with `verify_certificate_standalone.py` using only the Python 3 standard library.
-* **Strict Level-A Separation:** All theorems, propositions, certificates, and exhaustive ceilings are strictly proven and explicitly separated from open conjectures (neither infinitude of bilateral mirror pairs nor finiteness of Klein $V_4$ quartets beyond $(19, 9)$ is proved by finite covering systems; $1.676\%$ of $V_4$ cells survive modulo $2520$).
+* **Strict Level-A Separation:** All theorems, propositions, certificates, and exhaustive ceilings are strictly proven and explicitly separated from open conjectures (neither infinitude of bilateral mirror pairs nor finiteness of Klein $`V_4`$ quartets beyond $`(19, 9)`$ is proved by finite covering systems; $`1.676\%`$ of $`V_4`$ cells survive modulo $`2520`$).
 
 ---
 
