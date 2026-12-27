@@ -2,84 +2,97 @@ name: Zero-RNG Deterministic Verification
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
-  verify:
-    name: AST Zero-RNG & Bilateral Primality Audit
+  verify-omni-suite:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.12
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Install gmpy2
+      - name: Install C99 toolchain & gmpy2
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc libgmp-dev libmpfr-dev libmpc-dev
           python3 -m pip install --upgrade pip
-          pip install gmpy2
+          python3 -m pip install gmpy2
 
-      - name: Run 10/10 AST Zero-RNG Self-Tests & C99 Sieve Audit
+      - name: Run 41/41 Zero-RNG Startup Self-Tests (AST Firewall + C99 == Python)
         run: |
-          python3 bilateral_mirror_hunter_v4_1_apex.py --self-test
+          python3 bilateral_mirror_hunter_v5_2_1_omni.py --self-test
+          python3 near_palindrome_ray_hunter.py --self-test
+          python3 verify_omni_standalone.py --self-test
 
-      - name: Independent Pure-Python Verification of Flagship Records
+      - name: Independent Pure-Python Flagship Proofs (Zero External Libraries)
         run: |
-          python3 verify_certificate_standalone.py -1 3707 1338 8 3
-          python3 verify_certificate_standalone.py +1 2647 910 5 3
+          python3 verify_omni_standalone.py goldbach-2k 6665 6581 2724 7 1
+          python3 verify_omni_standalone.py antisense+ 5139 2161 3 5
+          python3 verify_omni_standalone.py -1 3707 1338 8 3
+          python3 verify_omni_standalone.py twin- 3445 1596 1 19
+          python3 verify_omni_standalone.py +1 2647 910 5 3
 
-      - name: Audit Registry & SHA-256 Scan Certificates
+      - name: Deterministically Verify All 18 Registry Records & All Signed SHA-256 Scan/Ray Certs
         run: |
-          python3 - <<'EOF'
-          import hashlib, json, subprocess, sys
-          from pathlib import Path
+          python3 - <<'PY'
+          import glob, hashlib, importlib.util, json, pathlib, time
 
-          # 1. Verify SHA-256 integrity of every exhaustive scan certificate JSON
-          scan_files = sorted(Path(".").rglob("*_cert_*.json"))
-          assert scan_files, "No *_cert_*.json scan certificates found!"
-          for p in scan_files:
-              data = json.loads(p.read_text(encoding="utf-8"))
-              if "sha256_scan_certificate" not in data:
-                  continue
-              expected = data.pop("sha256_scan_certificate")
-              actual = hashlib.sha256(
-                  json.dumps(data, sort_keys=True).encode("utf-8")
-              ).hexdigest()
-              assert actual == expected, f"SHA-256 mismatch in {p}: {actual} != {expected}"
-              print(f"[PASS] Scan cert SHA-256 OK: {p} ({actual[:16]}...)")
+          # 1. Verify all 18 entries in records/verified_registry_v2_0.json
+          spec = importlib.util.spec_from_file_location("omni", "bilateral_mirror_hunter_v5_2_1_omni.py")
+          omni = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(omni)
 
-          # 2. Verify all entries in records/verified_registry.json (if present)
-          reg_path = Path("records/verified_registry.json")
-          if reg_path.exists():
-              raw = json.loads(reg_path.read_text(encoding="utf-8"))
-              entries = raw if isinstance(raw, list) else (
-                  raw.get("records") or raw.get("entries") or raw.get("pairs") or []
-              )
-              checked = 0
-              for r in entries:
-                  mode = r.get("mode")
-                  if mode not in ("+1", "-1"):
-                      continue
-                  a, b = r["a"], r["b"]
-                  wn = r.get("witness_N", r.get("w_N"))
-                  wr = r.get("witness_R", r.get("w_R"))
-                  subprocess.run(
-                      [sys.executable, "verify_certificate_standalone.py",
-                       str(mode), str(a), str(b), str(wn), str(wr)],
-                      check=True,
+          reg_path = pathlib.Path("records/verified_registry_v2_0.json")
+          reg = json.loads(reg_path.read_text(encoding="utf-8"))
+          t0 = time.time()
+          for rec in reg:
+              mode = rec["mode"]
+              if mode == "goldbach-2k":
+                  res = omni.verify_goldbach2k_certificate(
+                      rec["k"], rec["a"], rec["b"], rec["witness_p"], rec["witness_q"]
                   )
-                  sha_exp = r.get("sha256_cert") or r.get("sha256")
-                  if sha_exp:
-                      payload = f"KLEIN_V4_MIRROR_V2|{mode}|{a}|{b}|{wn}|{wr}"
-                      sha_act = hashlib.sha256(payload.encode("ascii")).hexdigest()
-                      assert sha_act == sha_exp, f"Cert SHA-256 mismatch for ({a},{b})"
-                  checked += 1
-              print(f"[PASS] Independently verified {checked} registry record(s) from {reg_path}.")
-          EOF
+              elif mode in ("cc1", "cc2"):
+                  res = omni.verify_chain_certificate(
+                      mode, rec["a"], rec["b"], rec["witnesses"], rec["chain_len"]
+                  )
+              else:
+                  res = omni.verify_certificate(
+                      mode, rec["a"], rec["b"], rec["witness_N"], rec["witness_R"]
+                  )
+              assert res and res.get("sha256_cert") == rec["sha256_cert"], (
+                  f"Registry certificate mismatch: {rec}"
+              )
+          print(f"[PASS] Verified {len(reg)}/{len(reg)} deterministic registry proofs in {time.time() - t0:.2f}s")
+
+          # 2. Verify SHA-256 integrity of all scan & 1D-ray certificates (root + records/scan_certs/)
+          cert_files = sorted(set(glob.glob("*_cert_*.json") + glob.glob("records/scan_certs/*.json")))
+          scan_ok = 0
+          ray_ok = 0
+          for fp in cert_files:
+              data = json.loads(pathlib.Path(fp).read_text(encoding="utf-8"))
+              if isinstance(data, dict) and "sha256_scan_certificate" in data:
+                  body = {k: v for k, v in data.items() if k != "sha256_scan_certificate"}
+                  digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
+                  assert digest == data["sha256_scan_certificate"], f"Bad scan SHA-256 in {fp}"
+                  scan_ok += 1
+              elif isinstance(data, list) and data and isinstance(data[0], dict) and "sha256_ray_certificate" in data[0]:
+                  for entry in data:
+                      body = {k: v for k, v in entry.items() if k != "sha256_ray_certificate"}
+                      digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
+                      assert digest == entry["sha256_ray_certificate"], f"Bad ray SHA-256 in {fp}"
+                      ray_ok += 1
+
+          assert scan_ok >= 21, f"Expected >= 21 scan certs, found {scan_ok}"
+          assert ray_ok >= 3, f"Expected >= 3 ray certs, found {ray_ok}"
+          print(f"[PASS] Cryptographic SHA-256 verified: {scan_ok} scan certificates + {ray_ok} 1D-ray certificates")
+          PY
