@@ -36,7 +36,7 @@ Every sector below can be run in Google Colab (`Klein_V4_World_Hunt.ipynb`) or o
 | Sector ID | Range $a$ | Digit Scale | Status | Discoverer / Notes |
 | :---: | :---: | :---: | :--- | :--- |
 | `V4-01` | `10000 -> 20` | 7–3,011 | **COMPLETE** | **V. Logvinovich & J.-C. Perez** — **0 hits** (`24,994,919` pairs, SHA-256 `0d855c28c2667f9a`) |
-| `V4-02` | `15000 -> 10001` | 3,011–4,516 | `OPEN` | Extends uniqueness proof of `(19, 9)` to 4,516 digits |
+| `V4-02` | `15000 -> 10001` | 3,011–4,516 | **SUBMITTED** | **André Slabber (MooreTech)** — 0 hits ([scan cert](records/V4-02_scan_cert.json)) |
 | `V4-03` | `20000 -> 15001` | 4,516–6,021 | `OPEN` | Extends uniqueness proof of `(19, 9)` to 6,021 digits |
 
 ---
