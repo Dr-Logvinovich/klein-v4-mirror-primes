@@ -1,0 +1,85 @@
+name: Zero-RNG Deterministic Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: AST Zero-RNG & Bilateral Primality Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install gmpy2
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install gmpy2
+
+      - name: Run 10/10 AST Zero-RNG Self-Tests & C99 Sieve Audit
+        run: |
+          python3 bilateral_mirror_hunter_v4_1_apex.py --self-test
+
+      - name: Independent Pure-Python Verification of Flagship Records
+        run: |
+          python3 verify_certificate_standalone.py -1 3707 1338 8 3
+          python3 verify_certificate_standalone.py +1 2647 910 5 3
+
+      - name: Audit Registry & SHA-256 Scan Certificates
+        run: |
+          python3 - <<'EOF'
+          import hashlib, json, subprocess, sys
+          from pathlib import Path
+
+          # 1. Verify SHA-256 integrity of every exhaustive scan certificate JSON
+          scan_files = sorted(Path(".").rglob("*_cert_*.json"))
+          assert scan_files, "No *_cert_*.json scan certificates found!"
+          for p in scan_files:
+              data = json.loads(p.read_text(encoding="utf-8"))
+              if "sha256_scan_certificate" not in data:
+                  continue
+              expected = data.pop("sha256_scan_certificate")
+              actual = hashlib.sha256(
+                  json.dumps(data, sort_keys=True).encode("utf-8")
+              ).hexdigest()
+              assert actual == expected, f"SHA-256 mismatch in {p}: {actual} != {expected}"
+              print(f"[PASS] Scan cert SHA-256 OK: {p} ({actual[:16]}...)")
+
+          # 2. Verify all entries in records/verified_registry.json (if present)
+          reg_path = Path("records/verified_registry.json")
+          if reg_path.exists():
+              raw = json.loads(reg_path.read_text(encoding="utf-8"))
+              entries = raw if isinstance(raw, list) else (
+                  raw.get("records") or raw.get("entries") or raw.get("pairs") or []
+              )
+              checked = 0
+              for r in entries:
+                  mode = r.get("mode")
+                  if mode not in ("+1", "-1"):
+                      continue
+                  a, b = r["a"], r["b"]
+                  wn = r.get("witness_N", r.get("w_N"))
+                  wr = r.get("witness_R", r.get("w_R"))
+                  subprocess.run(
+                      [sys.executable, "verify_certificate_standalone.py",
+                       str(mode), str(a), str(b), str(wn), str(wr)],
+                      check=True,
+                  )
+                  sha_exp = r.get("sha256_cert") or r.get("sha256")
+                  if sha_exp:
+                      payload = f"KLEIN_V4_MIRROR_V2|{mode}|{a}|{b}|{wn}|{wr}"
+                      sha_act = hashlib.sha256(payload.encode("ascii")).hexdigest()
+                      assert sha_act == sha_exp, f"Cert SHA-256 mismatch for ({a},{b})"
+                  checked += 1
+              print(f"[PASS] Independently verified {checked} registry record(s) from {reg_path}.")
+          EOF
