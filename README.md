@@ -3,9 +3,9 @@
 [![Zero-RNG Deterministic Verification](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml/badge.svg)](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v2.0--OMNI-183e6c.svg)](Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf)
-[![Addendum v2.1](https://img.shields.io/badge/Addendum-v2.1%20Platonic%20Mirror--Bicone-6b21a8.svg)](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_1.pdf)
+[![Addendum v2.2](https://img.shields.io/badge/Addendum-v2.2%20Platonic%20Mirror--Bicone-6b21a8.svg)](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_2.pdf)
 [![Engine](https://img.shields.io/badge/Engine-v5.2.1--OMNI--HARDENED-0f766e.svg)](bilateral_mirror_hunter_v5_2_1_omni.py)
-[![Zero-RNG](https://img.shields.io/badge/Audit-AST%20Zero--RNG%2041%2F41%20PASS-2e7d32.svg)](bilateral_mirror_hunter_v5_2_1_omni.py)
+[![Zero-RNG](https://img.shields.io/badge/Audit-AST%20Zero--RNG%2066%2F66%20PASS-2e7d32.svg)](bilateral_mirror_hunter_v5_2_1_omni.py)
 [![Flagship](https://img.shields.io/badge/Flagship-2%2C007%20Digits%20(2%5E6665)-a81c30.svg)](records/verified_registry_v2_0.json)
 [![OEIS A080790](https://img.shields.io/badge/OEIS-A080790%20%7C%20A002487-b45309.svg)](https://oeis.org/A080790)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dr-Logvinovich/klein-v4-mirror-primes/blob/main/Klein_V4_Omni_World_Hunt.ipynb)
@@ -17,7 +17,7 @@
 * **Jean-Claude Perez** ([ORCID 0000-0001-6446-2042](https://orcid.org/0000-0001-6446-2042)) — PhD in Mathematics and Computer Science, Retired IBM European AI Research Centre, Montpellier; Luc Montagnier Foundation, France.
 
 > **Full Monograph (15 pp., Release `v2.0-OMNI`):** [`Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf`](Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf) · **LaTeX Source:** [`Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex`](Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex)  
-> **Platonic Mirror-Bicone Addendum (9 pp., Release `v2.1`):** [`platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_1.pdf`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_1.pdf) · **Engine:** [`platonic_mirror_omni_v2_1.py`](platonic_mirror_addendum/platonic_mirror_omni_v2_1.py) · **Docs:** [`platonic_mirror_addendum/README.md`](platonic_mirror_addendum/README.md)  
+> **Platonic Mirror-Bicone Addendum (10 pp., Release `v2.2`):** [`platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_2.pdf`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_2.pdf) · **Engine:** [`platonic_mirror_omni_v2_2.py`](platonic_mirror_addendum/platonic_mirror_omni_v2_2.py) · **Docs:** [`platonic_mirror_addendum/README.md`](platonic_mirror_addendum/README.md)  
 > **Open Distributed Hunt Board:** [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) · **Legacy `v1.3` Archive:** [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0) · **OEIS:** [`A080790`](https://oeis.org/A080790) · [`A002487`](https://oeis.org/A002487)
 
 ---
@@ -377,30 +377,31 @@ See [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) for the live board (`M-03`, `M-04
 
 ---
 
-## Platonic Mirror-Bicone Addendum (`v2.1` — [`platonic_mirror_addendum/`](platonic_mirror_addendum/))
+## Platonic Mirror-Bicone Addendum (`v2.2` — [`platonic_mirror_addendum/`](platonic_mirror_addendum/))
 
-> **Full Supplement Paper (9 pp., January 2027):** [`platonic_mirror_bicone_addendum_v2_1.pdf`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_1.pdf) · **LaTeX:** [`platonic_mirror_bicone_addendum_v2_1.tex`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_1.tex) · **Standalone Engine:** [`platonic_mirror_omni_v2_1.py`](platonic_mirror_addendum/platonic_mirror_omni_v2_1.py) (`22/22` Zero-RNG self-tests) · **Folder Guide:** [`platonic_mirror_addendum/README.md`](platonic_mirror_addendum/README.md)
+> **Full Supplement Paper (10 pp., January 2027):** [`platonic_mirror_bicone_addendum_v2_2.pdf`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_2.pdf) · **LaTeX:** [`platonic_mirror_bicone_addendum_v2_2.tex`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_2.tex) · **Standalone Engine:** [`platonic_mirror_omni_v2_2.py`](platonic_mirror_addendum/platonic_mirror_omni_v2_2.py) (`25/25` Zero-RNG self-tests) · **Folder Guide:** [`platonic_mirror_addendum/README.md`](platonic_mirror_addendum/README.md)
 
-The self-contained subdirectory [`platonic_mirror_addendum/`](platonic_mirror_addendum/) extends Release `v2.0-OMNI` with **11 additional unconditional Level-A theorems** connecting binary mirror duality to Platonic symmetry groups, Möbius dynamics over $`\mathbb{F}_p`$, complete Brillhart–Lehmer–Selfridge $`(n+1)`$ Lucas proofs, and the constructible field $`K = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})`$:
+The self-contained subdirectory [`platonic_mirror_addendum/`](platonic_mirror_addendum/) extends Release `v2.0-OMNI` with **12 additional unconditional Level-A theorems** connecting binary mirror duality to Platonic symmetry groups, Möbius dynamics over $`\mathbb{F}_p`$, complete Brillhart–Lehmer–Selfridge $`(n+1)`$ Lucas proofs, and the constructible field $`K = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})`$:
 
 | Result / Theorem | Core Algebraic Law & Verified Scope | Provenance |
 | :--- | :--- | :--- |
-| **Mod-3 Bicone Wave & Counter-Rotation** *(Thm. 1)* | $`B^{-a}R(N) \equiv N(B^{-1}) \pmod p`$ + exact closed trinomial formula for $`d_3(a, w)`$ (even & odd $`a`$), proving $`(3/4)^{a/2}`$ equatorial damping | Level A (`v2.1`) |
-| **Platonic $`S_k`$ Extinction & Closed $`S(k)`$** *(Thm. 2)* | All 5 Platonic solids ($`V \in \{4,6,8,12,20\}`$) are 100% killed by $`F_m(B) = B^{2^m} + 1`$ in every base $`B \ge 2`$; closed cyclic survivor count $`S(k) = 2^{k-1} - 1 - \binom{k}{(k-1)/2}`$ (odd $`k`$) proves uniqueness of the Tetrahedron ($`k = 3`$) | Level A (`v2.1`) |
-| **Platonic Immunity Ceilings & $`\Phi_{|G|}(2)`$** *(Thm. 3)* | Exact ceilings $`p_{\min} \le 61`$ (Fermat, $`M=60`$), $`p_{\min} \le 13`$ (Mersenne, $`M=12`$), Mirror Chiral Wall $`p_{\min} \le 5`$ ($`M=4`$); prime $`\Phi_{120}(2) = 4{,}562{,}284{,}561 \equiv 1 \pmod{240}`$; compact Proth generator $`P_{23}(c) = (2^c+1)2^{c+23}+1`$ (100% immune to all 16 primes $`\lt 59`$, **1,273-digit** proven prime at $`c = 2102`$) | Level A (`v2.1`) |
-| **Möbius Two-Bowl Dominance** *(Thm. 4)* | Elliptic $`\sigma(u) = -1/(u+1)`$ (ord 3) vs. hyperbolic $`\tau(u) = 1/(2u-1)`$ (mult $`-2`$) satisfy $`\tau(u) = \sigma(-2u)`$ ($`\mathrm{eig}(\sigma\circ\tau) = -1 \pm \sqrt{3}`$): proves $`A_p^+ \equiv A_p^-`$ for every even-order prime $`p \gt 3`$ ($`L_p^- - L_p^+ \in \{0,2\}`$) and $`A_p^+ - A_p^- \equiv +1`$ for odd-order index-2 primes $`p \equiv 7 \pmod 8`$ ($`L_p^- - L_p^+ \in \{1,3\}`$), proving Mersenne dominance at **>90% of primes** + manual CRT proofs $`L^+(12) = 6\cdot 7 - 12 = 30`$, $`L^-(12) = 9\cdot 8 - 12 = 60`$ | Level A (`v2.1`) |
-| **Platonic Field $`K`$ & Mirror Frobenius Product Law** *(Thms. 6 & 11)* | $`\sqrt{3}`$-branch conductors $`\{12, 24, 60, 120\} = \{|A_4|, |S_4|, |A_5|, |I_h|\}`$, Klein kernel $`\{1, 49, 71, 119\} \cong V_4`$; $`\mathrm{Frob}_K(N)\cdot\mathrm{Frob}_K(R)`$ depends **solely on $`a \bmod 4`$**, proving double completely-split mirror pairs exist **only** on $`a \equiv 2 \pmod 4`$ (realized by 118d pair `(390, 151)`, $`N_- \equiv R_- \equiv 119 \pmod{120}`$) | Level A (`v2.1`) |
-| **3D-Pyramid Complete BLS $`(n+1)`$ Lucas Braids** *(Thm. 8)* | Upgrades 32d `(24,36,44)`, 33d `(28,40,40)`, and 39d `(10,86,32)` Mersenne $`\mathbb{Z}_3^-`$ prime braids to **100% deterministic BLS $`(n+1)`$ Lucas proofs** (zero PRP); Layer-2 $`V_4`$-$w_4$ census extended to $`a \le 64`$ (still 7 quartets, all $`a \le 25`$) | Level A (`v2.1`) |
+| **Mod-3 Bicone Wave & Counter-Rotation** *(Thm. 1)* | $`B^{-a}R(N) \equiv N(B^{-1}) \pmod p`$ + exact closed trinomial formula for $`d_3(a, w)`$ (even & odd $`a`$), proving $`(3/4)^{a/2}`$ equatorial damping | Level A (`v2.2`) |
+| **Platonic $`S_k`$ Extinction & Closed $`S(k)`$** *(Thm. 2)* | All 5 Platonic solids ($`V \in \{4,6,8,12,20\}`$) are 100% killed by $`F_m(B) = B^{2^m} + 1`$ in every base $`B \ge 2`$; closed cyclic survivor count $`S(k) = 2^{k-1} - 1 - \binom{k}{(k-1)/2}`$ (odd $`k`$) proves uniqueness of the Tetrahedron ($`k = 3`$) | Level A (`v2.2`) |
+| **Platonic Immunity Ceilings & $`\Phi_{|G|}(2)`$** *(Thm. 3)* | Exact ceilings $`p_{\min} \le 61`$ (Fermat, $`M=60`$), $`p_{\min} \le 13`$ (Mersenne, $`M=12`$), Mirror Chiral Wall $`p_{\min} \le 5`$ ($`M=4`$); prime $`\Phi_{120}(2) = 4{,}562{,}284{,}561 \equiv 1 \pmod{240}`$; compact Proth generator $`P_{23}(c) = (2^c+1)2^{c+23}+1`$ (100% immune to all 16 primes $`\lt 59`$, **1,273-digit** proven prime at $`c = 2102`$) | Level A (`v2.2`) |
+| **Möbius Two-Bowl Dominance** *(Thm. 4)* | Elliptic $`\sigma(u) = -1/(u+1)`$ (ord 3) vs. hyperbolic $`\tau(u) = 1/(2u-1)`$ (mult $`-2`$) satisfy $`\tau(u) = \sigma(-2u)`$ ($`\mathrm{eig}(\sigma\circ\tau) = -1 \pm \sqrt{3}`$): proves $`A_p^+ \equiv A_p^-`$ for every even-order prime $`p \gt 3`$ ($`L_p^- - L_p^+ \in \{0,2\}`$) and $`A_p^+ - A_p^- \equiv +1`$ for odd-order index-2 primes $`p \equiv 7 \pmod 8`$ ($`L_p^- - L_p^+ \in \{1,3\}`$), proving Mersenne dominance at **>90% of primes** + manual CRT proofs $`L^+(12) = 6\cdot 7 - 12 = 30`$, $`L^-(12) = 9\cdot 8 - 12 = 60`$ | Level A (`v2.2`) |
+| **Platonic Field $`K`$ & Mirror Frobenius Product Law** *(Thms. 6 & 11)* | $`\sqrt{3}`$-branch conductors $`\{12, 24, 60, 120\} = \{|A_4|, |S_4|, |A_5|, |I_h|\}`$, Klein kernel $`\{1, 49, 71, 119\} \cong V_4`$; $`\mathrm{Frob}_K(N)\cdot\mathrm{Frob}_K(R)`$ depends **solely on $`a \bmod 4`$**, proving double completely-split mirror pairs exist **only** on $`a \equiv 2 \pmod 4`$ (realized by 118d pair `(390, 151)`, $`N_- \equiv R_- \equiv 119 \pmod{120}`$) | Level A (`v2.2`) |
+| **Galois-Cube Bijection, Layer-2 Obstruction & Shifted Quartets** *(Thm. 12)* | Exact **4/4 bijection** of Layer-1 $`V_4`$ onto $`\mathcal{F}_2 = \{+1\}\times\{\pm 1\}^2`$ on $`a \equiv 3 \pmod 4`$ (realized by `(19,9)`) vs. strict **$`\le 3/4`$ obstruction** for all 64 mod-4 classes of Layer-2 ($`w=4`$, $`g_1,g_3 \ge 3`$); MacBook Pro C99 scans ($`a \le 5000`$) certify the unique **15d** $`\Delta=2`$ quartet `(47, 17)` (`3/4` vertices) and `0` hits for $`\Delta=3`$ | [`shifted_v4_d2_5000.json`](platonic_mirror_addendum/shifted_v4_d2_5000.json) |
+| **3D-Pyramid Complete BLS $`(n+1)`$ Lucas Braids** *(Thm. 8)* | Upgrades 32d `(24,36,44)`, 33d `(28,40,40)`, and 39d `(10,86,32)` Mersenne $`\mathbb{Z}_3^-`$ prime braids to **100% deterministic BLS $`(n+1)`$ Lucas proofs** (zero PRP); Layer-2 $`V_4`$-$w_4$ census extended to $`a \le 64`$ (still 7 quartets, all $`a \le 25`$) | Level A (`v2.2`) |
 | **New MacBook Pro Deterministic Mirror Records** | **482-digit** Mode `-1` (`a=1597, b=725, c=872`, `w=(5,3)`) and **413-digit** Mode `-1` (`a=1369, b=644, c=725`, `w=(1,4)`), plus independent rediscovery of 656d (`-1`), 634d (`+1`), 372d (`+1`), and $`P_{23}(1..3500)`$ (34 Proth primes up to **1,273d**, 2 mirrors) | [`hunt_deep_mac.json`](platonic_mirror_addendum/hunt_deep_mac.json) |
 
 ```bash
-# Independently verify all 11 Addendum v2.1 theorems & 22/22 Zero-RNG self-tests
+# Independently verify all 12 Addendum v2.2 theorems & 25/25 Zero-RNG self-tests
 cd platonic_mirror_addendum
-python3 platonic_mirror_omni_v2_1.py --self-test
-python3 platonic_mirror_omni_v2_1.py --verify-cert proof_certificate_platonic_mirror_omni_v2_1.json
+python3 platonic_mirror_omni_v2_2.py --self-test
+python3 platonic_mirror_omni_v2_2.py --verify-cert proof_certificate_platonic_mirror_omni_v2_2.json
 ```
 
-**Master 11-Theorem Certificate SHA-256:** `1aac01fb2b78518783ec684db6db32d605bc38571e9dd204e138ca6a81de01ef`
+**Master 12-Theorem Certificate SHA-256:** `fc4f853d5536b5c9456c4160728ecdb0179af7ae1302af0d838115fad46c04b0`
 
 ---
 
@@ -423,17 +424,19 @@ klein-v4-mirror-primes/
 ├── Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf     # Full 15-page monograph (Release v2.0-OMNI)
 ├── Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex     # Complete reproducible LaTeX source
 ├── SECTOR_REGISTRY.md                           # Live global distributed hunt sector board
-├── platonic_mirror_addendum/                    # Release v2.1 Platonic Mirror-Bicone Supplement (11 theorems, 22/22 tests)
-│   ├── README.md                                # Detailed addendum guide, 11-theorem index & SHA-256 ledger
-│   ├── platonic_mirror_omni_v2_1.py             # Standalone 1-command Zero-RNG C99/Python engine (v2.1.0)
-│   ├── proof_certificate_platonic_mirror_omni_v2_1.json  # Master 11-theorem JSON certificate (SHA-256 verified)
-│   ├── platonic_mirror_bicone_addendum_v2_1.pdf # 9-page supplement monograph (Logvinovich & Perez, Jan 2027)
-│   ├── platonic_mirror_bicone_addendum_v2_1.tex # Complete reproducible pdfLaTeX source
+├── platonic_mirror_addendum/                    # Release v2.2 Platonic Mirror-Bicone Supplement (12 theorems, 25/25 tests)
+│   ├── README.md                                # Detailed addendum guide, 12-theorem index & SHA-256 ledger
+│   ├── platonic_mirror_omni_v2_2.py             # Standalone 1-command Zero-RNG C99/Python engine (v2.2.0)
+│   ├── proof_certificate_platonic_mirror_omni_v2_2.json  # Master 12-theorem JSON certificate (SHA-256 verified)
+│   ├── platonic_mirror_bicone_addendum_v2_2.pdf # 10-page supplement monograph (Logvinovich & Perez, Jan 2027)
+│   ├── platonic_mirror_bicone_addendum_v2_2.tex # Complete reproducible pdfLaTeX source
 │   ├── cert_v2_mac.json                         # MacBook Pro v2.0 10-theorem verification certificate
 │   ├── hunt_deep_mac.json                       # MacBook Pro deep hunt (482d -1, 372d +1, P_23 c<=3500, V4-w4 a<=64)
 │   ├── record_minus_high.json                   # MacBook Pro 656d (-1) high-range rediscovery receipt
 │   ├── record_plus_high.json                    # MacBook Pro 634d (+1) high-range rediscovery receipt
 │   ├── fresh_mirror_minus_record.json           # New 413d (-1) bilateral mirror pair receipt (a=1369, b=644)
+│   ├── shifted_v4_d2_5000.json                  # MacBook Pro exhaustive Delta=2 shifted-v4 scan (a<=5000: unique 15d (47,17))
+│   ├── shifted_v4_d3_5000.json                  # MacBook Pro exhaustive Delta=3 shifted-v4 scan (a<=5000: 0 hits)
 │   └── platonic_mirror_hunt_results_v2.json     # Standard one-command live hunt archive
 ├── records/
 │   ├── verified_registry_v2_0.json              # 18-entry 100% proven JSON provenance ledger
@@ -442,7 +445,7 @@ klein-v4-mirror-primes/
 ├── minus_cert_4097_6500.json                    # Legacy v1.3 exhaustive Mode -1 ceiling (a <= 6500)
 ├── plus_cert_4097_6000.json                     # Legacy v1.3 exhaustive Mode +1 ceiling (a <= 6000)
 ├── plus_cert_2106_2999.json                     # Legacy v1.3 Mode +1 discovery block (2647, 910)
-├── .github/workflows/verify_pr.yml              # Automated Zero-RNG CI verification workflow (41/41 + SHA-256)
+├── .github/workflows/verify_pr.yml              # Automated Zero-RNG CI verification workflow (66/66 + SHA-256)
 ├── README.md                                    # Project documentation & frontier hunt guide
 └── LICENSE                                      # MIT License
 ```
@@ -466,12 +469,12 @@ If you use the theorems, certificates, or Zero-RNG C99/GMP verification suite in
   url          = {https://github.com/Dr-Logvinovich/klein-v4-mirror-primes}
 }
 
-@misc{logvinovich_perez_2027_platonic_mirror_v21,
+@misc{logvinovich_perez_2027_platonic_mirror_v22,
   author       = {Logvinovich, Victor and Perez, Jean-Claude},
-  title        = {Platonic Mirror-Bicone Prime Architectures (Addendum v2.1): M\"obius Two-Bowl Dominance, Closed-Form Cyclic Extinction, Cyclotomic Immunity Ceilings, Complete Lucas Braids, and Mirror Frobenius Product Laws in $\mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$},
+  title        = {Platonic Mirror-Bicone Prime Architectures (Addendum v2.2): M\"obius Two-Bowl Dominance, Closed-Form Cyclic Extinction, Cyclotomic Immunity Ceilings, Complete Lucas Braids, and Mirror Frobenius Product Laws in $\mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{5})$},
   year         = {2027},
   month        = {jan},
-  version      = {v2.1-PLATONIC-ADDENDUM},
+  version      = {v2.2-PLATONIC-ADDENDUM},
   publisher    = {GitHub / Zenodo},
   url          = {https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/tree/main/platonic_mirror_addendum}
 }
