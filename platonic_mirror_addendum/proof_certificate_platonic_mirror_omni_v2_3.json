@@ -1,0 +1,1364 @@
+{
+  "authors": [
+    {
+      "name": "Victor Logvinovich",
+      "orcid": "0009-0007-2040-6955",
+      "email": "lomakez@icloud.com"
+    },
+    {
+      "name": "Jean-Claude Perez",
+      "orcid": "0000-0001-6446-2042",
+      "email": "jeanclaudeperez2@gmail.com"
+    }
+  ],
+  "author": "Victor Logvinovich & Jean-Claude Perez",
+  "orcid": "0009-0007-2040-6955 / 0000-0001-6446-2042",
+  "email": "lomakez@icloud.com; jeanclaudeperez2@gmail.com",
+  "repository": "https://github.com/Dr-Logvinovich/klein-v4-mirror-primes",
+  "engine": "v2.3.0-PLATONIC-MIRROR-OMNI-ZERO-RNG",
+  "theorem_01_counter_rotation_and_trinomial_wave": {
+    "counter_rotation_checks": 69,
+    "closed_formula_verified_even_and_odd_a": [
+      2,
+      15
+    ],
+    "bitwise_xor_law": "N+(a,b) XOR N-(a,b) == 2^a - 2",
+    "sum_conservation_law": "N+(a,b) + N-(a,b) == F(a) + M(a+1) == 3 * 2^a",
+    "equator_damping_dev_from_1_3": {
+      "a=20": "+8.371e-04",
+      "a=40": "+2.324e-05",
+      "a=80": "+3.657e-08"
+    }
+  },
+  "theorem_02_platonic_Sk_and_closed_Zk_formula": {
+    "platonic_solids": {
+      "Tetrahedron": {
+        "V": 4,
+        "k_gaps": 3,
+        "group": "T (A_4)",
+        "order": 12,
+        "Sk_extinct_all_B": true
+      },
+      "Octahedron": {
+        "V": 6,
+        "k_gaps": 5,
+        "group": "O (S_4)",
+        "order": 24,
+        "Sk_extinct_all_B": true
+      },
+      "Cube": {
+        "V": 8,
+        "k_gaps": 7,
+        "group": "O (S_4)",
+        "order": 24,
+        "Sk_extinct_all_B": true
+      },
+      "Icosahedron": {
+        "V": 12,
+        "k_gaps": 11,
+        "group": "I (A_5)",
+        "order": 60,
+        "Sk_extinct_all_B": true
+      },
+      "Dodecahedron": {
+        "V": 20,
+        "k_gaps": 19,
+        "group": "I (A_5)",
+        "order": 60,
+        "Sk_extinct_all_B": true
+      }
+    },
+    "tetrahedron_bases_checked": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      16
+    ],
+    "tetrahedron_triples_per_base": 560,
+    "closed_formula_S_k": "2^k-1 (even k); 2^(k-1)-1-C(k,(k-1)/2) (odd k)",
+    "verified_S_k_values": {
+      "k=2": 3,
+      "k=3": 0,
+      "k=4": 15,
+      "k=5": 5,
+      "k=6": 63,
+      "k=7": 28,
+      "k=8": 255,
+      "k=9": 129,
+      "k=10": 1023,
+      "k=11": 561,
+      "k=12": 4095
+    },
+    "unique_cyclic_extinction_k": 3
+  },
+  "theorem_03_platonic_ceilings_and_Phi_G_2": {
+    "fermat_ceiling_p_min": 61,
+    "icosahedral_twin_classes_mod60": [
+      37,
+      49
+    ],
+    "fermat_exact_record_d": -743,
+    "compact_P23": {
+      "d": -23,
+      "p_min": 59,
+      "immune_odd_primes_lt_59": 15,
+      "immune_all_primes_lt_59": 16
+    },
+    "mersenne_ceiling_p_min": 13,
+    "mersenne_minimal_4pin_key": [
+      3,
+      5,
+      7,
+      13
+    ],
+    "mirror_chiral_wall_p_min": 5,
+    "cyclotomic_Phi_G_2": {
+      "Phi_4": 5,
+      "Phi_12": 13,
+      "Phi_24": 241,
+      "Phi_60": [
+        61,
+        1321
+      ],
+      "Phi_120_prime": 4562284561
+    }
+  },
+  "theorem_04_mobius_dynamics_and_two_bowl_dominance": {
+    "mobius_identity": "tau(u) = sigma(-2u); sigma(u)=-1/(u+1) [elliptic ord 3], tau(u)=1/(2u-1) [hyperbolic mult -2]",
+    "composition_eigenvalues": "eig(sigma * tau) = -1 +- sqrt(3) in Q(sqrt(3))",
+    "primes_5_to_997_verified": 166,
+    "even_ord_primes_exact_Ap_isometry": 116,
+    "odd_ord_e2_exact_Ap_minus_Am_eq_1": 33,
+    "odd_ord_e_ge_4_primes": 17,
+    "fermat_beats_mersenne_only_at_odd_ord_e_ge_4": [
+      {
+        "p": 31,
+        "ord": 5,
+        "e": 6,
+        "L_plus": 25,
+        "L_minus": 24
+      },
+      {
+        "p": 89,
+        "ord": 11,
+        "e": 8,
+        "L_plus": 121,
+        "L_minus": 120
+      },
+      {
+        "p": 127,
+        "ord": 7,
+        "e": 18,
+        "L_plus": 49,
+        "L_minus": 48
+      },
+      {
+        "p": 223,
+        "ord": 37,
+        "e": 6,
+        "L_plus": 1369,
+        "L_minus": 1352
+      },
+      {
+        "p": 233,
+        "ord": 29,
+        "e": 8,
+        "L_plus": 841,
+        "L_minus": 836
+      },
+      {
+        "p": 431,
+        "ord": 43,
+        "e": 10,
+        "L_plus": 1849,
+        "L_minus": 1836
+      },
+      {
+        "p": 439,
+        "ord": 73,
+        "e": 6,
+        "L_plus": 5317,
+        "L_minus": 5300
+      },
+      {
+        "p": 601,
+        "ord": 25,
+        "e": 24,
+        "L_plus": 625,
+        "L_minus": 624
+      },
+      {
+        "p": 631,
+        "ord": 45,
+        "e": 14,
+        "L_plus": 2023,
+        "L_minus": 2020
+      },
+      {
+        "p": 881,
+        "ord": 55,
+        "e": 16,
+        "L_plus": 3025,
+        "L_minus": 3024
+      },
+      {
+        "p": 911,
+        "ord": 91,
+        "e": 10,
+        "L_plus": 8281,
+        "L_minus": 8252
+      },
+      {
+        "p": 919,
+        "ord": 153,
+        "e": 6,
+        "L_plus": 23383,
+        "L_minus": 23348
+      }
+    ],
+    "crt_manual_proof_M12": {
+      "L_plus": "6*7 - 12 = 30",
+      "L_minus": "9*8 - 12 = 60"
+    },
+    "small_prime_table": {
+      "3": {
+        "ord": 2,
+        "e": 1,
+        "A_plus": 1,
+        "A_minus": 1,
+        "f_plus": 1,
+        "f_minus": 1,
+        "L_plus": 3,
+        "L_minus": 3
+      },
+      "5": {
+        "ord": 4,
+        "e": 1,
+        "A_plus": 3,
+        "A_minus": 3,
+        "f_plus": 0,
+        "f_minus": 2,
+        "L_plus": 10,
+        "L_minus": 12
+      },
+      "7": {
+        "ord": 3,
+        "e": 2,
+        "A_plus": 2,
+        "A_minus": 1,
+        "f_plus": 2,
+        "f_minus": 1,
+        "L_plus": 7,
+        "L_minus": 8
+      },
+      "11": {
+        "ord": 10,
+        "e": 1,
+        "A_plus": 9,
+        "A_minus": 9,
+        "f_plus": 0,
+        "f_minus": 2,
+        "L_plus": 82,
+        "L_minus": 84
+      },
+      "13": {
+        "ord": 12,
+        "e": 1,
+        "A_plus": 11,
+        "A_minus": 11,
+        "f_plus": 2,
+        "f_minus": 2,
+        "L_plus": 124,
+        "L_minus": 124
+      },
+      "17": {
+        "ord": 8,
+        "e": 2,
+        "A_plus": 3,
+        "A_minus": 3,
+        "f_plus": 0,
+        "f_minus": 2,
+        "L_plus": 58,
+        "L_minus": 60
+      },
+      "23": {
+        "ord": 11,
+        "e": 2,
+        "A_plus": 6,
+        "A_minus": 5,
+        "f_plus": 0,
+        "f_minus": 1,
+        "L_plus": 109,
+        "L_minus": 112
+      },
+      "31": {
+        "ord": 5,
+        "e": 6,
+        "A_plus": 0,
+        "A_minus": 1,
+        "f_plus": 0,
+        "f_minus": 1,
+        "L_plus": 25,
+        "L_minus": 24
+      },
+      "61": {
+        "ord": 60,
+        "e": 1,
+        "A_plus": 59,
+        "A_minus": 59,
+        "f_plus": 2,
+        "f_minus": 2,
+        "L_plus": 3484,
+        "L_minus": 3484
+      }
+    }
+  },
+  "theorem_05_dead_diagonals_and_cubic_bls3": {
+    "live_totals_mod12": {
+      "+1": 30,
+      "-1": 60,
+      "v4": 12
+    },
+    "dead_diagonals_mod12": {
+      "+1": [
+        2,
+        6,
+        10
+      ],
+      "-1": [],
+      "v4": [
+        0,
+        2,
+        3,
+        6,
+        9,
+        10
+      ]
+    },
+    "cubic_band_c_ge_delta_strictly_sufficient": true,
+    "euler_jacobi_non_bls3_pseudoprime_guard": "49141 = 157 * 313 passes raw w=2",
+    "certified_records": {
+      "P23_proth_1273d": {
+        "c": 2102,
+        "a": 4227,
+        "b": 2125,
+        "digits": 1273,
+        "proth_w": 3
+      },
+      "mersenne_mirror_656d": {
+        "a": 2176,
+        "b": 761,
+        "c": 1415,
+        "delta": 654,
+        "digits": 656,
+        "w_N": 12,
+        "w_R": 3
+      },
+      "fermat_mirror_634d": {
+        "a": 2105,
+        "b": 815,
+        "c": 1290,
+        "delta": 475,
+        "digits": 634,
+        "w_N": 3,
+        "w_R": 5
+      },
+      "mersenne_mirror_482d_NEW": {
+        "a": 1597,
+        "b": 725,
+        "c": 872,
+        "delta": 147,
+        "digits": 482,
+        "w_N": 5,
+        "w_R": 3
+      },
+      "mersenne_mirror_413d_NEW": {
+        "a": 1369,
+        "b": 644,
+        "c": 725,
+        "delta": 81,
+        "digits": 413,
+        "w_N": 1,
+        "w_R": 4
+      },
+      "mersenne_mirror_228d": {
+        "a": 755,
+        "b": 327,
+        "c": 428,
+        "delta": 101,
+        "digits": 228,
+        "w_N": 1,
+        "w_R": 9
+      },
+      "fermat_mirror_108d": {
+        "a": 357,
+        "b": 134,
+        "c": 223,
+        "delta": 89,
+        "digits": 108,
+        "w_N": 5,
+        "w_R": 3
+      }
+    }
+  },
+  "theorem_06_platonic_conductors_and_klein_kernel": {
+    "field": "K = Q(sqrt(2), sqrt(3), sqrt(5))",
+    "degree": 8,
+    "conductor": 120,
+    "discriminant_root4": 240,
+    "sqrt3_branch_platonic_conductors": [
+      12,
+      24,
+      60,
+      120
+    ],
+    "klein_frobenius_kernel_mod120": [
+      1,
+      49,
+      71,
+      119
+    ],
+    "euler_bridge_and_classical_lucas_2h1_primes_verified": 94,
+    "mirror_frobenius_flip_108d": {
+      "sig_N": [
+        1,
+        -1,
+        1
+      ],
+      "sig_R": [
+        1,
+        1,
+        -1
+      ]
+    }
+  },
+  "theorem_07_mirror_gcd_and_short_circuit_firewalls": {
+    "phi_delta_firewall_verified": true,
+    "mersenne_delta13_common_divisor": 8191,
+    "weight4_short_circuit_identity": "g1 == g3 => N4+ == (1+2^g1)*(1+2^(g1+g2))",
+    "self_mirror_Phi3_2b_prime_at_b": [
+      1,
+      3,
+      9
+    ],
+    "self_mirror_Phi3_2b_composite_divisors": {
+      "27": 2593,
+      "81": 487,
+      "243": 97687,
+      "729": 39367
+    }
+  },
+  "theorem_08_3d_pyramid_and_complete_lucas_braids": {
+    "mersenne_z3_live_mod12": 69,
+    "v4_w4_live_mod12": 144,
+    "v4_w4_dead_floors_mod12": [
+      7
+    ],
+    "fully_proven_mersenne_braids_32d_33d_39d": [
+      {
+        "label": "32-digit scalene a=104",
+        "a": 104,
+        "gaps": [
+          24,
+          36,
+          44
+        ],
+        "proof": "100% BLS Complete n+1 Lucas",
+        "rotations": [
+          {
+            "rot": [
+              24,
+              36,
+              44
+            ],
+            "P": 3,
+            "Q": -1,
+            "digits": 32
+          },
+          {
+            "rot": [
+              36,
+              44,
+              24
+            ],
+            "P": 7,
+            "Q": -1,
+            "digits": 32
+          },
+          {
+            "rot": [
+              44,
+              24,
+              36
+            ],
+            "P": 8,
+            "Q": -1,
+            "digits": 32
+          }
+        ]
+      },
+      {
+        "label": "33-digit isosceles a=108",
+        "a": 108,
+        "gaps": [
+          28,
+          40,
+          40
+        ],
+        "proof": "100% BLS Complete n+1 Lucas",
+        "rotations": [
+          {
+            "rot": [
+              28,
+              40,
+              40
+            ],
+            "P": 3,
+            "Q": -1,
+            "digits": 33
+          },
+          {
+            "rot": [
+              40,
+              40,
+              28
+            ],
+            "P": 3,
+            "Q": -1,
+            "digits": 33
+          },
+          {
+            "rot": [
+              40,
+              28,
+              40
+            ],
+            "P": 3,
+            "Q": -1,
+            "digits": 33
+          }
+        ]
+      },
+      {
+        "label": "39-digit scalene a=128",
+        "a": 128,
+        "gaps": [
+          10,
+          86,
+          32
+        ],
+        "proof": "100% BLS Complete n+1 Lucas",
+        "rotations": [
+          {
+            "rot": [
+              10,
+              86,
+              32
+            ],
+            "P": 3,
+            "Q": -1,
+            "digits": 39
+          },
+          {
+            "rot": [
+              86,
+              32,
+              10
+            ],
+            "P": 5,
+            "Q": -1,
+            "digits": 39
+          },
+          {
+            "rot": [
+              32,
+              10,
+              86
+            ],
+            "P": 17,
+            "Q": -1,
+            "digits": 39
+          }
+        ]
+      }
+    ]
+  },
+  "theorem_09_staircase_lock_and_weight_slicing": {
+    "greedy_ladder_first_8_bits": [
+      1,
+      2,
+      4,
+      7,
+      16,
+      53,
+      66,
+      207
+    ],
+    "step_heights_k_ge_4_all_odd": [
+      3,
+      9,
+      37,
+      13,
+      141
+    ],
+    "step_9_bpsw_prp_e9": 1752,
+    "weight_slicing_p_lt_200_with_w_ge_4": [
+      {
+        "p": 31,
+        "w_p": 5,
+        "ord": 5
+      },
+      {
+        "p": 89,
+        "w_p": 4,
+        "ord": 11
+      },
+      {
+        "p": 127,
+        "w_p": 5,
+        "ord": 7
+      }
+    ]
+  },
+  "theorem_10_crt_bus_and_finiteness_heuristics": {
+    "crt_bus_M12": {
+      "M": 12,
+      "prod_ords": 288,
+      "image_fraction": "1/24"
+    },
+    "crt_bus_M60": {
+      "M": 60,
+      "prod_ords_7pins": 288000,
+      "image_fraction": "1/4800"
+    },
+    "non_universality_table": {
+      "M=12": {
+        "primes": [
+          3,
+          5,
+          7,
+          13
+        ],
+        "L_plus": 30,
+        "L_minus": 60,
+        "ratio": 2.0
+      },
+      "M=20": {
+        "primes": [
+          3,
+          5,
+          11,
+          31,
+          41
+        ],
+        "L_plus": 114,
+        "L_minus": 174,
+        "ratio": 1.5263
+      },
+      "M=24": {
+        "primes": [
+          3,
+          5,
+          7,
+          13,
+          17,
+          241
+        ],
+        "L_plus": 120,
+        "L_minus": 218,
+        "ratio": 1.8167
+      },
+      "M=36": {
+        "primes": [
+          3,
+          5,
+          7,
+          13,
+          19,
+          37,
+          73,
+          109
+        ],
+        "L_plus": 234,
+        "L_minus": 460,
+        "ratio": 1.9658
+      }
+    },
+    "epistemic_conjectures_r_gt_d": {
+      "Conjecture_LA": "Fixed-diagonal mirror pairs (d=1, r=2 => sum c^-2 converges): heuristically finite.",
+      "Conjecture_LB": "Layer-2 Double-Bowl Klein V4-w4 quartets (d=3, r=4 => sum a^-2 converges): heuristically finite."
+    }
+  },
+  "theorem_11_mirror_frobenius_product_law": {
+    "pairs_exhaustively_verified_a12_to_47": 846,
+    "exact_product_law_by_a_mod_4": {
+      "a_mod4_0": {
+        "+1": "DEAD",
+        "-1": [
+          1,
+          1,
+          -1
+        ]
+      },
+      "a_mod4_1": {
+        "+1": [
+          1,
+          -1,
+          -1
+        ],
+        "-1": [
+          1,
+          -1,
+          -1
+        ]
+      },
+      "a_mod4_2": {
+        "+1": [
+          1,
+          1,
+          1
+        ],
+        "-1": [
+          1,
+          1,
+          1
+        ]
+      },
+      "a_mod4_3": {
+        "+1": [
+          1,
+          -1,
+          -1
+        ],
+        "-1": [
+          1,
+          -1,
+          -1
+        ]
+      }
+    },
+    "unique_synchronized_floor_class": "a == 2 (mod 4)",
+    "landmark_pairs_verified": 11,
+    "double_completely_split_mirror_pairs_in_K": [
+      {
+        "bowl": "-1",
+        "a": 390,
+        "b": 151,
+        "c": 239,
+        "digits": 118,
+        "N_mod_120": 119,
+        "R_mod_120": 119
+      }
+    ]
+  },
+  "theorem_12_galois_cube_bijection_and_shifted_quartets": {
+    "layer1_v4_pairs_exhaustively_verified": 138,
+    "layer1_v4_galois_face_F2_action": {
+      "a_mod4_2": {
+        "distinct_F2_vertices": 2,
+        "comp": [
+          1,
+          1,
+          -1
+        ],
+        "rev": [
+          1,
+          1,
+          1
+        ]
+      },
+      "a_mod4_3": {
+        "distinct_F2_vertices": 4,
+        "comp": [
+          1,
+          1,
+          -1
+        ],
+        "rev": [
+          1,
+          -1,
+          -1
+        ]
+      }
+    },
+    "layer1_landmark_19_9_sigs": [
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "layer2_w4_all_64_mod4_classes_checked": 64,
+    "layer2_w4_live_mod4_classes": 13,
+    "layer2_w4_max_F2_vertices": 3,
+    "layer2_w4_vertex_counts_by_a_mod4": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ]
+    },
+    "layer2_w4_a_mod4_1_comp_invariant": "comp fixes BOTH (3|.) and (5|.) identically for all live w=4 quartets on a==1 mod 4",
+    "shifted_delta2_quartet_15d_PROVEN": {
+      "a": 47,
+      "b": 17,
+      "delta": 2,
+      "c_bot": 30,
+      "c_top": 31,
+      "bits_bot": 48,
+      "bits_top": 49,
+      "digits": 15,
+      "witnesses": {
+        "w_Np": 3,
+        "w_Rp": 5,
+        "P_Nm": 3,
+        "P_Rm": 3
+      },
+      "frob_sigs_K": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "distinct_F2_vertices": 3,
+      "sum_left": "N+ + N- == 5 * 2^47",
+      "proof": "100% DETERMINISTIC CUBIC-BAND (BLS3 + Proth + Bilateral Morrison Q=-1 + Riesel LLR)"
+    }
+  },
+  "theorem_13_cuboctahedral_M24_lift": {
+    "base_M12_V4_nodes": 12,
+    "lifts_to_M24": 48,
+    "killed_by_Phi24_241": 0,
+    "killed_by_F2_17_fermat": 0,
+    "killed_by_F2_17_mersenne": 12,
+    "live_M24_V4_cells": 36,
+    "canonical_split_cells": {
+      "a_mod4_2_edge": 12,
+      "a_mod4_3_bijection_F2": 24
+    },
+    "unordered_mirror_orbits_6_plus_12": {
+      "group_6": [
+        [
+          6,
+          7,
+          23
+        ],
+        [
+          10,
+          3,
+          7
+        ],
+        [
+          10,
+          15,
+          19
+        ],
+        [
+          18,
+          7,
+          11
+        ],
+        [
+          18,
+          19,
+          23
+        ],
+        [
+          22,
+          7,
+          15
+        ]
+      ],
+      "group_12": [
+        [
+          3,
+          10,
+          17
+        ],
+        [
+          7,
+          1,
+          6
+        ],
+        [
+          7,
+          9,
+          22
+        ],
+        [
+          7,
+          10,
+          21
+        ],
+        [
+          7,
+          13,
+          18
+        ],
+        [
+          11,
+          17,
+          18
+        ],
+        [
+          15,
+          5,
+          10
+        ],
+        [
+          15,
+          17,
+          22
+        ],
+        [
+          19,
+          1,
+          18
+        ],
+        [
+          19,
+          9,
+          10
+        ],
+        [
+          23,
+          5,
+          18
+        ],
+        [
+          23,
+          6,
+          17
+        ]
+      ]
+    },
+    "all_18_of_18_orbits_deterministically_proven": [
+      {
+        "orbit": [
+          6,
+          7,
+          23
+        ],
+        "mode": "-1",
+        "a": 390,
+        "b": 151,
+        "c": 239,
+        "digits": 118,
+        "proof": "Standard(-1)"
+      },
+      {
+        "orbit": [
+          10,
+          3,
+          7
+        ],
+        "mode": "+1",
+        "a": 10,
+        "b": 3,
+        "c": 7,
+        "digits": 4,
+        "proof": "DetMR13+Proth"
+      },
+      {
+        "orbit": [
+          10,
+          15,
+          19
+        ],
+        "mode": "goldbach",
+        "a": 154,
+        "b": 67,
+        "c": 87,
+        "digits": 47,
+        "proof": "Standard(goldbach)"
+      },
+      {
+        "orbit": [
+          18,
+          7,
+          11
+        ],
+        "mode": "goldbach",
+        "a": 114,
+        "b": 35,
+        "c": 79,
+        "digits": 35,
+        "proof": "Standard(goldbach)"
+      },
+      {
+        "orbit": [
+          18,
+          19,
+          23
+        ],
+        "mode": "-1",
+        "a": 282,
+        "b": 139,
+        "c": 143,
+        "digits": 86,
+        "proof": "Standard(-1)"
+      },
+      {
+        "orbit": [
+          22,
+          7,
+          15
+        ],
+        "mode": "antisense+",
+        "a": 46,
+        "b": 15,
+        "c": 31,
+        "digits": 15,
+        "proof": "DetMR13+RieselLLR"
+      },
+      {
+        "orbit": [
+          3,
+          10,
+          17
+        ],
+        "mode": "goldbach",
+        "a": 387,
+        "b": 65,
+        "c": 322,
+        "digits": 117,
+        "proof": "Standard(goldbach)"
+      },
+      {
+        "orbit": [
+          7,
+          1,
+          6
+        ],
+        "mode": "-1",
+        "a": 31,
+        "b": 6,
+        "c": 25,
+        "digits": 10,
+        "proof": "DetMR13+RieselLLR"
+      },
+      {
+        "orbit": [
+          7,
+          9,
+          22
+        ],
+        "mode": "+1",
+        "a": 31,
+        "b": 9,
+        "c": 22,
+        "digits": 10,
+        "proof": "DetMR13+Proth"
+      },
+      {
+        "orbit": [
+          7,
+          10,
+          21
+        ],
+        "mode": "goldbach",
+        "a": 319,
+        "b": 45,
+        "c": 274,
+        "digits": 97,
+        "proof": "Standard(goldbach)"
+      },
+      {
+        "orbit": [
+          7,
+          13,
+          18
+        ],
+        "mode": "antisense+",
+        "a": 55,
+        "b": 13,
+        "c": 42,
+        "digits": 17,
+        "proof": "DetMR13+RieselLLR"
+      },
+      {
+        "orbit": [
+          11,
+          17,
+          18
+        ],
+        "mode": "-1",
+        "a": 3707,
+        "b": 1338,
+        "c": 2369,
+        "digits": 1117,
+        "proof": "Standard(-1)"
+      },
+      {
+        "orbit": [
+          15,
+          5,
+          10
+        ],
+        "mode": "comp",
+        "a": 279,
+        "b": 77,
+        "c": 202,
+        "digits": 85,
+        "proof": "Aurifeuillean_Pocklington+MorrisonBLS_Nplus1"
+      },
+      {
+        "orbit": [
+          15,
+          17,
+          22
+        ],
+        "mode": "antisense+",
+        "a": 327,
+        "b": 65,
+        "c": 262,
+        "digits": 99,
+        "proof": "Aurifeuillean_Pocklington+RieselLLR"
+      },
+      {
+        "orbit": [
+          19,
+          1,
+          18
+        ],
+        "mode": "-1",
+        "a": 19,
+        "b": 1,
+        "c": 18,
+        "digits": 7,
+        "proof": "DetMR13+RieselLLR"
+      },
+      {
+        "orbit": [
+          19,
+          9,
+          10
+        ],
+        "mode": "v4",
+        "a": 19,
+        "b": 9,
+        "c": 10,
+        "digits": 7,
+        "proof": "Standard(v4)"
+      },
+      {
+        "orbit": [
+          23,
+          5,
+          18
+        ],
+        "mode": "goldbach",
+        "a": 71,
+        "b": 5,
+        "c": 66,
+        "digits": 22,
+        "proof": "Standard(goldbach)"
+      },
+      {
+        "orbit": [
+          23,
+          6,
+          17
+        ],
+        "mode": "+1",
+        "a": 23,
+        "b": 6,
+        "c": 17,
+        "digits": 7,
+        "proof": "DetMR13+Proth"
+      }
+    ]
+  },
+  "theorem_14_full_3d_galois_cubes_and_equatorial_law": {
+    "kronecker_crystal_27_shells": [
+      1,
+      6,
+      12,
+      8
+    ],
+    "real_K_subcrystal_21_shells": [
+      1,
+      4,
+      8,
+      8
+    ],
+    "icosahedral_type1_cube_k113": {
+      "k": 113,
+      "shift": 6780,
+      "primes_8": [
+        524801,
+        525313,
+        1048063,
+        1047551,
+        531581,
+        532093,
+        1041283,
+        1040771
+      ],
+      "mean": 786432,
+      "frob_sum": [
+        0,
+        0,
+        0
+      ]
+    },
+    "icosahedral_type2_cube_k99": {
+      "k": 99,
+      "shift": 5940,
+      "primes_8": [
+        524801,
+        525313,
+        1048063,
+        1047551,
+        530741,
+        531253,
+        1054003,
+        1053491
+      ]
+    },
+    "odd_floor_double_split_complement_obstruction": "PROVEN (0 solutions to infinity on a == 1, 3 mod 4)",
+    "first_pure_binary_8_vertex_equatorial_cube_floor": 19,
+    "equatorial_a19_4_pairs_8_primes": [
+      [
+        780931,
+        791933,
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      [
+        687131,
+        885733,
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      [
+        645703,
+        927161,
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      [
+        607703,
+        965161,
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "twin_prime_center_neck_floors_le_100": [
+      2,
+      3,
+      7,
+      19
+    ],
+    "perez_difference_triangle_lichtenberg_bridge": {
+      "recurrence": "S(n,k) = S(n-1,k-1) - S(n-1,k), borders 1 -> interior_pos == interior_neg == L(n-2) [A000975]",
+      "rows_verified": [
+        2,
+        25
+      ],
+      "perez_thm8_identity": "2^n + L(n-1) == L(n+1)",
+      "klein_v4_xor_odd_a": "N+ XOR N- == 2^a - 2 == 3 * L(a-1)",
+      "odd_lichtenberg_palindromes_composite_m_ge_3": "L(2m-1) == (2^m - 1)(2^m + 1)/3",
+      "v4_complement_lichtenberg_primes_m2_to_13": [
+        {
+          "m": 2,
+          "a": 2,
+          "C_L": 7
+        },
+        {
+          "m": 4,
+          "a": 6,
+          "C_L": 107
+        },
+        {
+          "m": 7,
+          "a": 12,
+          "C_L": 6827
+        },
+        {
+          "m": 13,
+          "a": 24,
+          "C_L": 27962027
+        }
+      ]
+    }
+  },
+  "sha256_certificate": "f7ad06e72d204a9610b0139a9987bbccecf1dc655cc5b8050469f95744f395f3"
+}

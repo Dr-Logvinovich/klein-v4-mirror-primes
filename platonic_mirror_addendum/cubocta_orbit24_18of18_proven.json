@@ -1,0 +1,856 @@
+{
+  "author": "Victor Logvinovich & Jean-Claude Perez",
+  "orcid": "0009-0007-2040-6955 / 0000-0001-6446-2042",
+  "repository": "https://github.com/Dr-Logvinovich/klein-v4-mirror-primes",
+  "engine": "v2.3.0-CUBOCTA-ORBIT24-HUNTER-ZERO-RNG",
+  "description": "Complete 18/18 (6 + 12) Cuboctahedral M=24 V4-Admissible Orbit Census \u2014 100% Deterministic Proofs (Zero PRP, Zero RNG)",
+  "orbits_total": 18,
+  "orbits_populated": 18,
+  "orbits": [
+    {
+      "orbit_mod24": [
+        3,
+        10,
+        17
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            3,
+            10,
+            17
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "goldbach",
+          "a": 387,
+          "b": 65,
+          "c": 322,
+          "bits": 388,
+          "decimal_digits": 117,
+          "witnesses": [
+            5,
+            9
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (goldbach)",
+          "sha256": "9338672e36cb4b2cbcfb7c30916fa1c8dde26bdf1012d0a0cd80b7e5a1946db9"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        6,
+        7,
+        23
+      ],
+      "group": "m=6 (a==2 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            6,
+            7,
+            23
+          ],
+          "group": "m=6 (a==2 mod 4)",
+          "mode": "-1",
+          "a": 390,
+          "b": 151,
+          "c": 239,
+          "bits": 391,
+          "decimal_digits": 118,
+          "witnesses": [
+            7,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (-1)",
+          "sha256": "8276ffb523c9dbd2d53e4cc8f8e6b61433ca3b3ca837f003f2f7eefe9762c01c"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        7,
+        1,
+        6
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            7,
+            1,
+            6
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "-1",
+          "a": 31,
+          "b": 6,
+          "c": 25,
+          "bits": 32,
+          "decimal_digits": 10,
+          "witnesses": [
+            -2,
+            3
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (-1)",
+          "sha256": "8f2c95c7e136ff80d80f66ba62cba9478fc1595191243d2779284d9b7a77c6f9"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        7,
+        9,
+        22
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            7,
+            9,
+            22
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "+1",
+          "a": 31,
+          "b": 9,
+          "c": 22,
+          "bits": 32,
+          "decimal_digits": 10,
+          "witnesses": [
+            -2,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (+1)",
+          "sha256": "df2042c5eae89a24a48e8accff4dc163fef2ae9c5044dde3e94750c4f9d0c1a5"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        7,
+        10,
+        21
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            7,
+            10,
+            21
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "goldbach",
+          "a": 319,
+          "b": 45,
+          "c": 274,
+          "bits": 320,
+          "decimal_digits": 97,
+          "witnesses": [
+            5,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (goldbach)",
+          "sha256": "84dab07f9308d167d9930a8603b50d1a7ceff7106ce34e0e39c37bc339486560"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        7,
+        13,
+        18
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            7,
+            13,
+            18
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "antisense+",
+          "a": 55,
+          "b": 13,
+          "c": 42,
+          "bits": 56,
+          "decimal_digits": 17,
+          "witnesses": [
+            -2,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (antisense+)",
+          "sha256": "450f288fc9ed006992f0848b8cd8cc9232a6b65560846069f55af6087978db48"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        10,
+        3,
+        7
+      ],
+      "group": "m=6 (a==2 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            10,
+            3,
+            7
+          ],
+          "group": "m=6 (a==2 mod 4)",
+          "mode": "+1",
+          "a": 10,
+          "b": 3,
+          "c": 7,
+          "bits": 11,
+          "decimal_digits": 4,
+          "witnesses": [
+            -2,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              -1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (+1)",
+          "sha256": "fa24c2f8f0a1c1dd805eacd59e84673dfd371b31f560fa1b2b8b88ad545c7793"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        10,
+        15,
+        19
+      ],
+      "group": "m=6 (a==2 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            10,
+            15,
+            19
+          ],
+          "group": "m=6 (a==2 mod 4)",
+          "mode": "goldbach",
+          "a": 154,
+          "b": 67,
+          "c": 87,
+          "bits": 155,
+          "decimal_digits": 47,
+          "witnesses": [
+            5,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (goldbach)",
+          "sha256": "7bb20e658aaeaceb13ab91adc8f3ef190de59bccd2959f06bc4e4a65de936b1d"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        11,
+        17,
+        18
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            11,
+            17,
+            18
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "-1",
+          "a": 3707,
+          "b": 1338,
+          "c": 2369,
+          "bits": 3708,
+          "decimal_digits": 1117,
+          "witnesses": [
+            8,
+            3
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (-1)",
+          "sha256": "f75377cb690bbb5bad147ec2f1a56e49c7ea38e6fc2c4718253db2aea27eb30c"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        15,
+        5,
+        10
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            15,
+            5,
+            10
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "comp",
+          "a": 279,
+          "b": 77,
+          "c": 202,
+          "bits": 280,
+          "decimal_digits": 85,
+          "aurifeuillean_cert": {
+            "pocklington_Nplus": {
+              "2": {
+                "exp": 77,
+                "base": 3
+              },
+              "5": {
+                "exp": 1,
+                "base": 2
+              },
+              "809": {
+                "exp": 1,
+                "base": 2
+              },
+              "9491060093": {
+                "exp": 1,
+                "base": 2
+              },
+              "53425037363873248657": {
+                "exp": 1,
+                "base": 2
+              }
+            },
+            "morrison_bls_Nminus": {
+              "P": 1,
+              "Q": -1,
+              "factors": {
+                "2": 77,
+                "127": 1,
+                "233": 1,
+                "1103": 1,
+                "2089": 1,
+                "136417": 1,
+                "121793911": 1
+              }
+            }
+          },
+          "frob_sigs_K": [
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (comp: Aurifeuillean Pocklington N-1 + Morrison/BLS N+1)",
+          "sha256": "f2a0b18f2ea76d17c72966359b860143a29074fe4954daad40a87d3d036540b9"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        15,
+        17,
+        22
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            15,
+            17,
+            22
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "antisense+",
+          "a": 327,
+          "b": 65,
+          "c": 262,
+          "bits": 328,
+          "decimal_digits": 99,
+          "aurifeuillean_cert": {
+            "pocklington_Nplus": {
+              "2": {
+                "exp": 65,
+                "base": 3
+              },
+              "5": {
+                "exp": 1,
+                "base": 3
+              },
+              "269665073": {
+                "exp": 1,
+                "base": 2
+              },
+              "642811237": {
+                "exp": 1,
+                "base": 2
+              },
+              "2745098189": {
+                "exp": 1,
+                "base": 2
+              },
+              "308544695409769427309": {
+                "exp": 1,
+                "base": 2
+              }
+            },
+            "riesel_llr_Rminus_P": 9
+          },
+          "frob_sigs_K": [
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (antisense+: Aurifeuillean Pocklington N-1 + Riesel LLR)",
+          "sha256": "f6dd647ccd8225bc2b629ba40f0251ed4ec0845f399e651140a09a7428ae6dcb"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        18,
+        7,
+        11
+      ],
+      "group": "m=6 (a==2 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            18,
+            7,
+            11
+          ],
+          "group": "m=6 (a==2 mod 4)",
+          "mode": "goldbach",
+          "a": 114,
+          "b": 35,
+          "c": 79,
+          "bits": 115,
+          "decimal_digits": 35,
+          "witnesses": [
+            5,
+            9
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (goldbach)",
+          "sha256": "3ea404a5ac8a792ba9698f8c0b2febe883ca3f0d2f71cd40fb890e3c2fe165f3"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        18,
+        19,
+        23
+      ],
+      "group": "m=6 (a==2 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            18,
+            19,
+            23
+          ],
+          "group": "m=6 (a==2 mod 4)",
+          "mode": "-1",
+          "a": 282,
+          "b": 139,
+          "c": 143,
+          "bits": 283,
+          "decimal_digits": 86,
+          "witnesses": [
+            5,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (-1)",
+          "sha256": "ce26152e7ef8d4c0d2e45a483670944ed174bd7f6de9591f080631c4c2bba7b3"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        19,
+        1,
+        18
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            19,
+            1,
+            18
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "-1",
+          "a": 19,
+          "b": 1,
+          "c": 18,
+          "bits": 20,
+          "decimal_digits": 7,
+          "witnesses": [
+            -2,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              -1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (-1)",
+          "sha256": "8baad162832a4b63160fa10d8e0956a07b066fdb9d297ef458024bfb1fe0878a"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        19,
+        9,
+        10
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            19,
+            9,
+            10
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "v4",
+          "a": 19,
+          "b": 9,
+          "c": 10,
+          "bits": 20,
+          "decimal_digits": 7,
+          "witnesses": [
+            3,
+            5,
+            1,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (v4)",
+          "sha256": "453d5d10a2608fc143392da229098d479f9dbd0fac1d59fa2076c4515ea65aa3"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        22,
+        7,
+        15
+      ],
+      "group": "m=6 (a==2 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            22,
+            7,
+            15
+          ],
+          "group": "m=6 (a==2 mod 4)",
+          "mode": "antisense+",
+          "a": 46,
+          "b": 15,
+          "c": 31,
+          "bits": 47,
+          "decimal_digits": 15,
+          "witnesses": [
+            -2,
+            5
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (antisense+)",
+          "sha256": "9dff35030b300f1245b22a8d2d84ae920c8736b885b2d30bf49147e1aaec1662"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        23,
+        5,
+        18
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            23,
+            5,
+            18
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "goldbach",
+          "a": 71,
+          "b": 5,
+          "c": 66,
+          "bits": 72,
+          "decimal_digits": 22,
+          "witnesses": [
+            5,
+            9
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (goldbach)",
+          "sha256": "7051059f2949f0e874f18a6cb16d50077c9fe7a4ecd65f33b9df7a9b694ac072"
+        }
+      ]
+    },
+    {
+      "orbit_mod24": [
+        23,
+        6,
+        17
+      ],
+      "group": "m=12 (a==3 mod 4)",
+      "hits_found": 1,
+      "records": [
+        {
+          "orbit_mod24": [
+            23,
+            6,
+            17
+          ],
+          "group": "m=12 (a==3 mod 4)",
+          "mode": "+1",
+          "a": 23,
+          "b": 6,
+          "c": 17,
+          "bits": 24,
+          "decimal_digits": 7,
+          "witnesses": [
+            -2,
+            3
+          ],
+          "frob_sigs_K": [
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "status": "100% DETERMINISTIC CUBOCTA-24 (+1)",
+          "sha256": "ad6fdf15fc453edf12fab14af26831c82a5e4031698c932bf0525e114e4fb497"
+        }
+      ]
+    }
+  ],
+  "sha256_archive": "62b4bff143f6f62fe91204b856e9825f585749c66df6986c6af255396f3545c9"
+}

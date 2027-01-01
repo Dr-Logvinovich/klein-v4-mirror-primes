@@ -1,0 +1,68 @@
+{
+  "engine": "v2.3.0-CUBOCTA-ORBIT24-HUNTER-ZERO-RNG",
+  "mode": "equatorial-antipalindrome-cube-8p",
+  "floor_a": 21,
+  "pascal_central_binom": 184756,
+  "total_prime_pairs": 21,
+  "cube_edges_covered": "4/4",
+  "full_8_vertex_cube_4pairs": [
+    {
+      "N": 2799787,
+      "R_eq_C": 3491669,
+      "frob_N": [
+        -1,
+        -1,
+        -1
+      ],
+      "frob_R": [
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "N": 3053987,
+      "R_eq_C": 3237469,
+      "frob_N": [
+        -1,
+        1,
+        -1
+      ],
+      "frob_R": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "N": 2578759,
+      "R_eq_C": 3712697,
+      "frob_N": [
+        1,
+        -1,
+        1
+      ],
+      "frob_R": [
+        1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "N": 2157119,
+      "R_eq_C": 4134337,
+      "frob_N": [
+        1,
+        1,
+        1
+      ],
+      "frob_R": [
+        1,
+        1,
+        -1
+      ]
+    }
+  ],
+  "elapsed_sec": 0.008,
+  "sha256_archive": "9fe0b8f47b3124868cbe5c3f87ba67b0919056d4477174ecb433d71e79c9f063"
+}
