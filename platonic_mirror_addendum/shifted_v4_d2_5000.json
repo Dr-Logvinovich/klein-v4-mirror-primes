@@ -1,0 +1,56 @@
+{
+  "mode": "shifted-v4(delta=2)",
+  "sieve_engine": "C99 (-O3)",
+  "sieve_primes": 25996,
+  "range_a": [
+    5000,
+    10
+  ],
+  "survivors_tested": 2378,
+  "hits_found": 1,
+  "elapsed_sec": 404.538,
+  "records": [
+    {
+      "mode": "shifted-v4(delta=2)",
+      "a": 47,
+      "b": 17,
+      "delta": 2,
+      "c_bot": 30,
+      "c_top": 31,
+      "bits_bot": 48,
+      "bits_top": 49,
+      "decimal_digits": 15,
+      "witnesses": {
+        "w_Np": 3,
+        "w_Rp": 5,
+        "P_Nm": 3,
+        "P_Rm": 3
+      },
+      "frob_sigs_K": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "distinct_F2_vertices": 3,
+      "status": "100% DETERMINISTIC SHIFTED DOUBLE-MIRROR QUARTET",
+      "sha256": "014f9901e7a0a4cf6e8851240ae57c824a16b3ba8c191a63055e3e3d528e7198"
+    }
+  ]
+}

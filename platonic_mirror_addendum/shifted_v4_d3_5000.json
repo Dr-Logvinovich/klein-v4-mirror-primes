@@ -1,0 +1,13 @@
+{
+  "mode": "shifted-v4(delta=3)",
+  "sieve_engine": "C99 (-O3)",
+  "sieve_primes": 25996,
+  "range_a": [
+    5000,
+    10
+  ],
+  "survivors_tested": 3298,
+  "hits_found": 0,
+  "elapsed_sec": 547.88,
+  "records": []
+}
