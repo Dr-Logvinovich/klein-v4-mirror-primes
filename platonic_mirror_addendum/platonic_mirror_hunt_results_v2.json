@@ -1,0 +1,871 @@
+{
+  "author": "Victor Logvinovich",
+  "orcid": "0009-0007-2040-6955",
+  "engine": "v2.0.0-PLATONIC-MIRROR-OMNI-ZERO-RNG",
+  "deep_mode": false,
+  "bilateral_mirror_minus": {
+    "mode": "bilateral-mirror(-1)",
+    "sieve_engine": "C99 (-O3)",
+    "sieve_primes": 7836,
+    "range_a": [
+      900,
+      500
+    ],
+    "survivors_tested": 676,
+    "hits_found": 1,
+    "elapsed_sec": 1.616,
+    "records": [
+      {
+        "mode": "bilateral-mirror(-1)",
+        "a": 755,
+        "b": 327,
+        "c": 428,
+        "delta": 101,
+        "bits": 756,
+        "decimal_digits": 228,
+        "witness_N": 1,
+        "witness_R": 9,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "frob_sig_R": [
+          1,
+          1,
+          1
+        ],
+        "status": "100% DETERMINISTIC BILATERAL MIRROR -1 (Riesel LLR R- + Bilateral Morrison Q=-1 N-)",
+        "sha256": "016fc1845d7584a6a1370737b0351f3133a34cd1ba6cac28c2007759ca434a47"
+      }
+    ]
+  },
+  "bilateral_mirror_plus": {
+    "mode": "bilateral-mirror(+1)",
+    "sieve_engine": "C99 (-O3)",
+    "sieve_primes": 7836,
+    "range_a": [
+      650,
+      350
+    ],
+    "survivors_tested": 396,
+    "hits_found": 1,
+    "elapsed_sec": 0.337,
+    "records": [
+      {
+        "mode": "bilateral-mirror(+1)",
+        "a": 357,
+        "b": 134,
+        "c": 223,
+        "delta": 89,
+        "bits": 358,
+        "decimal_digits": 108,
+        "witness_N": 5,
+        "witness_R": 3,
+        "frob_sig_N": [
+          1,
+          1,
+          -1
+        ],
+        "frob_sig_R": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC BILATERAL MIRROR +1 (Proth R+ + Cubic-Band BLS3 N+)",
+        "sha256": "b60b1d242b3681c93e291f18b2676704e4dcb53199d16b01f3daef17bd4bb11b"
+      }
+    ]
+  },
+  "icosahedral_P23": {
+    "mode": "icosa-proth",
+    "sieve_engine": "C99 (-O3)",
+    "d": -23,
+    "formula": "(2^c + 1) * 2^(c + 23) + 1",
+    "range_c": [
+      1,
+      800
+    ],
+    "sieve_survivors_tested": 292,
+    "primes_found": 26,
+    "bilateral_mirror_pairs_found": 2,
+    "elapsed_sec": 1.079,
+    "records": [
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 2,
+        "a": 27,
+        "b": 25,
+        "bits": 28,
+        "decimal_digits": 9,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "5a8a54ec2f52577b9bd57382b4b21ab8f8d24388969c026223a95cf556f25371"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 4,
+        "a": 31,
+        "b": 27,
+        "bits": 32,
+        "decimal_digits": 10,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "0fbd34b4ed06208d9d70ea149a58715c7880abddb026423fc015d86bc52c877a"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 5,
+        "a": 33,
+        "b": 28,
+        "bits": 34,
+        "decimal_digits": 10,
+        "proth_witness": 23,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "fd2b60536b4fd382cada47a9003fe7a4472c13bda4ae3e88fd9a64ed475e7339"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 6,
+        "a": 35,
+        "b": 29,
+        "bits": 36,
+        "decimal_digits": 11,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "9fb29889295ca5090a17bb429491f90e8ad5db537ca40b496164d73f4cfc5ebf"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 11,
+        "a": 45,
+        "b": 34,
+        "bits": 46,
+        "decimal_digits": 14,
+        "proth_witness": 5,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "09ac5e627efd5213d16c0dbdd4f4242b435bd0e6b3cd48d7ddaeb123a0cc359d"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 12,
+        "a": 47,
+        "b": 35,
+        "bits": 48,
+        "decimal_digits": 15,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "34ab051a5d6820f9b81f780764e40a343474f1158cd7c82c6599eabb108119ed"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 15,
+        "a": 53,
+        "b": 38,
+        "bits": 54,
+        "decimal_digits": 16,
+        "proth_witness": 5,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "cf5fd20239560b1a3d9c8b38e5561ad646d450ba1bb921fb878f6e1f8dbe9cf1"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 17,
+        "a": 57,
+        "b": 40,
+        "bits": 58,
+        "decimal_digits": 18,
+        "proth_witness": 29,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "e03f47d709e0b729148a49659042893cb78eadb38f81e41d4dd2c34efa6a1913"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 29,
+        "a": 81,
+        "b": 52,
+        "bits": 82,
+        "decimal_digits": 25,
+        "proth_witness": 11,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "4ad6151eb588c22e761a8e6ac02353dcb0015a8e05cd3ba92a84f40bf5b7406d"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 30,
+        "a": 83,
+        "b": 53,
+        "bits": 84,
+        "decimal_digits": 25,
+        "proth_witness": 3,
+        "mirror_prime": true,
+        "mirror_witness": 5,
+        "frob_sig_N": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC BILATERAL MIRROR (Proth + Cubic-Band BLS3)",
+        "sha256": "533b02296ea0b1c86fca60e13563ffadd270e07532a06faa3ba2d099aa257bb6"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 34,
+        "a": 91,
+        "b": 57,
+        "bits": 92,
+        "decimal_digits": 28,
+        "proth_witness": 3,
+        "mirror_prime": true,
+        "mirror_witness": 5,
+        "frob_sig_N": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC BILATERAL MIRROR (Proth + Cubic-Band BLS3)",
+        "sha256": "5ea385f31e7e2abe2c268bd2bcb1a8cf50ea765653051046adc075686820c5f0"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 39,
+        "a": 101,
+        "b": 62,
+        "bits": 102,
+        "decimal_digits": 31,
+        "proth_witness": 5,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "fe663dc6a5f057828b5909f4660deaab52f483c4e494fd01b4ac2045abf2ac0f"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 66,
+        "a": 155,
+        "b": 89,
+        "bits": 156,
+        "decimal_digits": 47,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "132b1682b1454943b537cb6c8682e7a6d63544ab0ae657f33103bb6b7bbb2efe"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 69,
+        "a": 161,
+        "b": 92,
+        "bits": 162,
+        "decimal_digits": 49,
+        "proth_witness": 11,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "3b674020292bca8ac528f599385b73d982e575e8f9ef31570ff27c9316145b7c"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 104,
+        "a": 231,
+        "b": 127,
+        "bits": 232,
+        "decimal_digits": 70,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "75343401df7cf5ef451d848971a2272c44b065ebd70ca0529b301bb48ef46fe7"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 140,
+        "a": 303,
+        "b": 163,
+        "bits": 304,
+        "decimal_digits": 92,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "96b15526c2c05acca094a6188e477d50c5687783225bef14a1f71596dc73fed4"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 199,
+        "a": 421,
+        "b": 222,
+        "bits": 422,
+        "decimal_digits": 127,
+        "proth_witness": 5,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "6427b0cbdcee277edae392e504bb8363c3897645d36555fd5bb32c4b9f2ecc6b"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 229,
+        "a": 481,
+        "b": 252,
+        "bits": 482,
+        "decimal_digits": 145,
+        "proth_witness": 11,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "bd93f08b614f244395a21acb52fa48f32ad54a0e8373374e1076a167f9c10739"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 255,
+        "a": 533,
+        "b": 278,
+        "bits": 534,
+        "decimal_digits": 161,
+        "proth_witness": 5,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "b0080cb7b3febe8984dc89fd290bf29315485775ebc951533c6c6f7f4d8e4df6"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 294,
+        "a": 611,
+        "b": 317,
+        "bits": 612,
+        "decimal_digits": 184,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "6c05334b907fa1c938daabea4106c0d2c67c4677219cc756c032a1338e43e339"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 316,
+        "a": 655,
+        "b": 339,
+        "bits": 656,
+        "decimal_digits": 198,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "47de859bc2fb8e2725d50c9e8bfd8a6f62f5bf38108b47fa896b4dc721643f12"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 411,
+        "a": 845,
+        "b": 434,
+        "bits": 846,
+        "decimal_digits": 255,
+        "proth_witness": 5,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "0893feb341a23cfb08e5978ab86d526c614b6080e63985d10f1886144c99e64e"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 436,
+        "a": 895,
+        "b": 459,
+        "bits": 896,
+        "decimal_digits": 270,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "3bcedcd5e9657314d134535db0d9e06319605e84d8a7afba0f8c50c21ebae9a0"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 573,
+        "a": 1169,
+        "b": 596,
+        "bits": 1170,
+        "decimal_digits": 352,
+        "proth_witness": 19,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "d8ff18376521970a61a26a4db5c99ed5b34f829a8a7b450a140d1040d9e3406d"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 732,
+        "a": 1487,
+        "b": 755,
+        "bits": 1488,
+        "decimal_digits": 448,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          -1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "34fa8e86ac0128ffc346270ec0d816526661e01d1fd07e7215b8f39da003385f"
+      },
+      {
+        "mode": "icosa-proth",
+        "d": -23,
+        "c": 750,
+        "a": 1523,
+        "b": 773,
+        "bits": 1524,
+        "decimal_digits": 459,
+        "proth_witness": 3,
+        "mirror_prime": false,
+        "mirror_witness": null,
+        "frob_sig_N": [
+          1,
+          -1,
+          1
+        ],
+        "status": "100% DETERMINISTIC PROTH PRIME",
+        "sha256": "a29cad20198394b8fae690d5d2cb8c1221920cfb1caba65a2ab66f7c148c09a2"
+      }
+    ]
+  },
+  "layer2_v4_w4_census": {
+    "mode": "v4-layer2",
+    "range_a": [
+      5,
+      44
+    ],
+    "dead_floors_skipped": 4,
+    "algebraic_short_circuits_skipped": 412,
+    "survivors_tested": 660,
+    "hits_found": 7,
+    "elapsed_sec": 2.404,
+    "records": [
+      {
+        "mode": "v4-layer2",
+        "a": 5,
+        "gaps": [
+          1,
+          2,
+          2
+        ],
+        "bits": 6,
+        "decimal_digits": 2,
+        "fermat_pair": [
+          "43",
+          "53"
+        ],
+        "mersenne_pair": [
+          "53",
+          "43"
+        ],
+        "certificates": [
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ]
+        ],
+        "sha256": "083ce33b8b43fe9cfe29e9b92fdc230e0dacbc853349c6a64b47b35decbab953"
+      },
+      {
+        "mode": "v4-layer2",
+        "a": 8,
+        "gaps": [
+          2,
+          2,
+          4
+        ],
+        "bits": 9,
+        "decimal_digits": 3,
+        "fermat_pair": [
+          "277",
+          "337"
+        ],
+        "mersenne_pair": [
+          "491",
+          "431"
+        ],
+        "certificates": [
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ]
+        ],
+        "sha256": "b68664d05c517c58ff4986687a9e8028b6ec39b09fb8d93eda3a0b692266bf1b"
+      },
+      {
+        "mode": "v4-layer2",
+        "a": 13,
+        "gaps": [
+          5,
+          2,
+          6
+        ],
+        "bits": 14,
+        "decimal_digits": 5,
+        "fermat_pair": [
+          "8353",
+          "8513"
+        ],
+        "mersenne_pair": [
+          "16223",
+          "16063"
+        ],
+        "certificates": [
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ]
+        ],
+        "sha256": "e78ce99eb7d3521c34c0f3e1aa9a974f1636e4d4117a138941cfba4e3cf0b427"
+      },
+      {
+        "mode": "v4-layer2",
+        "a": 14,
+        "gaps": [
+          4,
+          1,
+          9
+        ],
+        "bits": 15,
+        "decimal_digits": 5,
+        "fermat_pair": [
+          "16433",
+          "17921"
+        ],
+        "mersenne_pair": [
+          "32719",
+          "31231"
+        ],
+        "certificates": [
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Proth",
+            3
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "LLR",
+            4
+          ]
+        ],
+        "sha256": "235219c9f032db122724fadd89a0586a4722de321d17c184b552c05007b66058"
+      },
+      {
+        "mode": "v4-layer2",
+        "a": 17,
+        "gaps": [
+          3,
+          2,
+          12
+        ],
+        "bits": 18,
+        "decimal_digits": 6,
+        "fermat_pair": [
+          "131113",
+          "151553"
+        ],
+        "mersenne_pair": [
+          "262103",
+          "241663"
+        ],
+        "certificates": [
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Proth",
+            3
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "LLR",
+            3
+          ]
+        ],
+        "sha256": "bae11268e2f7e7955682e9ec149f014d06e98230927508a024f7fad90e4d106e"
+      },
+      {
+        "mode": "v4-layer2",
+        "a": 22,
+        "gaps": [
+          5,
+          7,
+          10
+        ],
+        "bits": 23,
+        "decimal_digits": 7,
+        "fermat_pair": [
+          "4198433",
+          "4326401"
+        ],
+        "mersenne_pair": [
+          "8384479",
+          "8256511"
+        ],
+        "certificates": [
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ]
+        ],
+        "sha256": "f8f16607cae00df1d009b8e8089dffe3eec5006e8ec315c21efa4ad130d858f6"
+      },
+      {
+        "mode": "v4-layer2",
+        "a": 25,
+        "gaps": [
+          11,
+          2,
+          12
+        ],
+        "bits": 26,
+        "decimal_digits": 8,
+        "fermat_pair": [
+          "33564673",
+          "33574913"
+        ],
+        "mersenne_pair": [
+          "67098623",
+          "67088383"
+        ],
+        "certificates": [
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ],
+          [
+            "Trial",
+            -1
+          ]
+        ],
+        "sha256": "89d11c7221b40f70380397f7a71a6bf6314093ffa5e474c7b53b2382b2ee28a8"
+      }
+    ]
+  },
+  "sha256_hunt_archive": "b8c14aa84dc5564db37bb2c3115544458e3f7b563d0e135047994ac3c32d62ae"
+}

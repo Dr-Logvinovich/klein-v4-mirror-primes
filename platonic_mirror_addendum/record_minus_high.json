@@ -1,0 +1,37 @@
+{
+  "mode": "bilateral-mirror(-1)",
+  "sieve_engine": "C99 (-O3)",
+  "sieve_primes": 25996,
+  "range_a": [
+    3400,
+    1801
+  ],
+  "survivors_tested": 14303,
+  "hits_found": 1,
+  "elapsed_sec": 1237.24,
+  "records": [
+    {
+      "mode": "bilateral-mirror(-1)",
+      "a": 2176,
+      "b": 761,
+      "c": 1415,
+      "delta": 654,
+      "bits": 2177,
+      "decimal_digits": 656,
+      "witness_N": 12,
+      "witness_R": 3,
+      "frob_sig_N": [
+        1,
+        1,
+        1
+      ],
+      "frob_sig_R": [
+        1,
+        1,
+        -1
+      ],
+      "status": "100% DETERMINISTIC BILATERAL MIRROR -1 (Riesel LLR R- + Bilateral Morrison Q=-1 N-)",
+      "sha256": "e0a1336215e1805c176a10fee2cf27d4f4366484a6df5de0301f2852bda6b628"
+    }
+  ]
+}
