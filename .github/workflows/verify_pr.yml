@@ -28,21 +28,21 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install gmpy2
 
-      - name: Run 63/63 Zero-RNG Startup Self-Tests (41/41 OMNI + 22/22 Platonic Addendum)
+      - name: Run 66/66 Zero-RNG Startup Self-Tests (41/41 OMNI + 25/25 Platonic Addendum v2.2)
         run: |
           python3 bilateral_mirror_hunter_v5_2_1_omni.py --self-test
           python3 near_palindrome_ray_hunter.py --self-test
           python3 verify_omni_standalone.py --self-test
-          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_1.py --self-test
+          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_2.py --self-test
 
-      - name: Independent Pure-Python Flagship Proofs & Platonic 11-Theorem Certificate
+      - name: Independent Pure-Python Flagship Proofs & Platonic 12-Theorem Certificate
         run: |
           python3 verify_omni_standalone.py goldbach-2k 6665 6581 2724 7 1
           python3 verify_omni_standalone.py antisense+ 5139 2161 3 5
           python3 verify_omni_standalone.py -1 3707 1338 8 3
           python3 verify_omni_standalone.py twin- 3445 1596 1 19
           python3 verify_omni_standalone.py +1 2647 910 5 3
-          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_1.py --verify-cert platonic_mirror_addendum/proof_certificate_platonic_mirror_omni_v2_1.json
+          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_2.py --verify-cert platonic_mirror_addendum/proof_certificate_platonic_mirror_omni_v2_2.json
 
       - name: Deterministically Verify All Registry Records & All Signed SHA-256 Certs/Archives
         run: |
@@ -97,6 +97,7 @@ jobs:
           thm_ok = 0
           hunt_ok = 0
           mirror_ok = 0
+          shifted_ok = 0
 
           for fp in sorted(pathlib.Path(".").rglob("*.json")):
               if any(part.startswith(".") for part in fp.parts):
@@ -141,6 +142,21 @@ jobs:
                       ).hexdigest()
                       assert expected == rec["sha256"], f"Bad mirror record SHA-256 in {fp}"
                       mirror_ok += 1
+              elif (
+                  isinstance(data, dict)
+                  and isinstance(data.get("records"), list)
+                  and data["records"]
+                  and isinstance(data["records"][0], dict)
+                  and "sha256" in data["records"][0]
+                  and str(data["records"][0].get("mode", "")).startswith("shifted-v4(")
+              ):
+                  for rec in data["records"]:
+                      w = rec["witnesses"]
+                      expected = hashlib.sha256(
+                          f"PLATONIC_V2_2_SHIFTED_V4|{rec['delta']}|{rec['a']}|{rec['b']}|{w['w_Np']}|{w['w_Rp']}|{w['P_Nm']}|{w['P_Rm']}".encode("ascii")
+                      ).hexdigest()
+                      assert expected == rec["sha256"], f"Bad shifted-v4 record SHA-256 in {fp}"
+                      shifted_ok += 1
               elif is_cert_named:
                   raise AssertionError(f"Certificate-named file missing valid SHA-256 field: {fp}")
 
@@ -149,8 +165,9 @@ jobs:
           assert thm_ok >= 2, f"Expected >= 2 theorem certs, found {thm_ok}"
           assert hunt_ok >= 2, f"Expected >= 2 hunt archives, found {hunt_ok}"
           assert mirror_ok >= 3, f"Expected >= 3 mirror record receipts, found {mirror_ok}"
+          assert shifted_ok >= 1, f"Expected >= 1 shifted-v4 record receipts, found {shifted_ok}"
           print(
               f"[PASS] Cryptographic SHA-256 verified: {scan_ok} scan certs + {ray_ok} 1D-ray certs "
-              f"+ {thm_ok} theorem certs + {hunt_ok} hunt archives + {mirror_ok} mirror record receipts"
+              f"+ {thm_ok} theorem certs + {hunt_ok} hunt archives + {mirror_ok} mirror receipts + {shifted_ok} shifted-v4 receipts"
           )
           PY
