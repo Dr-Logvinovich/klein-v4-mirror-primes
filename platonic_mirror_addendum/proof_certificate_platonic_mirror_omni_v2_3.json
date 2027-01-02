@@ -15,7 +15,7 @@
   "orcid": "0009-0007-2040-6955 / 0000-0001-6446-2042",
   "email": "lomakez@icloud.com; jeanclaudeperez2@gmail.com",
   "repository": "https://github.com/Dr-Logvinovich/klein-v4-mirror-primes",
-  "engine": "v2.3.0-PLATONIC-MIRROR-OMNI-ZERO-RNG",
+  "engine": "v2.3.1-PLATONIC-MIRROR-OMNI-ZERO-RNG",
   "theorem_01_counter_rotation_and_trinomial_wave": {
     "counter_rotation_checks": 69,
     "closed_formula_verified_even_and_odd_a": [
@@ -81,8 +81,10 @@
       16
     ],
     "tetrahedron_triples_per_base": 560,
-    "closed_formula_S_k": "2^k-1 (even k); 2^(k-1)-1-C(k,(k-1)/2) (odd k)",
-    "verified_S_k_values": {
+    "exact_modular_formula_odd_k": "S_M(k) = sum_{1<=u<=k-1, k-2u != +-1 (mod M)} C(k-1, u) for ALL M = F_m(B) >= 3",
+    "closed_formula_S_inf_for_M_ge_k": "2^k-1 (even k); 2^(k-1)-1-C(k,(k-1)/2) (odd k) [exact whenever F_m(B) >= k]",
+    "mod3_lichtenberg_identity_B2_m0": "S_3(k) = (2^(k-1) - 1)/3 - [3|k] = L(k-2) - [3|k] (A000975); k=7 -> 21, k=11 -> 341, k=19 -> 87381",
+    "verified_S_inf_values_M_ge_k": {
       "k=2": 3,
       "k=3": 0,
       "k=4": 15,
@@ -95,7 +97,45 @@
       "k=11": 561,
       "k=12": 4095
     },
-    "unique_cyclic_extinction_k": 3
+    "verified_S_M_exact_modular_table": {
+      "k=3": {
+        "M=3": 0,
+        "M=4": 0,
+        "M=5": 0,
+        "M=7": 0,
+        "M=17": 0
+      },
+      "k=5": {
+        "M=3": 5,
+        "M=4": 0,
+        "M=5": 5,
+        "M=7": 5,
+        "M=17": 5
+      },
+      "k=7": {
+        "M=3": 21,
+        "M=4": 0,
+        "M=5": 28,
+        "M=7": 28,
+        "M=17": 28
+      },
+      "k=9": {
+        "M=3": 84,
+        "M=4": 0,
+        "M=5": 129,
+        "M=7": 129,
+        "M=17": 129
+      },
+      "k=11": {
+        "M=3": 341,
+        "M=4": 0,
+        "M=5": 550,
+        "M=7": 561,
+        "M=17": 561
+      }
+    },
+    "unique_cyclic_extinction_k": 3,
+    "unique_extinction_scope": "ALL (B, m) != (3, 0) [i.e., ALL F_m(B) != 4; single degenerate case F_0(3)=4 kills all odd k]"
   },
   "theorem_03_platonic_ceilings_and_Phi_G_2": {
     "fermat_ceiling_p_min": 61,
@@ -440,6 +480,8 @@
   },
   "theorem_07_mirror_gcd_and_short_circuit_firewalls": {
     "phi_delta_firewall_verified": true,
+    "fermat_3_nmid_delta_exact_law": "3 nmid delta => gcd(N+, R+) | 3 (== 3 iff 2|a and 2|b, i.e. 3|N+; == 1 whenever 3 nmid N+ or delta odd)",
+    "fermat_3_nmid_delta_pairs_exhaustively_verified_a_le_60": 590,
     "mersenne_delta13_common_divisor": 8191,
     "weight4_short_circuit_identity": "g1 == g3 => N4+ == (1+2^g1)*(1+2^(g1+g2))",
     "self_mirror_Phi3_2b_prime_at_b": [
@@ -621,7 +663,7 @@
       },
       {
         "p": 127,
-        "w_p": 5,
+        "w_p": 7,
         "ord": 7
       }
     ]
@@ -1360,5 +1402,5 @@
       ]
     }
   },
-  "sha256_certificate": "f7ad06e72d204a9610b0139a9987bbccecf1dc655cc5b8050469f95744f395f3"
+  "sha256_certificate": "5324a814b3c64d725771a43e725bfb589d319f51b94a255270515ef973f3d733"
 }

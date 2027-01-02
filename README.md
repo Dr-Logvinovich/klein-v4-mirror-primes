@@ -386,7 +386,7 @@ The self-contained subdirectory [`platonic_mirror_addendum/`](platonic_mirror_ad
 | Result / Theorem | Core Algebraic Law & Verified Scope | Provenance |
 | :--- | :--- | :--- |
 | **Mod-3 Bicone Wave & Counter-Rotation** *(Thm. 1)* | $`B^{-a}R(N) \equiv N(B^{-1}) \pmod p`$ + exact closed trinomial formula for $`d_3(a, w)`$ (even & odd $`a`$), proving $`(3/4)^{a/2}`$ equatorial damping | Level A (`v2.3`) |
-| **Platonic $`S_k`$ Extinction & Closed $`S(k)`$** *(Thm. 2)* | All 5 Platonic solids ($`V \in \{4,6,8,12,20\}`$) are 100% killed by $`F_m(B) = B^{2^m} + 1`$ in every base $`B \ge 2`$; closed cyclic survivor count $`S(k) = 2^{k-1} - 1 - \binom{k}{(k-1)/2}`$ (odd $`k`$) proves uniqueness of the Tetrahedron ($`k = 3`$) | Level A (`v2.3`) |
+| **Platonic $`S_k`$ Extinction & Closed $`S(k)`$** *(Thm. 2)* | All 5 Platonic solids ($`V \in \{4,6,8,12,20\}`$) are 100% killed by $`F_m(B) = B^{2^m} + 1`$ in every base $`B \ge 2`$; exact modular cyclic survivor count $`S_M(k) = \sum_{1\le u\le k-1,\,k-2u\not\equiv\pm 1\pmod M}\binom{k-1}{u}`$ ($`M = F_m(B) \ge 3`$, odd $`k`$): equals $`S_\infty(k) = 2^{k-1}-1-\binom{k}{(k-1)/2}`$ for $`M \ge k`$, collapses to the Lichtenberg law $`S_3(k) = L(k-2)-[3\mid k]`$ ($`S_3(7)=21`$) at $`M=F_0(2)=3`$, and proves uniqueness of the Tetrahedron ($`k=3`$) for all $`(B,m)\ne(3,0)`$ | Level A (`v2.3`) |
 | **Platonic Immunity Ceilings & $`\Phi_{|G|}(2)`$** *(Thm. 3)* | Exact ceilings $`p_{\min} \le 61`$ (Fermat, $`M=60`$), $`p_{\min} \le 13`$ (Mersenne, $`M=12`$), Mirror Chiral Wall $`p_{\min} \le 5`$ ($`M=4`$); prime $`\Phi_{120}(2) = 4{,}562{,}284{,}561 \equiv 1 \pmod{240}`$; compact Proth generator $`P_{23}(c) = (2^c+1)2^{c+23}+1`$ (100% immune to all 16 primes $`\lt 59`$, **1,273-digit** proven prime at $`c = 2102`$) | Level A (`v2.3`) |
 | **Möbius Two-Bowl Dominance** *(Thm. 4)* | Elliptic $`\sigma(u) = -1/(u+1)`$ (ord 3) vs. hyperbolic $`\tau(u) = 1/(2u-1)`$ (mult $`-2`$) satisfy $`\tau(u) = \sigma(-2u)`$ ($`\mathrm{eig}(\sigma\circ\tau) = -1 \pm \sqrt{3}`$): proves $`A_p^+ \equiv A_p^-`$ for every even-order prime $`p \gt 3`$ ($`L_p^- - L_p^+ \in \{0,2\}`$) and $`A_p^+ - A_p^- \equiv +1`$ for odd-order index-2 primes $`p \equiv 7 \pmod 8`$ ($`L_p^- - L_p^+ \in \{1,3\}`$), proving Mersenne dominance at **>90% of primes** + manual CRT proofs $`L^+(12) = 6\cdot 7 - 12 = 30`$, $`L^-(12) = 9\cdot 8 - 12 = 60`$ | Level A (`v2.3`) |
 | **Platonic Field $`K`$ & Mirror Frobenius Product Law** *(Thms. 6 & 11)* | $`\sqrt{3}`$-branch conductors $`\{12, 24, 60, 120\} = \{|A_4|, |S_4|, |A_5|, |I_h|\}`$, Klein kernel $`\{1, 49, 71, 119\} \cong V_4`$; $`\mathrm{Frob}_K(N)\cdot\mathrm{Frob}_K(R)`$ depends **solely on $`a \bmod 4`$**, proving double completely-split mirror pairs exist **only** on $`a \equiv 2 \pmod 4`$ (realized by 118d pair `(390, 151)`, $`N_- \equiv R_- \equiv 119 \pmod{120}`$) | Level A (`v2.3`) |
@@ -403,7 +403,7 @@ python3 platonic_mirror_omni_v2_3.py --self-test
 python3 platonic_mirror_omni_v2_3.py --verify-cert proof_certificate_platonic_mirror_omni_v2_3.json
 ```
 
-**Master 14-Theorem Certificate SHA-256:** `f7ad06e72d204a9610b0139a9987bbccecf1dc655cc5b8050469f95744f395f3`
+**Master 14-Theorem Certificate SHA-256:** `5324a814b3c64d725771a43e725bfb589d319f51b94a255270515ef973f3d733`
 
 ---
 
@@ -428,7 +428,7 @@ klein-v4-mirror-primes/
 ├── SECTOR_REGISTRY.md                           # Live global distributed hunt sector board
 ├── platonic_mirror_addendum/                    # Release v2.3 Platonic Mirror-Bicone Supplement (14 theorems, 32/32 + 12/12 tests)
 │   ├── README.md                                # Detailed addendum guide, 14-theorem index & SHA-256 ledger
-│   ├── platonic_mirror_omni_v2_3.py             # Standalone 1-command Zero-RNG C99/Python engine (v2.3.0)
+│   ├── platonic_mirror_omni_v2_3.py             # Standalone 1-command Zero-RNG C99/Python engine (v2.3.1)
 │   ├── proof_certificate_platonic_mirror_omni_v2_3.json  # Master 14-theorem JSON certificate (SHA-256 verified)
 │   ├── platonic_mirror_bicone_addendum_v2_3.pdf # 12-page supplement monograph (Logvinovich & Perez, Jan 2027)
 │   ├── platonic_mirror_bicone_addendum_v2_3.tex # Complete reproducible pdfLaTeX source
