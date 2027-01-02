@@ -1,6 +1,7 @@
 # Bilateral Klein $`V_4`$ Sparse Binary Prime Architectures (`v2.0-OMNI`)
 
 [![Zero-RNG Deterministic Verification](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml/badge.svg)](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/actions/workflows/verify_pr.yml)
+[![Live 3D Studio](https://img.shields.io/badge/Live%203D%20Studio-Kronecker%20Crystal%20v2.3.2-00b8a9.svg)](https://dr-logvinovich.github.io/klein-v4-mirror-primes/platonic_mirror_bicone_prime_studio_v2_3_2.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v2.0--OMNI-183e6c.svg)](Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf)
 [![Addendum v2.3](https://img.shields.io/badge/Addendum-v2.3%20Platonic%20Mirror--Bicone-6b21a8.svg)](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_3.pdf)
@@ -16,9 +17,25 @@
 * **Victor Logvinovich** ([ORCID 0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955) · [GitHub](https://github.com/Dr-Logvinovich/)) — Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics), Kobrin, Belarus.
 * **Jean-Claude Perez** ([ORCID 0000-0001-6446-2042](https://orcid.org/0000-0001-6446-2042)) — PhD in Mathematics and Computer Science, Retired IBM European AI Research Centre, Montpellier; Luc Montagnier Foundation, France.
 
+> **Interactive 3D Visualization (GitHub Pages):** [**Launch Platonic Mirror-Bicone & Kronecker Crystal Prime Studio `v2.3.2`**](https://dr-logvinovich.github.io/klein-v4-mirror-primes/platonic_mirror_bicone_prime_studio_v2_3_2.html) *(Zero-RNG · EN/RU · 20/20 In-Browser Self-Test)*  
 > **Full Monograph (15 pp., Release `v2.0-OMNI`):** [`Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf`](Logvinovich_Perez_Klein_V4_OMNI_v2_0.pdf) · **LaTeX Source:** [`Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex`](Logvinovich_Perez_Klein_V4_OMNI_v2_0.tex)  
 > **Platonic Mirror-Bicone Addendum (12 pp., Release `v2.3`):** [`platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_3.pdf`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_3.pdf) · **Engine:** [`platonic_mirror_omni_v2_3.py`](platonic_mirror_addendum/platonic_mirror_omni_v2_3.py) · **Docs:** [`platonic_mirror_addendum/README.md`](platonic_mirror_addendum/README.md)  
 > **Open Distributed Hunt Board:** [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) · **Legacy `v1.3` Archive:** [Release `v1.0.0`](https://github.com/Dr-Logvinovich/klein-v4-mirror-primes/releases/tag/v1.0.0) · **OEIS:** [`A080790`](https://oeis.org/A080790) · [`A002487`](https://oeis.org/A002487)
+
+---
+
+## Interactive 3D Visualization Studio (`v2.3.2`, Zero-RNG)
+
+[![Platonic Mirror-Bicone & Kronecker Crystal Prime Studio v2.3.2](platonic_mirror_addendum/scren_prime.png)](https://dr-logvinovich.github.io/klein-v4-mirror-primes/platonic_mirror_bicone_prime_studio_v2_3_2.html)
+
+**[▶ Open Live 3D Studio in Browser (GitHub Pages)](https://dr-logvinovich.github.io/klein-v4-mirror-primes/platonic_mirror_bicone_prime_studio_v2_3_2.html)** · **Source:** [`platonic_mirror_bicone_prime_studio_v2_3_2.html`](platonic_mirror_bicone_prime_studio_v2_3_2.html)
+
+A standalone, zero-dependency HTML5/Canvas interactive laboratory that runs **100% deterministically in the browser** (with a runtime `Math.random` guard and synchronous FIPS 180-4 SHA-256 verification) to explore all 14 Level-A theorems of Release `v2.3.2`:
+
+* **Tab I — 3D Kronecker Crystal & 8-Prime Galois Cubes:** Interactive 3D orbit viewer of the 27-point Kronecker crystal $(1+2)^3 = 1+6+12+8$ over $\mathbb{Z}/120\mathbb{Z}$ (with 21-point real-$K$ filter, 12-node cuboctahedron core, and piercing Mirror-Bicone bowls), all **18 exact 8-prime 3D Galois cubes** ($\sum \mathrm{Frob}_K = (0,0,0)$), the iconic $V_4$ quartet $(19,9)$, pure-binary 8/8 equatorial cubes ($a=19, 21$), the shifted $\Delta=2$ collision $(47,17)$, and the 118-digit double completely-split flagship $(390,151)$ — paired with live binary bit-mirror anatomy.
+* **Tab II — Cubocta-24 (`18/18`) & Möbius Dominance:** Step-by-step interactive $24\times 24$ torus lift ($12 \to 48 \to 36 = 12 \oplus 24$) with clickable proven orbits, plus a live Möbius chord diagram ($\sigma(u) = -1/(u+1)$ vs. $\tau(u) = 1/(2u-1)$) and dominance spectrum across all 93 odd primes $5 \le p \le 499$.
+* **Tab III — Platonic $S_M(k)$, Lichtenberg Bridge & Live Prover:** Interactive modular cyclic survival charts ($M \in \{3, 4, 5, 7, 17\}$, sharp $2M+1$ drop & $(M-2)/(2M)$ asymptote), Perez Difference Triangle $\to$ Lichtenberg `A000975` / Mod-3 Bicone wave toggle, and live `BigInt` pair/boundary-flip + unbounded `Uint8Array` BFS $w(p)$ calculators.
+* **Tab IV — `20/20` Zero-RNG Self-Test & Epistemic Firewall:** Live browser audit ledger with SHA-256 seal, 3-tier epistemic classification (`Level A / B / O`), **5-Act Auto-Demo Tour**, **EN / RU** bilingual switch, and one-click **PNG (1400×840) / JSON** export.
 
 ---
 
@@ -379,7 +396,7 @@ See [`SECTOR_REGISTRY.md`](SECTOR_REGISTRY.md) for the live board (`M-03`, `M-04
 
 ## Platonic Mirror-Bicone Addendum (`v2.3` — [`platonic_mirror_addendum/`](platonic_mirror_addendum/))
 
-> **Full Supplement Paper (12 pp., January 2027):** [`platonic_mirror_bicone_addendum_v2_3.pdf`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_3.pdf) · **LaTeX:** [`platonic_mirror_bicone_addendum_v2_3.tex`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_3.tex) · **Standalone Engine:** [`platonic_mirror_omni_v2_3.py`](platonic_mirror_addendum/platonic_mirror_omni_v2_3.py) (`32/32` Zero-RNG self-tests (+ `12/12` Cubocta-24 Hunter)) · **Folder Guide:** [`platonic_mirror_addendum/README.md`](platonic_mirror_addendum/README.md)
+> **Full Supplement Paper (12 pp., January 2027):** [`platonic_mirror_bicone_addendum_v2_3.pdf`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_3.pdf) · **LaTeX:** [`platonic_mirror_bicone_addendum_v2_3.tex`](platonic_mirror_addendum/platonic_mirror_bicone_addendum_v2_3.tex) · **Standalone Engine:** [`platonic_mirror_omni_v2_3.py`](platonic_mirror_addendum/platonic_mirror_omni_v2_3.py) (`32/32` Zero-RNG self-tests (+ `12/12` Cubocta-24 Hunter)) · **Live 3D Studio:** [GitHub Pages](https://dr-logvinovich.github.io/klein-v4-mirror-primes/platonic_mirror_bicone_prime_studio_v2_3_2.html) · **Folder Guide:** [`platonic_mirror_addendum/README.md`](platonic_mirror_addendum/README.md)
 
 The self-contained subdirectory [`platonic_mirror_addendum/`](platonic_mirror_addendum/) extends Release `v2.0-OMNI` with **14 additional unconditional Level-A theorems** connecting binary mirror duality to Platonic symmetry groups, Möbius dynamics over $`\mathbb{F}_p`$, complete Brillhart–Lehmer–Selfridge $`(n+1)`$ Lucas proofs, and the constructible field $`K = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})`$:
 
@@ -419,6 +436,7 @@ python3 platonic_mirror_omni_v2_3.py --verify-cert proof_certificate_platonic_mi
 
 ```text
 klein-v4-mirror-primes/
+├── platonic_mirror_bicone_prime_studio_v2_3_2.html # Interactive 3D Zero-RNG Studio (GitHub Pages, 20/20 self-test)
 ├── bilateral_mirror_hunter_v5_2_1_omni.py       # 14-mode Zero-RNG C99/GMP engine (v5.2.1-OMNI-HARDENED)
 ├── near_palindrome_ray_hunter.py                # 1D Quadratic-BSGS near-palindrome ray engine (v1.3)
 ├── verify_omni_standalone.py                    # Zero-dependency pure-Python 3 verifier (10/10 self-tests)
@@ -428,6 +446,7 @@ klein-v4-mirror-primes/
 ├── SECTOR_REGISTRY.md                           # Live global distributed hunt sector board
 ├── platonic_mirror_addendum/                    # Release v2.3 Platonic Mirror-Bicone Supplement (14 theorems, 32/32 + 12/12 tests)
 │   ├── README.md                                # Detailed addendum guide, 14-theorem index & SHA-256 ledger
+│   ├── scren_prime.png                          # Screenshot of Platonic Mirror-Bicone & Kronecker Crystal 3D Studio v2.3.2
 │   ├── platonic_mirror_omni_v2_3.py             # Standalone 1-command Zero-RNG C99/Python engine (v2.3.1)
 │   ├── proof_certificate_platonic_mirror_omni_v2_3.json  # Master 14-theorem JSON certificate (SHA-256 verified)
 │   ├── platonic_mirror_bicone_addendum_v2_3.pdf # 12-page supplement monograph (Logvinovich & Perez, Jan 2027)
