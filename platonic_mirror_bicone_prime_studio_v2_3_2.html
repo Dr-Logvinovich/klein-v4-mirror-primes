@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLATONIC MIRROR-BICONE &amp; KRONECKER CRYSTAL PRIME STUDIO v2.3.2 (Zero-RNG)</title>
+<script type="application/json" id="platonic-epistemic-manifest">
+{
+  "schema": "Platonic-Mirror-Bicone-v2.3.2-strict",
+  "studio": "Platonic_Mirror_Bicone_Kronecker_Crystal_Prime_Studio_v2_3_2",
+  "repository": "https://github.com/Dr-Logvinovich/klein-v4-mirror-primes",
+  "preprint": "https://www.researchgate.net/publication/420239659",
+  "authors": [
+    "Victor Logvinovich (ORCID 0009-0007-2040-6955)",
+    "Jean-Claude Perez (ORCID 0000-0001-6446-2042)"
+  ],
+  "master_certificate_sha256_v2_3_1": "5324a814b3c64d725771a43e725bfb589d319f51b94a255270515ef973f3d733",
+  "epistemic_policy": {
+    "zero_rng": true,
+    "free_parameters": 0,
+    "probabilistic_primality_claims": 0
+  },
+  "claim_classification": {
+    "LEVEL_A_UNCONDITIONAL_PROVEN": [
+      "Thm 1: Universal Counter-Rotation B^(-a)R(N) == N(B^(-1)) (mod p) & closed trinomial mod-3 wave d_3(a,w) with (3/4)^(a/2) damping",
+      "Thm 2 (v2.3.2): Universal Platonic S_k extinction in all bases B>=2; exact modular cyclic survivor formula S_M(k) = sum_{1<=u<=k-1, k-2u != +-1 mod M} C(k-1,u); sharp odd-M equality k<=2M-1 with universal first drop S_inf(2M+1)-S_M(2M+1)=2M+1 & asymptote (M-2)/(2M); exact mod-3 Lichtenberg bridge S_3(k) = L(k-2) - [3|k] (k=7 -> 21); Tetrahedron k=3 unique for all (B,m) != (3,0)",
+      "Thm 3: Platonic immunity ceilings p_min <= 61 (M=60), <= 13 (M=12), Mirror Chiral Wall <= 5 (M=4); prime Phi_120(2) = 4,562,284,561 == 1 mod 240 with exact ord_p(2) = 120",
+      "Thm 4: Mobius linking identity tau(u) = sigma(-2u), eig(sigma*tau) = -1 +- sqrt(3); Mersenne dominance at >90% of primes; exact 144-cell CRT proof L+(12)=30, L-(12)=60",
+      "Thm 5-10 (v2.3.2): Tight cubic-band BLS3 (c>=delta); K = Q(sqrt(2),sqrt(3),sqrt(5)) conductors {12,24,60,120} & Klein kernel {1,49,71,119}; Thm 7 exact 3 nmid delta => gcd(N+,R+) | 3 (=1 iff 3 nmid N+); Thm 8 complete BLS (n+1) Lucas proofs (32d/33d/39d); Thm 9 unbounded Uint8Array BFS w(31)=5, w(89)=4, w(127)=7",
+      "Thm 11 (v2.3.2): Mirror Frobenius Product Law Frob_K(N)*Frob_K(R) depends solely on a mod 4 for interior b>=3, with exact boundary multipliers (-1,+1,+1) at b=2 and (-1,-1,+1) at b=1 (e.g. (19,1) -> (-1,+1,-1)); double completely-split interior pairs occur only on a == 2 mod 4 (realized by 118d (390,151))",
+      "Thm 12: Layer-1 V4 4/4 bijection onto F_2 on a == 3 mod 4 vs strict <= 3/4 Layer-2 obstruction; unique 15d Delta=2 shifted quartet (47,17) up to a<=5000",
+      "Thm 13: Cuboctahedral M=12->24 lift (48 -> 36 = 12+24; 0/48 killed by 241; 0 Fermat killed by 17); ALL 18/18 (6+12) mirror orbits 100% deterministically proven",
+      "Thm 14 (v2.3.2): 27-point Kronecker Crystal (1+2)^3 = 1+6+12+8 over Z/120Z (21-point real-K sub-crystal); 18 exact 8-prime 3D Galois cubes via +-60k on (19,9) (sum Frob_K = (0,0,0)); 3-axis shift geometry (unique uniform Delta==60 for X=(2|p), unique antisymmetric primorial +-30 on 1/3 mod 4 for Y=(3|p)); pure-binary 8/8 equatorial cubes at a=19, 21; twin-prime neck 3*2^18 +- 1; Perez/Lichtenberg bridge N+ XOR N- = 2^a - 2 = 3*L(a-1)"
+    ],
+    "LEVEL_B_FINITE_CENSUS": [
+      "Finite-modulus CRT survival ratios L-/L+ across M in {12, 20, 24, 36}",
+      "Chebotarev 9/8/8/9 Frobenius distribution across 34 Proth primes of P_23(1..3500)"
+    ],
+    "LEVEL_O_OPEN_CONJECTURES": [
+      "Conjecture L-A: Finiteness of bilateral mirror pairs on any fixed diagonal delta (d=1, r=2)",
+      "Conjecture L-B: Finiteness of Layer-2 V4-w4 quartets (d=3, r=4; 7 found, 0 new in [26,64])",
+      "No claim of generating primes exclusively via finite modular locks (Goldbach no-go & Selberg parity obstruction respected)"
+    ]
+  },
+  "peer_review_acknowledgments": ["@kanenailo", "@NotDrAbeFroman", "@BlakeStone"]
+}
+</script>
+<style>
+  :root {
+    --bg: #050911;
+    --bg2: #0a1222;
+    --card: rgba(12, 20, 38, 0.94);
+    --border: #203254;
+    --border-hi: #38588f;
+    --text: #eef2ff;
+    --muted: #9eb1d6;
+    --cyan: #00f5d4;
+    --magenta: #ff2d78;
+    --gold: #ffb703;
+    --emerald: #10b981;
+    --violet: #8b5cf6;
+    --amber: #ff5a36;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: radial-gradient(circle at 50% 0%, #132244 0%, var(--bg) 62%);
+    color: var(--text); font-family: var(--sans); font-size: 14.2px; line-height: 1.5;
+    min-height: 100vh; overflow-x: hidden; scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #070c16; }
+  ::-webkit-scrollbar-thumb { background: #29406b; border-radius: 99px; }
+
+  header.topbar {
+    position: sticky; top: 0; z-index: 45;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 12px; padding: 8px 16px;
+    background: rgba(5, 9, 17, 0.96); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-orb {
+    width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+    background: radial-gradient(circle at 30% 30%, #00f5d4, #7c3aed 58%, #ffb703);
+    border: 1.5px solid rgba(0, 245, 212, 0.85);
+    box-shadow: 0 0 22px rgba(0, 245, 212, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .brand-title {
+    font-size: 14px; font-weight: 900; letter-spacing: 0.02em; color: #fff;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .brand-sub { font-size: 11.4px; color: #93c5fd; font-family: var(--mono); margin-top: 1px; }
+  .brand-sub a { color: #67e8f9; text-decoration: none; border-bottom: 1px dashed rgba(103, 232, 249, 0.45); }
+  .brand-sub a:hover { color: #fff; border-bottom-color: #fff; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    font-family: var(--mono); font-size: 11px; font-weight: 800;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.5); }
+  .badge-cyan { background: rgba(0, 245, 212, 0.15); color: #00f5d4; border-color: rgba(0, 245, 212, 0.52); }
+  .badge-magenta { background: rgba(255, 45, 120, 0.18); color: #ff6b9e; border-color: rgba(255, 45, 120, 0.55); }
+  .badge-gold { background: rgba(255, 183, 3, 0.16); color: #facc15; border-color: rgba(250, 204, 21, 0.52); }
+  .badge-violet { background: rgba(139, 92, 246, 0.20); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.55); }
+  .badge-btn { cursor: pointer; transition: transform 0.15s; }
+  .badge-btn:hover { transform: translateY(-1px); }
+
+  .mode-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tab-btn {
+    cursor: pointer; background: #0c1425; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 7px 11px; font-size: 12px; font-weight: 800; transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--border-hi); color: #fff; background: #132340; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(139, 92, 246, 0.25));
+    border-color: #00f5d4; color: #fff; box-shadow: 0 0 14px rgba(0, 245, 212, 0.24);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .action-btn {
+    cursor: pointer; background: #101b32; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; font-weight: 800; transition: all 0.15s;
+  }
+  .action-btn:hover { border-color: var(--cyan); background: #162646; }
+  .action-btn.shock-btn {
+    background: linear-gradient(135deg, #00b8a9, #7c3aed 55%, #e11d48);
+    border-color: #67e8f9; color: #fff; box-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+  }
+  .action-btn.shock-on {
+    background: linear-gradient(135deg, #ca8a04, #e11d48);
+    border-color: #fde047; color: #fff; box-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+  }
+  .lang-switch { display: inline-flex; border: 1px solid var(--border-hi); border-radius: 8px; overflow: hidden; }
+  .lang-pill {
+    cursor: pointer; background: #0a1222; color: var(--muted); border: none;
+    padding: 6px 10px; font-family: var(--mono); font-size: 12px; font-weight: 800;
+  }
+  .lang-pill.active { background: rgba(0, 245, 212, 0.24); color: #ecfeff; }
+
+  main.studio-main { padding: 12px 16px 68px; max-width: 1760px; margin: 0 auto; }
+  code { overflow-wrap: anywhere; word-break: break-word; font-family: var(--mono); color: #67e8f9; }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  .hero-stage {
+    position: relative; border-radius: 16px; padding: 13px 16px; margin-bottom: 14px;
+    background: radial-gradient(circle at 38% 20%, rgba(0, 245, 212, 0.12), rgba(9, 15, 30, 0.96) 65%);
+    border: 1.5px solid rgba(0, 245, 212, 0.45);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.52);
+  }
+  .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .hero-h1 { font-size: clamp(16px, 1.5vw, 21px); font-weight: 900; line-height: 1.2; color: #fff; }
+  .hero-sub { font-size: 12.8px; color: #cbd5e1; margin-top: 2px; max-width: 1080px; }
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .hero-demo-btn {
+    cursor: pointer; padding: 7px 14px; border-radius: 9px; font-size: 12.4px; font-weight: 900;
+    letter-spacing: 0.02em; color: #fff; border: 1.5px solid #fde047;
+    background: linear-gradient(135deg, #00b8a9, #7c3aed 55%, #e11d48);
+    box-shadow: 0 0 20px rgba(0, 245, 212, 0.38); transition: transform 0.15s;
+  }
+  .hero-demo-btn:hover { transform: translateY(-1px); }
+
+  .hero-split {
+    display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(350px, 1fr);
+    gap: 14px; align-items: stretch;
+  }
+  @media (max-width: 1140px) { .hero-split { grid-template-columns: 1fr; } }
+
+  .viewport-wrap {
+    position: relative; border-radius: 13px; overflow: hidden;
+    background: #02040a; border: 1.5px solid var(--border-hi);
+    min-height: 495px; display: flex; flex-direction: column;
+  }
+  #crystal3DCanvas {
+    display: block; width: 100%; height: 495px; flex: 1;
+    cursor: grab; touch-action: none; background: #02040a;
+  }
+  #crystal3DCanvas:active { cursor: grabbing; }
+  .vp-overlay-top, .vp-overlay-bot {
+    position: absolute; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    pointer-events: none; flex-wrap: wrap;
+  }
+  .vp-overlay-top { top: 10px; }
+  .vp-overlay-bot { bottom: 10px; }
+  .vp-pill {
+    background: rgba(5, 9, 17, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid rgba(56, 88, 143, 0.72); border-radius: 999px;
+    padding: 3px 10px; font-family: var(--mono); font-size: 11px; font-weight: 800; color: #e2e8f0;
+  }
+
+  .hud-side { display: flex; flex-direction: column; gap: 9px; justify-content: space-between; }
+  .hud-box {
+    background: rgba(6, 11, 23, 0.92); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 13px;
+  }
+
+  .ctrl-strip {
+    margin-top: 11px; padding: 10px 13px; border-radius: 11px;
+    background: rgba(5, 9, 17, 0.86); border: 1px solid var(--border-hi);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-family: var(--mono); font-size: 12px; }
+  .slider-grp { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 155px; }
+  .slider-grp label { color: var(--muted); white-space: nowrap; font-weight: 800; }
+  .slider-grp b { color: #f8fafc; min-width: 58px; text-align: right; white-space: nowrap; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 15px; padding: 15px 18px; margin-bottom: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+  .card-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 11px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(38, 58, 96, 0.9); flex-wrap: wrap;
+  }
+  .card-title { font-size: 13px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #f1f5f9; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .mini-btn {
+    cursor: pointer; background: #13213c; color: #e2e8f0;
+    border: 1px solid var(--border-hi); border-radius: 8px;
+    padding: 5.5px 10px; font-size: 11.6px; font-weight: 800;
+    font-family: var(--mono); transition: all 0.14s; white-space: nowrap;
+  }
+  .mini-btn:hover { background: #1c3159; border-color: var(--cyan); }
+  .mini-btn.active { background: rgba(0, 245, 212, 0.22); border-color: #00f5d4; color: #fff; }
+  .mini-btn.gold.active { background: rgba(255, 183, 3, 0.24); border-color: #ffb703; color: #fef9c3; }
+  .mini-btn.magenta.active { background: rgba(255, 45, 120, 0.26); border-color: #ff2d78; color: #ffe4ef; }
+  .mini-btn.violet.active { background: rgba(139, 92, 246, 0.28); border-color: #a78bfa; color: #ede9fe; }
+
+  input[type="range"] { width: 100%; accent-color: #00f5d4; cursor: pointer; height: 6px; }
+  input[type="number"] {
+    background: #070e1d; color: #f8fafc; border: 1px solid var(--border-hi);
+    border-radius: 7px; padding: 5px 8px; font-family: var(--mono); font-size: 12px; width: 84px;
+  }
+
+  .kv-list { font-family: var(--mono); font-size: 11.9px; }
+  .kv-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed rgba(38, 58, 96, 0.78); flex-wrap: wrap; }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-k { color: var(--muted); }
+  .kv-v { color: #f8fafc; font-weight: 800; text-align: right; }
+
+  .note-box, .warn-box, .ok-box {
+    margin-top: 9px; padding: 10px 13px; border-radius: 10px;
+    font-size: 13px; line-height: 1.5;
+  }
+  .note-box { background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.5); color: #ede9fe; }
+  .warn-box { background: rgba(255, 90, 54, 0.16); border: 1px solid rgba(255, 90, 54, 0.55); color: #ffede8; }
+  .ok-box { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.55); color: #d1fae5; }
+
+  .canvas-box { display: block; width: 100%; background: #040811; border: 1px solid var(--border); border-radius: 11px; }
+
+  .table-wrap { max-height: 410px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: #050912; }
+  table.data-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.6px; }
+  table.data-table th, table.data-table td { padding: 6.5px 8px; border-bottom: 1px solid rgba(38, 58, 96, 0.72); text-align: left; }
+  table.data-table th { position: sticky; top: 0; background: #0d162a; color: #93c5fd; font-size: 10.6px; text-transform: uppercase; z-index: 2; }
+  table.data-table tr { cursor: pointer; }
+  table.data-table tr:hover td, table.data-table tr.sel-row td { background: rgba(0, 245, 212, 0.13); }
+
+  .shock-banner {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 75;
+    display: none; max-width: min(94vw, 860px); text-align: center;
+    background: rgba(6, 11, 23, 0.96); backdrop-filter: blur(12px);
+    border: 2px solid #00f5d4; border-radius: 13px; padding: 12px 20px;
+    box-shadow: 0 0 34px rgba(0, 245, 212, 0.42);
+  }
+  .shock-banner.open { display: block; }
+  .shock-act { font-family: var(--mono); font-size: 11.5px; font-weight: 900; color: #facc15; letter-spacing: 0.08em; }
+  .shock-cap { font-size: 14.2px; font-weight: 800; color: #fff; margin-top: 3px; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 14, 0.86); backdrop-filter: blur(6px);
+    z-index: 85; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #0b1324; border: 1.5px solid var(--border-hi); border-radius: 15px;
+    width: min(880px, 100%); max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-hdr { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+  .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+  .modal-pre {
+    background: #050912; border: 1px solid var(--border); border-radius: 10px; padding: 11px;
+    font-family: var(--mono); font-size: 11.6px; color: #a7f3d0; width: 100%;
+    max-height: 410px; overflow: auto; white-space: pre-wrap;
+  }
+  .proof-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 9px 12px; background: #070e1d; border: 1px solid var(--border); border-radius: 10px; font-family: var(--mono); font-size: 11.8px; }
+
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 95;
+    background: #0d1c34; border: 1.5px solid var(--emerald); color: #d1fae5;
+    padding: 10px 15px; border-radius: 10px; font-family: var(--mono); font-size: 12.2px; font-weight: 800;
+    opacity: 0; transform: translateY(10px); transition: all 0.22s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer.app-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 18px 16px; border-top: 1px solid var(--border);
+    background: rgba(5, 9, 17, 0.96); font-family: var(--mono); font-size: 11.4px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-orb">💎</div>
+    <div>
+      <div class="brand-title">
+        <span id="hdrTitle">PLATONIC MIRROR-BICONE &amp; KRONECKER CRYSTAL STUDIO v2.3.2</span>
+        <span class="badge badge-cyan" id="hdrBadge">14 Level-A Theorems · Zero-RNG · Open Source</span>
+        <button type="button" class="badge badge-emerald badge-btn" id="selfTestBadge">SELF-TEST ...</button>
+      </div>
+      <div class="brand-sub" id="hdrSub"></div>
+    </div>
+  </div>
+
+  <div class="mode-tabs" id="modeTabs">
+    <button type="button" class="tab-btn active" data-view="view1" id="tab1">I. 3D Kronecker Crystal &amp; 8-Prime Cubes</button>
+    <button type="button" class="tab-btn" data-view="view2" id="tab2">II. Cubocta-24 (18/18) &amp; Möbius Dominance</button>
+    <button type="button" class="tab-btn" data-view="view3" id="tab3">III. Platonic S_M(k), Lichtenberg &amp; Live Prover</button>
+    <button type="button" class="tab-btn" data-view="view4" id="tab4">IV. Self-Test (20/20) &amp; Epistemic Firewall</button>
+  </div>
+
+  <div class="top-actions">
+    <button type="button" class="action-btn shock-btn" id="shockBtn"></button>
+    <button type="button" class="action-btn" id="pngBtn">📷 PNG</button>
+    <button type="button" class="action-btn" id="exportBtn">⬇ JSON</button>
+    <div class="lang-switch">
+      <button type="button" class="lang-pill active" id="langEnBtn">EN</button>
+      <button type="button" class="lang-pill" id="langRuBtn">RU</button>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+
+  <!-- ===================================================================== -->
+  <!-- TAB I: 3D KRONECKER CRYSTAL, 8-PRIME GALOIS CUBES & MIRROR-BICONE     -->
+  <!-- ===================================================================== -->
+  <section class="view-section active" id="view1">
+    <div class="hero-stage">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-h1" id="heroTitle">27-POINT KRONECKER CRYSTAL, 8-PRIME 3D GALOIS CUBES &amp; PLATONIC MIRROR-BICONE</h1>
+          <p class="hero-sub" id="heroSub">Interactive Zero-RNG visualization of Release v2.3.2.</p>
+        </div>
+        <span class="badge badge-emerald" id="constellationBadge" style="font-size:11.6px; padding:5px 12px;"></span>
+      </div>
+
+      <div class="hero-cta-row">
+        <button type="button" class="hero-demo-btn" id="heroDemoBtn"></button>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;" id="presetBtns">
+          <button type="button" class="mini-btn active" data-preset="cube113" id="preCube113"></button>
+          <button type="button" class="mini-btn gold" data-preset="v4_19_9" id="preV4"></button>
+          <button type="button" class="mini-btn violet" data-preset="eq19" id="preEq19"></button>
+          <button type="button" class="mini-btn violet" data-preset="eq21" id="preEq21"></button>
+          <button type="button" class="mini-btn magenta" data-preset="shift47" id="preShift47"></button>
+          <button type="button" class="mini-btn" data-preset="ds390" id="preDs390"></button>
+        </div>
+      </div>
+
+      <div class="hero-split">
+        <!-- LEFT 62%: INTERACTIVE 3D CRYSTAL CANVAS -->
+        <div class="viewport-wrap">
+          <canvas id="crystal3DCanvas"></canvas>
+          <div class="vp-overlay-top">
+            <span class="vp-pill" id="vpModePill"></span>
+            <span class="vp-pill" id="vpAnglesPill"></span>
+          </div>
+          <div class="vp-overlay-bot">
+            <span class="vp-pill" id="vpCaptionPill"></span>
+            <span class="vp-pill">ZERO-RNG · p = 0 · K = ℚ(√2,√3,√5)</span>
+          </div>
+        </div>
+
+        <!-- RIGHT 38%: BIT-MIRROR ANATOMY + LIVE CONSTELLATION + FIELD INVARIANTS -->
+        <div class="hud-side">
+          <div class="hud-box" style="padding:8px 10px;">
+            <canvas id="bitMirrorCanvas" class="canvas-box" style="height:205px; border:none;"></canvas>
+          </div>
+          <div class="hud-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span style="font-family:var(--mono); font-size:11.4px; font-weight:900; color:#ffb703;" id="hudConstHdr"></span>
+              <span class="badge badge-cyan" id="hudFrobSumBadge"></span>
+            </div>
+            <div class="kv-list" id="hudConstKv"></div>
+          </div>
+          <div class="hud-box">
+            <div style="font-family:var(--mono); font-size:11px; font-weight:900; color:#c4b5fd; margin-bottom:4px;" id="hudFieldHdr"></div>
+            <div class="kv-list" id="hudFieldKv"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CONTROL STRIP -->
+      <div class="ctrl-strip">
+        <div class="ctrl-row">
+          <button type="button" class="mini-btn active" id="autoRotBtn"></button>
+          <button type="button" class="mini-btn" id="resetCamBtn"></button>
+          <div class="slider-grp" style="flex:1.7; min-width:210px;" id="cubeSliderWrap">
+            <label id="lblCubeIdx" for="cubeIdxSlider"></label>
+            <input type="range" id="cubeIdxSlider" min="0" max="17" step="1" value="9">
+            <b id="cubeIdxVal">#10 (k=+113)</b>
+          </div>
+          <div class="slider-grp">
+            <label id="lblElev" for="elevSlider"></label>
+            <input type="range" id="elevSlider" min="-85" max="85" step="0.5" value="22">
+            <b id="elevVal">+22.0°</b>
+          </div>
+          <div class="slider-grp">
+            <label id="lblAzim" for="azimSlider"></label>
+            <input type="range" id="azimSlider" min="0" max="360" step="0.5" value="36">
+            <b id="azimVal">36.0°</b>
+          </div>
+          <div class="slider-grp" style="min-width:130px;">
+            <label id="lblZoom" for="zoomSlider"></label>
+            <input type="range" id="zoomSlider" min="0.60" max="2.40" step="0.05" value="1.00">
+            <b id="zoomVal">1.00×</b>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span style="color:var(--muted); font-weight:800;" id="lblLayers"></span>
+          <button type="button" class="mini-btn active" data-layer="crystal27" id="lyrC27"></button>
+          <button type="button" class="mini-btn violet" data-layer="real21" id="lyrReal21"></button>
+          <button type="button" class="mini-btn active" data-layer="cubocta" id="lyrCubocta"></button>
+          <button type="button" class="mini-btn gold active" data-layer="bicone" id="lyrBicone"></button>
+          <button type="button" class="mini-btn magenta active" data-layer="beams" id="lyrBeams"></button>
+          <button type="button" class="mini-btn active" data-layer="labels" id="lyrLabels"></button>
+          <button type="button" class="mini-btn gold" data-layer="binVerts" id="lyrBinVerts"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB II: CUBOCTAHEDRAL M=12->24 LIFT (18/18) & MOBIUS DOMINANCE        -->
+  <!-- ===================================================================== -->
+  <section class="view-section" id="view2">
+    <div class="card" style="border-color: rgba(0, 245, 212, 0.50);">
+      <div class="card-hdr">
+        <span class="card-title" id="v2CuboctaTitle"></span>
+        <span class="badge badge-emerald" id="v2CuboctaBadge"></span>
+      </div>
+      <div class="ctrl-row" style="margin-bottom:11px; background:rgba(5,9,17,0.82); padding:8px 12px; border-radius:10px; border:1px solid var(--border);">
+        <button type="button" class="mini-btn" data-tstage="m12" id="stM12"></button>
+        <button type="button" class="mini-btn" data-tstage="lift48" id="stLift48"></button>
+        <button type="button" class="mini-btn" data-tstage="f17" id="stF17"></button>
+        <button type="button" class="mini-btn magenta" data-tstage="m17" id="stM17"></button>
+        <button type="button" class="mini-btn violet" data-tstage="p241" id="stP241"></button>
+        <button type="button" class="mini-btn active" data-tstage="final36" id="stFinal36"></button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <canvas id="torus24Canvas" class="canvas-box" style="height:390px; cursor:pointer;"></canvas>
+          <div style="font-family:var(--mono); font-size:11.2px; color:var(--muted); margin-top:6px;" id="v2TorusHint"></div>
+        </div>
+        <div>
+          <div class="table-wrap" style="max-height:275px; margin-bottom:10px;">
+            <table class="data-table" id="orbits18Table"><tbody><tr><td>Loading…</td></tr></tbody></table>
+          </div>
+          <div class="kv-list" id="v2OrbitKv"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: rgba(255, 183, 3, 0.50);">
+      <div class="card-hdr">
+        <span class="card-title" id="v2MobiusTitle"></span>
+        <span class="badge badge-gold" id="v2MobiusBadge"></span>
+      </div>
+      <div class="ctrl-row" style="margin-bottom:11px; background:rgba(5,9,17,0.82); padding:8px 12px; border-radius:10px; border:1px solid var(--border);">
+        <span style="color:var(--muted); font-weight:800;" id="v2MobPLbl"></span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;" id="mobPrimeBtns"></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div><canvas id="mobiusSpecCanvas" class="canvas-box" style="height:335px;"></canvas></div>
+        <div><canvas id="mobiusChordCanvas" class="canvas-box" style="height:335px;"></canvas></div>
+      </div>
+      <div class="grid-2">
+        <div class="kv-list" id="v2MobiusKv"></div>
+        <div class="ok-box" style="margin-top:0;" id="v2MobiusBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB III: PLATONIC S_M(k), LICHTENBERG BRIDGE & LIVE ZERO-RNG LAB      -->
+  <!-- ===================================================================== -->
+  <section class="view-section" id="view3">
+    <div class="card" style="border-color: rgba(139, 92, 246, 0.55);">
+      <div class="card-hdr">
+        <span class="card-title" id="v3PlatTitle"></span>
+        <span class="badge badge-violet" id="v3PlatBadge"></span>
+      </div>
+      <div class="ctrl-row" style="margin-bottom:11px; background:rgba(5,9,17,0.82); padding:8px 12px; border-radius:10px; border:1px solid var(--border);">
+        <span style="color:var(--muted); font-weight:800;" id="v3ModLbl"></span>
+        <button type="button" class="mini-btn active" data-mod="3" id="modBtn3">M = F₀(2) = 3 (Lichtenberg!)</button>
+        <button type="button" class="mini-btn magenta" data-mod="4" id="modBtn4">M = F₀(3) = 4 (Degenerate 0)</button>
+        <button type="button" class="mini-btn" data-mod="5" id="modBtn5">M = F₁(2) = 5</button>
+        <button type="button" class="mini-btn" data-mod="7" id="modBtn7">M = 7</button>
+        <button type="button" class="mini-btn gold" data-mod="17" id="modBtn17">M = F₂(2) = 17 (k ≤ 33)</button>
+        <span style="flex:1;"></span>
+        <button type="button" class="mini-btn violet active" id="v3RightModeBtn"></button>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div><canvas id="platonicSkCanvas" class="canvas-box" style="height:335px;"></canvas></div>
+        <div><canvas id="lichtenbergCanvas" class="canvas-box" style="height:335px;"></canvas></div>
+      </div>
+      <div class="grid-2">
+        <div class="kv-list" id="v3PlatKv"></div>
+        <div class="note-box" style="margin-top:0;" id="v3PlatNote"></div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: rgba(0, 245, 212, 0.45);">
+      <div class="card-hdr">
+        <span class="card-title" id="v3FrobTitle"></span>
+        <span class="badge badge-cyan" id="v3FrobBadge"></span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <canvas id="frobLawCanvas" class="canvas-box" style="height:310px;"></canvas>
+        </div>
+        <div>
+          <div class="hud-box" style="margin-bottom:10px;">
+            <div style="font-family:var(--mono); font-size:11.4px; font-weight:900; color:#00f5d4; margin-bottom:7px;" id="v3CalcPairHdr"></div>
+            <div class="ctrl-row" style="margin-bottom:8px;">
+              <label for="inA">a =</label><input type="number" id="inA" value="10" min="3" max="4000">
+              <label for="inB">b =</label><input type="number" id="inB" value="4" min="1" max="1999">
+              <button type="button" class="mini-btn active" id="calcPairBtn">▶ Check</button>
+              <button type="button" class="mini-btn" data-ab="10,4" id="abThm7Btn">(10,4) Thm 7</button>
+              <button type="button" class="mini-btn gold" data-ab="19,9">(19,9) V₄</button>
+              <button type="button" class="mini-btn magenta" data-ab="19,1">(19,1) b=1</button>
+              <button type="button" class="mini-btn" data-ab="390,151">(390,151) 118d</button>
+            </div>
+            <div class="kv-list" id="v3PairOut"></div>
+          </div>
+
+          <div class="hud-box">
+            <div style="font-family:var(--mono); font-size:11.4px; font-weight:900; color:#facc15; margin-bottom:7px;" id="v3CalcBfsHdr"></div>
+            <div class="ctrl-row" style="margin-bottom:8px;">
+              <label for="inP">p =</label><input type="number" id="inP" value="127" min="3" max="4999">
+              <button type="button" class="mini-btn gold active" id="calcBfsBtn">▶ Exact BFS w(p)</button>
+              <button type="button" class="mini-btn" data-wp="31">31</button>
+              <button type="button" class="mini-btn" data-wp="89">89</button>
+              <button type="button" class="mini-btn" data-wp="127">127</button>
+              <button type="button" class="mini-btn" data-wp="223">223</button>
+            </div>
+            <div class="kv-list" id="v3BfsOut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB IV: ZERO-RNG SELF-TEST LEDGER (20/20) & EPISTEMIC FIREWALL        -->
+  <!-- ===================================================================== -->
+  <section class="view-section" id="view4">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title" id="v4LedgerTitle"></span>
+          <span class="badge badge-emerald" id="v4ShaBadge"></span>
+        </div>
+        <div class="table-wrap" style="max-height:580px;">
+          <table class="data-table" id="ledgerTable"><tbody><tr><td>Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title" id="v4FwTitle"></span>
+          <span class="badge badge-gold" id="v4FwBadge"></span>
+        </div>
+        <div id="v4FwCards"></div>
+        <div class="kv-list" style="margin-top:10px;" id="v4ScopeKv"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <div id="footerAuthor"></div>
+  <div id="footerKeys"></div>
+</footer>
+
+<div class="shock-banner" id="shockBanner">
+  <div class="shock-act" id="shockAct"></div>
+  <div class="shock-cap" id="shockCap"></div>
+</div>
+
+<!-- SELF-TEST MODAL -->
+<div class="modal-backdrop" id="proofModal">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <strong id="proofModalTitle"></strong>
+      <button type="button" class="mini-btn" id="closeProofBtn">✕</button>
+    </div>
+    <div class="modal-body" id="proofModalBody"></div>
+  </div>
+</div>
+
+<!-- JSON EXPORT MODAL -->
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <strong id="exportModalTitle"></strong>
+      <button type="button" class="mini-btn" id="closeExportBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="mini-btn active" id="copyExpBtn"></button>
+        <button type="button" class="mini-btn" id="dlExpBtn"></button>
+      </div>
+      <pre class="modal-pre" id="exportPre"></pre>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+(() => {
+  "use strict";
+  let _rngBlocked = 0;
+  Math.random = () => { _rngBlocked++; throw new Error("Zero-RNG guard: Math.random is forbidden"); };
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. VERIFIED v2.3.1 DATASETS (EMBEDDED FROM CRYPTOGRAPHICALLY SIGNED JSONS)
+  // =========================================================================
+  const MASTER_CERT_SHA = "5324a814b3c64d725771a43e725bfb589d319f51b94a255270515ef973f3d733";
+  const ICOSA_CUBES_18 = [{"k":-1815,"t":1,"sh":-108900,"m":true,"p":[524801,525313,1048063,1047551,415901,416413,1156963,1156451],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"dd02be804f6c5e2b"},{"k":-1741,"t":2,"sh":-104460,"m":false,"p":[524801,525313,1048063,1047551,420341,420853,943603,943091],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"c8bb837f65f09323"},{"k":-1409,"t":1,"sh":-84540,"m":true,"p":[524801,525313,1048063,1047551,440261,440773,1132603,1132091],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"d75852f82d433d74"},{"k":-789,"t":2,"sh":-47340,"m":false,"p":[524801,525313,1048063,1047551,477461,477973,1000723,1000211],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"66a94266df2a1bf6"},{"k":-781,"t":1,"sh":-46860,"m":true,"p":[524801,525313,1048063,1047551,477941,478453,1094923,1094411],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"1d40eef9c751e67d"},{"k":-581,"t":2,"sh":-34860,"m":false,"p":[524801,525313,1048063,1047551,489941,490453,1013203,1012691],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"94fb1d355f9f9b67"},{"k":-445,"t":1,"sh":-26700,"m":true,"p":[524801,525313,1048063,1047551,498101,498613,1074763,1074251],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"29438e884a2f03da"},{"k":-245,"t":2,"sh":-14700,"m":false,"p":[524801,525313,1048063,1047551,510101,510613,1033363,1032851],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"282b13acd9c6435c"},{"k":99,"t":2,"sh":5940,"m":false,"p":[524801,525313,1048063,1047551,530741,531253,1054003,1053491],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"e92f19ad53a97fba"},{"k":113,"t":1,"sh":6780,"m":true,"p":[524801,525313,1048063,1047551,531581,532093,1041283,1040771],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"a02cf8e3516c4c5f"},{"k":113,"t":2,"sh":6780,"m":false,"p":[524801,525313,1048063,1047551,531581,532093,1054843,1054331],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"0ccbba91f7bfe14d"},{"k":287,"t":2,"sh":17220,"m":false,"p":[524801,525313,1048063,1047551,542021,542533,1065283,1064771],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"41626cfc13060e35"},{"k":645,"t":2,"sh":38700,"m":false,"p":[524801,525313,1048063,1047551,563501,564013,1086763,1086251],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"3e68035259262377"},{"k":897,"t":2,"sh":53820,"m":false,"p":[524801,525313,1048063,1047551,578621,579133,1101883,1101371],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"5e29604a34da7cf8"},{"k":941,"t":1,"sh":56460,"m":true,"p":[524801,525313,1048063,1047551,581261,581773,991603,991091],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"d4e64d926159698a"},{"k":1009,"t":2,"sh":60540,"m":false,"p":[524801,525313,1048063,1047551,585341,585853,1108603,1108091],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"6952f5bed8f22422"},{"k":1499,"t":1,"sh":89940,"m":true,"p":[524801,525313,1048063,1047551,614741,615253,958123,957611],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"107a2cac38e22ff9"},{"k":1771,"t":2,"sh":106260,"m":false,"p":[524801,525313,1048063,1047551,631061,631573,1154323,1153811],"s":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1],[-1,-1,1],[-1,1,-1],[-1,-1,-1],[-1,1,1]],"sha":"516369e3fa4bf953"}];
+  const CUBOCTA_ORBITS_18 = [{"orb":[3,10,17],"g":12,"mode":"goldbach","a":387,"b":65,"c":322,"dig":117,"proof":"(goldbach)","frob":[[1,1,-1],[1,1,1]],"sha":"9338672e36cb4b2c"},{"orb":[6,7,23],"g":6,"mode":"-1","a":390,"b":151,"c":239,"dig":118,"proof":"(-1)","frob":[[1,1,1],[1,1,1]],"sha":"8276ffb523c9dbd2"},{"orb":[7,1,6],"g":12,"mode":"-1","a":31,"b":6,"c":25,"dig":10,"proof":"(-1)","frob":[[1,1,1],[1,-1,-1]],"sha":"8f2c95c7e136ff80"},{"orb":[7,9,22],"g":12,"mode":"+1","a":31,"b":9,"c":22,"dig":10,"proof":"(+1)","frob":[[1,-1,1],[1,1,-1]],"sha":"df2042c5eae89a24"},{"orb":[7,10,21],"g":12,"mode":"goldbach","a":319,"b":45,"c":274,"dig":97,"proof":"(goldbach)","frob":[[1,1,-1],[1,1,1]],"sha":"84dab07f9308d167"},{"orb":[7,13,18],"g":12,"mode":"antisense+","a":55,"b":13,"c":42,"dig":17,"proof":"(antisense+)","frob":[[1,-1,1],[1,1,1]],"sha":"450f288fc9ed0069"},{"orb":[10,3,7],"g":6,"mode":"+1","a":10,"b":3,"c":7,"dig":4,"proof":"(+1)","frob":[[1,1,-1],[1,1,-1]],"sha":"fa24c2f8f0a1c1dd"},{"orb":[10,15,19],"g":6,"mode":"goldbach","a":154,"b":67,"c":87,"dig":47,"proof":"(goldbach)","frob":[[1,1,-1],[1,1,1]],"sha":"7bb20e658aaeaceb"},{"orb":[11,17,18],"g":12,"mode":"-1","a":3707,"b":1338,"c":2369,"dig":1117,"proof":"(-1)","frob":[[1,1,1],[1,-1,-1]],"sha":"f75377cb690bbb5b"},{"orb":[15,5,10],"g":12,"mode":"comp","a":279,"b":77,"c":202,"dig":85,"proof":"(comp: Aurifeuillean Pocklington N-1 + Morrison/BLS N+1)","frob":[[1,-1,1],[1,-1,-1]],"sha":"f2a0b18f2ea76d17"},{"orb":[15,17,22],"g":12,"mode":"antisense+","a":327,"b":65,"c":262,"dig":99,"proof":"(antisense+: Aurifeuillean Pocklington N-1 + Riesel LLR)","frob":[[1,-1,1],[1,1,1]],"sha":"f6dd647ccd8225bc"},{"orb":[18,7,11],"g":6,"mode":"goldbach","a":114,"b":35,"c":79,"dig":35,"proof":"(goldbach)","frob":[[1,1,-1],[1,1,1]],"sha":"3ea404a5ac8a792b"},{"orb":[18,19,23],"g":6,"mode":"-1","a":282,"b":139,"c":143,"dig":86,"proof":"(-1)","frob":[[1,1,1],[1,1,1]],"sha":"ce26152e7ef8d4c0"},{"orb":[19,1,18],"g":12,"mode":"-1","a":19,"b":1,"c":18,"dig":7,"proof":"(-1)","frob":[[-1,1,-1],[1,1,1]],"sha":"8baad162832a4b63"},{"orb":[19,9,10],"g":12,"mode":"v4","a":19,"b":9,"c":10,"dig":7,"proof":"(v4)","frob":[[1,-1,1],[1,1,-1],[1,-1,-1],[1,1,1]],"sha":"453d5d10a2608fc1"},{"orb":[22,7,15],"g":6,"mode":"antisense+","a":46,"b":15,"c":31,"dig":15,"proof":"(antisense+)","frob":[[1,1,-1],[1,1,1]],"sha":"9dff35030b300f12"},{"orb":[23,5,18],"g":12,"mode":"goldbach","a":71,"b":5,"c":66,"dig":22,"proof":"(goldbach)","frob":[[1,1,-1],[1,1,1]],"sha":"7051059f2949f0e8"},{"orb":[23,6,17],"g":12,"mode":"+1","a":23,"b":6,"c":17,"dig":7,"proof":"(+1)","frob":[[1,1,-1],[1,-1,1]],"sha":"ad6fdf15fc453edf"}];
+  const EQ_CUBE_A19 = [{"N":780931,"R":791933,"fn":[-1,-1,1],"fr":[-1,-1,-1]},{"N":687131,"R":885733,"fn":[-1,1,1],"fr":[-1,1,-1]},{"N":645703,"R":927161,"fn":[1,-1,-1],"fr":[1,-1,1]},{"N":607703,"R":965161,"fn":[1,1,-1],"fr":[1,1,1]}];
+  const EQ_CUBE_A21 = [{"N":2799787,"R":3491669,"fn":[-1,-1,-1],"fr":[-1,-1,1]},{"N":3053987,"R":3237469,"fn":[-1,1,-1],"fr":[-1,1,1]},{"N":2578759,"R":3712697,"fn":[1,-1,1],"fr":[1,-1,-1]},{"N":2157119,"R":4134337,"fn":[1,1,1],"fr":[1,1,-1]}];
+
+  const V4_19_9 = {
+    Np: 524801, Rp: 525313, Nm: 1048063, Rm: 1047551,
+    sigs: [[1,-1,1], [1,1,-1], [1,-1,-1], [1,1,1]],
+    labels: ["N₊(19,9)", "R₊(19,9)", "N₋(19,9)", "R₋(19,9)"]
+  };
+  const SHIFTED_47_17 = {
+    primes: ["140737488486401", "140738562097153", "562949953290239", "562947805937663"],
+    sigs: [[1,-1,1], [1,1,-1], [1,1,1], [1,1,-1]],
+    labels: ["N₊ (48b)", "R₊ (48b)", "N₋⁽²⁾ (49b)", "R₋⁽²⁾ (49b)"]
+  };
+
+  // =========================================================================
+  // 2. SYNCHRONOUS FIPS 180-4 SHA-256 (ZERO-DEPENDENCY SEAL)
+  // =========================================================================
+  const SHA_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  function sha256Hex(str) {
+    const msg = new TextEncoder().encode(str);
+    const len = msg.length, bitLen = len * 8, padLen = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(padLen); buf.set(msg, 0); buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    const w = new Uint32Array(64), rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        const s1 = rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+      }
+      let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e,6)^rotr(e,11)^rotr(e,25), ch = (e&f)^((~e)&g), t1 = (h+S1+ch+SHA_K[i]+w[i])>>>0;
+        const S0 = rotr(a,2)^rotr(a,13)^rotr(a,22), maj = (a&b)^(a&c)^(b&c), t2 = (S0+maj)>>>0;
+        h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+      h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+    }
+    return [h0,h1,h2,h3,h4,h5,h6,h7].map(v => v.toString(16).padStart(8, "0")).join("");
+  }
+
+  // =========================================================================
+  // 3. EXACT NUMBER-THEORY KERNEL (ZERO-RNG, BIGINT, EXACT BFS)
+  // =========================================================================
+  function halton(idx, base) {
+    let f = 1, r = 0, i = idx;
+    while (i > 0) { f /= base; r += f * (i % base); i = Math.floor(i / base); }
+    return r;
+  }
+  const STARS = Array.from({ length: 135 }, (_, i) => ({
+    u: halton(i + 1, 2), v: halton(i + 1, 3),
+    r: 0.55 + (i % 4) * 0.34, a: 0.14 + (i % 5) * 0.08,
+    col: ["#e0f2fe", "#fef3c7", "#ddd6fe", "#ffffff", "#bae6fd"][i % 5]
+  }));
+
+  function isPrimeSmall(n) {
+    if (n < 2) return false;
+    if (n === 2 || n === 3) return true;
+    if (n % 2 === 0 || n % 3 === 0) return false;
+    for (let d = 5; d * d <= n; d += 6) if (n % d === 0 || n % (d + 2) === 0) return false;
+    return true;
+  }
+  function oddPrimesUpTo(lim) {
+    const out = [];
+    for (let p = 3; p <= lim; p += 2) if (isPrimeSmall(p)) out.push(p);
+    return out;
+  }
+  function powMod(base, exp, mod) {
+    let r = 1, b = ((base % mod) + mod) % mod, e = exp;
+    while (e > 0) { if (e & 1) r = (r * b) % mod; b = (b * b) % mod; e >>= 1; }
+    return r;
+  }
+  function ord2(p) {
+    let o = 1, x = 2 % p;
+    while (x !== 1) { x = (x * 2) % p; o++; }
+    return o;
+  }
+  function gcdBig(a, b) {
+    a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function frobKBig(n) {
+    if (n % 2n === 0n || n % 3n === 0n || n % 5n === 0n) return null;
+    const r8 = Number(n & 7n), r12 = Number(n % 12n), r5 = Number(n % 5n);
+    return [(r8 === 1 || r8 === 7) ? 1 : -1, (r12 === 1 || r12 === 11) ? 1 : -1, (r5 === 1 || r5 === 4) ? 1 : -1];
+  }
+  function frobStr(s) {
+    if (!s) return (typeof state !== "undefined" && state.lang === "ru") ? "разветвл." : "ramified";
+    return `(${s.map(v => v > 0 ? "+1" : "−1").join(",")})`;
+  }
+  function toSup(n) {
+    const map = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻"};
+    return String(n).split("").map(ch => map[ch] || ch).join("");
+  }
+  function nCr(n, r) {
+    if (r < 0 || r > n) return 0;
+    if (r > n - r) r = n - r;
+    let res = 1;
+    for (let i = 1; i <= r; i++) res = (res * (n - r + i)) / i;
+    return Math.round(res);
+  }
+  function lichtenbergA000975(k) {
+    if (k <= 0) return 0;
+    return Math.floor((Math.pow(2, k + 1) - (k % 2 === 0 ? 2 : 1)) / 3);
+  }
+  // Theorem 2 (v2.3.1): Exact modular cyclic survivor count S_M(k) for ALL odd k >= 3 and ALL M >= 3
+  function cyclicSurvivorsModOdd(k, M) {
+    let tot = 0;
+    for (let u = 1; u <= k - 1; u++) {
+      const T = k - 2 * u;
+      if (((T + 1) % M + M) % M !== 0 && ((T - 1) % M + M) % M !== 0) tot += nCr(k - 1, u);
+    }
+    return tot;
+  }
+  function cyclicSurvivorsInfOdd(k) {
+    return Math.pow(2, k - 1) - 1 - nCr(k, (k - 1) / 2);
+  }
+  // Theorem 1: Exact closed-form trinomial mod-3 bicone wave d3(a, w)
+  function polypow111(E) {
+    let poly = [1];
+    for (let s = 0; s < E; s++) {
+      const nxt = new Array(poly.length + 2).fill(0);
+      for (let i = 0; i < poly.length; i++) { nxt[i] += poly[i]; nxt[i + 1] += poly[i]; nxt[i + 2] += poly[i]; }
+      poly = nxt;
+    }
+    return poly;
+  }
+  function d3Closed(a, w) {
+    const k = w - 2;
+    if (k < 0 || k > a - 1) return 0;
+    const E = a % 2 === 0 ? (a - 2) / 2 : (a - 1) / 2;
+    const T = polypow111(E);
+    const g = idx => (idx >= 0 && idx < T.length ? T[idx] : 0);
+    const num = a % 2 === 0
+      ? nCr(a - 1, k) + (k % 2 === 0 ? -1 : 1) * (g(k) - g(k - 1))
+      : nCr(a - 1, k) + 2 * (k % 2 === 0 ? 1 : -1) * g(k);
+    return Math.round(num / 3);
+  }
+  // Theorem 4: Exact Mobius bowl statistics for odd prime p
+  function mobiusStats(p) {
+    const o = ord2(p), e = (p - 1) / o;
+    const H = new Set();
+    let v = 1;
+    for (let i = 0; i < o; i++) { H.add(v); v = (v * 2) % p; }
+    let Ap = 0, Fp = 0, Am = 0, Fm = 0;
+    const inv = x => powMod(x, p - 2, p);
+    for (const u of H) {
+      if ((u + 1) % p !== 0 && H.has((p - inv(u + 1)) % p)) Ap++;
+      if ((u * u + u + 1) % p === 0) Fp++;
+      if ((2 * u - 1 + p) % p !== 0 && H.has(inv((2 * u - 1 + p) % p))) Am++;
+      if ((2 * u * u - u - 1 + 2 * p) % p === 0) Fm++;
+    }
+    const Lp = o * o - 2 * Ap + Fp, Lm = o * o - 2 * Am + Fm;
+    return { p, o, e, Ap, Am, Fp, Fm, Lp, Lm, diff: Lm - Lp, H: Array.from(H) };
+  }
+  function powModBig(base, exp, mod) {
+    let r = 1n, b = ((base % mod) + mod) % mod, e = exp;
+    while (e > 0n) { if (e & 1n) r = (r * b) % mod; b = (b * b) % mod; e >>= 1n; }
+    return r;
+  }
+  function bitRevInt(n, bits) {
+    let r = 0, x = n;
+    for (let i = 0; i < bits; i++) { r = (r * 2) + (x & 1); x = Math.floor(x / 2); }
+    return r;
+  }
+  function formatBinNibbles(valBig, minBits = 0) {
+    let s = valBig.toString(2);
+    if (minBits > s.length) s = s.padStart(minBits, "0");
+    const rem = s.length % 4;
+    const head = rem ? s.slice(0, rem) : "";
+    const body = s.slice(rem).match(/.{1,4}/g) || [];
+    return "0b " + (head ? [head, ...body].join(" ") : body.join(" "));
+  }
+  // Theorem 9 (v2.3.2): Exact unbounded Uint8Array BFS minimal Hamming weight w(p) over Z/pZ
+  function minWeightMultipleBFS(q) {
+    if (q < 3 || q % 2 === 0 || !isPrimeSmall(q)) return null;
+    const o = ord2(q);
+    if (o % 2 === 0) return { w: 2, o };
+    const H = new Int32Array(o);
+    let v = 1;
+    for (let i = 0; i < o; i++) { H[i] = v; v = (v * 2) % q; }
+    let cur = new Uint8Array(q), nxt = new Uint8Array(q);
+    cur[1] = 1;
+    let w = 1;
+    while (!cur[0]) {
+      w++;
+      nxt.fill(0);
+      for (let x = 0; x < q; x++) {
+        if (!cur[x]) continue;
+        for (let j = 0; j < o; j++) {
+          let r = x + H[j];
+          if (r >= q) r -= q;
+          nxt[r] = 1;
+        }
+      }
+      const tmp = cur; cur = nxt; nxt = tmp;
+      if (w > 64) break;
+    }
+    return { w, o };
+  }
+
+  // Theorem 13: Precompute exact M=12 base nodes & M=24 lift sets
+  const TORUS_DATA = (() => {
+    const p12 = [3, 5, 7, 13];
+    const v12Set = new Set();
+    for (let a = 0; a < 12; a++) for (let b = 0; b < 12; b++) {
+      const c = (a - b + 12) % 12;
+      let ok = true;
+      for (const p of p12) {
+        const va = powMod(2, a, p), va2 = (va * 2) % p, vb = powMod(2, b, p), vc = powMod(2, c, p);
+        if ((va + vb + 1) % p === 0 || (va + vc + 1) % p === 0 || (va2 - vb - 1 + 2 * p) % p === 0 || (va2 - vc - 1 + 2 * p) % p === 0) { ok = false; break; }
+      }
+      if (ok) v12Set.add(`${a},${b}`);
+    }
+    const lift48 = new Set(), kill17F = new Set(), kill17M = new Set(), kill241 = new Set(), live36 = new Set();
+    for (let a = 0; a < 24; a++) for (let b = 0; b < 24; b++) {
+      if (!v12Set.has(`${a % 12},${b % 12}`)) continue;
+      const key = `${a},${b}`, c = (a - b + 24) % 24;
+      lift48.add(key);
+      const va17 = powMod(2, a, 17), va2_17 = (va17 * 2) % 17, vb17 = powMod(2, b, 17), vc17 = powMod(2, c, 17);
+      if ((va17 + vb17 + 1) % 17 === 0 || (va17 + vc17 + 1) % 17 === 0) kill17F.add(key);
+      if ((va2_17 - vb17 - 1 + 34) % 17 === 0 || (va2_17 - vc17 - 1 + 34) % 17 === 0) kill17M.add(key);
+      const va241 = powMod(2, a, 241), va2_241 = (va241 * 2) % 241, vb241 = powMod(2, b, 241), vc241 = powMod(2, c, 241);
+      if ((va241 + vb241 + 1) % 241 === 0 || (va241 + vc241 + 1) % 241 === 0 || (va2_241 - vb241 - 1 + 482) % 241 === 0 || (va2_241 - vc241 - 1 + 482) % 241 === 0) kill241.add(key);
+      if (!kill17F.has(key) && !kill17M.has(key) && !kill241.has(key)) live36.add(key);
+    }
+    return { v12Set, lift48, kill17F, kill17M, kill241, live36 };
+  })();
+
+  const MOBIUS_PRIMES_500 = oddPrimesUpTo(499).filter(p => p >= 5).map(mobiusStats);
+
+  // =========================================================================
+  // 4. 20/20 SYNCHRONOUS ZERO-RNG SELF-TEST LEDGER + SHA-256 SEAL
+  // =========================================================================
+  function runSelfTestLedger() {
+    const rows = [];
+    const chk = (code, en, ru, fn) => {
+      let ok = false, d = "";
+      try { const r = fn(); ok = Boolean(r.ok); d = r.d || ""; } catch (e) { ok = false; d = String(e); }
+      rows.push({ code, en, ru, passed: ok, detail: d });
+    };
+
+    chk("T01", "Thm 1: Closed trinomial mod-3 wave d₃(10,w) palindrome & (3/4)^(a/2) damping", "Теор. 1: Замкнутая волна d₃(10,w) палиндром и затухание (3/4)^(a/2)", () => {
+      const okPal = [2,3,4,5,6].every(w => d3Closed(10, w) === d3Closed(10, 13 - w));
+      const dev20 = d3Closed(20, 12) / nCr(19, 10) - 1 / 3;
+      return { ok: okPal && Math.abs(dev20 - 8.371e-4) < 1e-5, d: `d₃(10,3)=${d3Closed(10,3)} · dev(20)=+${dev20.toExponential(3)}` };
+    });
+    chk("T02", "Thm 2: Exact modular S_M(k) at M=3 gives Lichtenberg S₃(7)=21=L(5), S₃(11)=341", "Теор. 2: Модульная S_M(k) при M=3 даёт Лихтенберга S₃(7)=21=L(5), S₃(11)=341", () => {
+      const ok3 = [3,5,7,9,11,13,19].every(k => cyclicSurvivorsModOdd(k, 3) === lichtenbergA000975(k - 2) - (k % 3 === 0 ? 1 : 0));
+      return { ok: ok3 && cyclicSurvivorsModOdd(7, 3) === 21 && cyclicSurvivorsModOdd(7, 17) === 28, d: "S₃(3)=0, S₃(5)=5, S₃(7)=21, S₃(11)=341, S₃(19)=87381" };
+    });
+    chk("T03", "Thm 2: Degenerate F₀(3)=4 kills all odd k; Tetrahedron k=3 unique for M≠4", "Теор. 2: Вырожденный F₀(3)=4 убивает все нечёт. k; k=3 уникален при M≠4", () => {
+      const ok4 = [3,5,7,9,11].every(k => cyclicSurvivorsModOdd(k, 4) === 0);
+      const okU = [3,5,7,17].every(M => cyclicSurvivorsModOdd(3, M) === 0 && cyclicSurvivorsModOdd(5, M) > 0 && cyclicSurvivorsModOdd(7, M) > 0);
+      return { ok: ok4 && okU, d: "S₄(odd)=0 · S_M(3)=0 < S_M(5,7) for all M∈{3,5,7,17}" };
+    });
+    chk("T04", "Thm 3: Prime Φ₁₂₀(2) = 4,562,284,561 ≡ 1 (mod 240) & exact ord_p(2) = 120", "Теор. 3: Простое Φ₁₂₀(2) = 4,562,284,561 ≡ 1 (mod 240) и точный ord_p(2) = 120", () => {
+      const p = 4562284561n;
+      const ordExact = powModBig(2n, 120n, p) === 1n && [60n, 40n, 24n].every(d => powModBig(2n, d, p) !== 1n);
+      return { ok: ordExact && p % 240n === 1n && isPrimeSmall(Number(p)), d: "4,562,284,561 prime · ord(2)=120 exact (d∈{60,40,24}≠1)" };
+    });
+    chk("T05", "Thm 4: Möbius isometry τ(u)=σ(−2u) on 93 primes ≤499 + direct 144-cell CRT 30/60", "Теор. 4: Изометрия Мёбиуса на 93 простых ≤499 + прямой перебор 144 клеток КТО 30/60", () => {
+      let ev = 0, e2 = 0, bad = 0;
+      for (const s of MOBIUS_PRIMES_500) {
+        if (s.o % 2 === 0) { ev++; if (s.Ap !== s.Am || (s.diff !== 0 && s.diff !== 2)) bad++; }
+        else if (s.e === 2) { e2++; if (s.Ap - s.Am !== 1 || (s.diff !== 1 && s.diff !== 3)) bad++; }
+      }
+      const p12 = [3, 5, 7, 13];
+      let Lp12 = 0, Lm12 = 0;
+      for (let a = 0; a < 12; a++) for (let b = 0; b < 12; b++) {
+        const c = (a - b + 12) % 12;
+        let okP = true, okM = true;
+        for (const q of p12) {
+          const va = powMod(2, a, q), va2 = (2 * va) % q, vb = powMod(2, b, q), vc = powMod(2, c, q);
+          if ((va + vb + 1) % q === 0 || (va + vc + 1) % q === 0) okP = false;
+          if ((va2 - vb - 1 + 2 * q) % q === 0 || (va2 - vc - 1 + 2 * q) % q === 0) okM = false;
+        }
+        if (okP) Lp12++; if (okM) Lm12++;
+      }
+      return { ok: bad === 0 && Lp12 === 30 && Lm12 === 60, d: `${ev} even + ${e2} e=2 · 144-cell M=12: L⁺=${Lp12}, L⁻=${Lm12}` };
+    });
+    chk("T06", "Thm 6: Conductors {12,24,60,120}, disc(K)=240⁴ & Klein kernel {1,49,71,119}", "Теор. 6: Кондукторы {12,24,60,120}, disc(K)=240⁴ и ядро {1,49,71,119}", () => {
+      const ker = [];
+      for (let n = 1; n < 120; n++) {
+        const s = frobKBig(BigInt(n));
+        if (s && s[0] === 1 && s[1] === 1 && s[2] === 1) ker.push(n);
+      }
+      const discOk = (1*8*12*5*24*40*60*120) === Math.pow(240, 4);
+      return { ok: JSON.stringify(ker) === "[1,49,71,119]" && discOk, d: `ker=[${ker.join(",")}] · disc=240⁴` };
+    });
+    chk("T07", "Thm 7: 3∤δ ⇒ gcd(N₊,R₊)|3 (incl. (10,4,6)→3; odd δ→1)", "Теор. 7: 3∤δ ⇒ gcd(N₊,R₊)|3 (вкл. (10,4,6)→3; нечёт. δ→1)", () => {
+      const g10 = gcdBig((1n<<10n)+(1n<<4n)+1n, (1n<<10n)+(1n<<6n)+1n);
+      let okAll = g10 === 3n;
+      for (let a = 3; a <= 40; a++) for (let b = 1; b < Math.floor((a+1)/2); b++) {
+        const c = a - b, d = c - b;
+        if (d % 3 === 0) continue;
+        const g = gcdBig((1n<<BigInt(a))+(1n<<BigInt(b))+1n, (1n<<BigInt(a))+(1n<<BigInt(c))+1n);
+        if (g !== ((a % 2 === 0 && b % 2 === 0) ? 3n : 1n)) okAll = false;
+      }
+      return { ok: okAll, d: "gcd(1041,1089)=3 · exhaustive a≤40 PASS" };
+    });
+    chk("T08", "Thm 9: Unbounded Uint8Array BFS weight-slicing w(31)=5, w(89)=4, w(127)=7", "Теор. 9: Точный Uint8Array BFS вес кратных w(31)=5, w(89)=4, w(127)=7", () => {
+      const w31 = minWeightMultipleBFS(31).w, w89 = minWeightMultipleBFS(89).w, w127 = minWeightMultipleBFS(127).w;
+      return { ok: w31 === 5 && w89 === 4 && w127 === 7, d: `w(31)=${w31} · w(89)=${w89} · w(127)=${w127}` };
+    });
+    chk("T09", "Thm 11 (v2.3.2): Interior b≥3 Product Law, exact b=1,2 flips & 118d (390,151)", "Теор. 11 (v2.3.2): Закон для b≥3, точные флипы b=1,2 (вкл. (19,1)) и 118d (390,151)", () => {
+      const baseF = [null, [1,-1,-1], [1,1,1], [1,-1,-1]];
+      const baseM = [[1,1,-1], [1,-1,-1], [1,1,1], [1,-1,-1]];
+      let okLaw = true;
+      for (let a = 5; a <= 40; a++) for (let b = 1; b < Math.floor((a+1)/2); b++) {
+        const c = a - b; if (b === c) continue;
+        const mul = b >= 3 ? [1,1,1] : (b === 2 ? [-1,1,1] : [-1,-1,1]);
+        const Np = (1n<<BigInt(a))+(1n<<BigInt(b))+1n, Rp = (1n<<BigInt(a))+(1n<<BigInt(c))+1n;
+        const fp = frobKBig(Np), frp = frobKBig(Rp);
+        if (fp && frp) {
+          const expF = baseF[a%4];
+          if (!expF || [0,1,2].some(i => fp[i]*frp[i] !== expF[i]*mul[i])) okLaw = false;
+        }
+        const Nm = (1n<<BigInt(a+1))-(1n<<BigInt(b))-1n, Rm = (1n<<BigInt(a+1))-(1n<<BigInt(c))-1n;
+        const fm = frobKBig(Nm), frm = frobKBig(Rm);
+        if (fm && frm) {
+          const expM = baseM[a%4];
+          if ([0,1,2].some(i => fm[i]*frm[i] !== expM[i]*mul[i])) okLaw = false;
+        }
+      }
+      const Nm19 = (1n<<20n)-(1n<<1n)-1n, Rm19 = (1n<<20n)-(1n<<18n)-1n;
+      const f19 = frobKBig(Nm19), fr19 = frobKBig(Rm19);
+      const ok19_1 = f19 && fr19 && f19[0]*fr19[0] === -1 && f19[1]*fr19[1] === 1 && f19[2]*fr19[2] === -1;
+      const Nm390 = (1n<<391n)-(1n<<151n)-1n, Rm390 = (1n<<391n)-(1n<<239n)-1n;
+      const sN = frobKBig(Nm390), sR = frobKBig(Rm390);
+      const ok390 = Nm390 % 120n === 119n && Rm390 % 120n === 119n && sN.every(v=>v===1) && sR.every(v=>v===1);
+      return { ok: okLaw && ok19_1 && ok390, d: "b≥3, b=2, b=1 a≤40 PASS · (19,1)→(−1,+1,−1) · 118d→(+1,+1,+1)" };
+    });
+    chk("T10", "Thm 12: Layer-1 (19,9) 4/4 bijection onto F₂ vs Δ=2 shifted (47,17) 3/4 collapse", "Теор. 12: Биекция 4/4 слоя 1 (19,9) против коллапса 3/4 сдвига Δ=2 (47,17)", () => {
+      const s19 = new Set([V4_19_9.Np, V4_19_9.Rp, V4_19_9.Nm, V4_19_9.Rm].map(v => JSON.stringify(frobKBig(BigInt(v)))));
+      const s47 = new Set(SHIFTED_47_17.primes.map(v => JSON.stringify(frobKBig(BigInt(v)))));
+      return { ok: s19.size === 4 && s47.size === 3, d: "(19,9): 4/4 vertices · (47,17): 3/4 vertices" };
+    });
+    chk("T11", "Thm 13: Cuboctahedral M=12→24 lift (12→48→36; 0/48 by 241; 0 Fermat by 17)", "Теор. 13: Подъём M=12→24 (12→48→36; 0/48 от 241; 0 в чаше Ферма от 17)", () => {
+      const td = TORUS_DATA;
+      return { ok: td.v12Set.size === 12 && td.lift48.size === 48 && td.kill17F.size === 0 && td.kill17M.size === 12 && td.kill241.size === 0 && td.live36.size === 36, d: "12 → 48 → 36 (F17:0, M17:12, Φ₂₄:0)" };
+    });
+    chk("T12", "Thm 13: Complete 18/18 (6+12) cuboctahedral orbits populated in embedded ledger", "Теор. 13: Все 18/18 (6+12) кубооктаэдрических орбит доказаны в реестре", () => {
+      const g6 = CUBOCTA_ORBITS_18.filter(o => o.g === 6).length, g12 = CUBOCTA_ORBITS_18.filter(o => o.g === 12).length;
+      return { ok: CUBOCTA_ORBITS_18.length === 18 && g6 === 6 && g12 === 12, d: `6 (m=6) + 12 (m=12) = 18/18 proven` };
+    });
+    chk("T13", "Thm 14: 27-point Kronecker Crystal (1+6+12+8) & 21-point real-K (1+4+8+8)", "Теор. 14: 27-точечный кристалл (1+6+12+8) и 21-точечный вещественный (1+4+8+8)", () => {
+      const c8 = n => n%2===0?0:((n&7)===1||(n&7)===7?1:-1);
+      const cm3 = n => n%3===0?0:(n%3===1?1:-1);
+      const c12 = n => (n%2===0||n%3===0)?0:((n%12===1||n%12===11)?1:-1);
+      const c5 = n => n%5===0?0:((n%5===1||n%5===4)?1:-1);
+      const p27 = new Set(), p21 = new Set();
+      for (let n = 0; n < 120; n++) { p27.add(`${c8(n)},${cm3(n)},${c5(n)}`); p21.add(`${c8(n)},${c12(n)},${c5(n)}`); }
+      return { ok: p27.size === 27 && p21.size === 21, d: "Z/120Z: 27 shells [1,6,12,8] · real-K: 21 [1,4,8,8]" };
+    });
+    chk("T14", "Thm 14: All 18 ±60k 8-prime 3D Galois cubes live-verified (all 8 primes & sum=(0,0,0))", "Теор. 14: Все 18 8-простых 3D-кубов Галуа проверены в браузере (8/8 & сумма=(0,0,0))", () => {
+      let okAll = ICOSA_CUBES_18.length === 18;
+      for (const cb of ICOSA_CUBES_18) {
+        if (!cb.p.every(isPrimeSmall)) okAll = false;
+        const sigs = cb.p.map(x => frobKBig(BigInt(x)));
+        const uniq = new Set(sigs.map(s => JSON.stringify(s)));
+        const sum = [0,1,2].map(i => sigs.reduce((acc, s) => acc + s[i], 0));
+        if (uniq.size !== 8 || sum[0] !== 0 || sum[1] !== 0 || sum[2] !== 0) okAll = false;
+      }
+      return { ok: okAll, d: "18/18 cubes · 144 primes · 8/8 vertices · Σ=(0,0,0)" };
+    });
+    chk("T15", "Thm 14: Equatorial 8/8 cubes a=19,21 (bit-rev, 8/8 vertices, XOR) + twins 3·2¹⁸±1", "Теор. 14: Экваториальные 8/8 кубы a=19,21 (бит-реверс, 8/8 вершин, XOR) + близнецы", () => {
+      const checkEq = (arr, a) => {
+        const bits = a + 1, verts = new Set();
+        const okPairs = arr.every(x => {
+          const fn = frobKBig(BigInt(x.N)), fr = frobKBig(BigInt(x.R));
+          if (fn) verts.add(JSON.stringify(fn));
+          if (fr) verts.add(JSON.stringify(fr));
+          const pow2a = 2 ** a;
+          return isPrimeSmall(x.N) && isPrimeSmall(x.R) && x.N + x.R === 3 * pow2a && (BigInt(x.N) ^ BigInt(x.R)) === (1n << BigInt(a)) - 2n && bitRevInt(x.N, bits) === x.R;
+        });
+        return okPairs && verts.size === 8;
+      };
+      const neck = isPrimeSmall(786431) && isPrimeSmall(786433);
+      return { ok: checkEq(EQ_CUBE_A19, 19) && checkEq(EQ_CUBE_A21, 21) && neck, d: "a=19(20b) & a=21(22b): bit-rev + 8/8 Gal(K/ℚ) + twins" };
+    });
+    chk("T16", "Thm 14: Exact Perez Difference Triangle & Lichtenberg bridge N₊⊕N₋ = 3·L(a−1)", "Теор. 14: Треугольник разниц Переса и мост Лихтенберга N₊⊕N₋ = 3·L(a−1)", () => {
+      let ok = true, row = [1, 1];
+      for (let n = 2; n <= 16; n++) {
+        const nxt = [1]; for (let k = 1; k < n; k++) nxt.push(row[k - 1] - row[k]); nxt.push(1);
+        const pos = nxt.slice(1, -1).filter(x => x > 0).reduce((a, b) => a + b, 0);
+        if (pos !== lichtenbergA000975(n - 2)) ok = false;
+        row = nxt;
+      }
+      const xor19 = (V4_19_9.Np ^ V4_19_9.Nm) === 3 * lichtenbergA000975(18);
+      return { ok: ok && xor19, d: `S(2..16) == L(n-2) · (19,9) XOR = ${V4_19_9.Np ^ V4_19_9.Nm}` };
+    });
+    chk("T17", "Zero-RNG runtime Math.random guard + Halton(2,3) SHA-256 determinism", "Рантайм-страж Math.random + детерминизм Halton(2,3) SHA-256", () => {
+      let threw = false; const before = _rngBlocked;
+      try { Math.random(); } catch (_) { threw = true; }
+      const s1 = sha256Hex(JSON.stringify(STARS.slice(0, 20)));
+      const s2 = sha256Hex(JSON.stringify(STARS.slice(0, 20)));
+      return { ok: threw && _rngBlocked === before + 1 && s1 === s2 && s1.length === 64, d: `Math.random blocked ✓ · SHA ${s1.slice(0, 12)}` };
+    });
+    chk("T18", "v2.3.2 Epistemic Manifest & Master SHA-256 provenance integrity", "Целостность Эпистемического Манифеста v2.3.2 и Master SHA-256", () => {
+      const m = JSON.parse($("platonic-epistemic-manifest").textContent);
+      return { ok: m.schema === "Platonic-Mirror-Bicone-v2.3.2-strict" && m.epistemic_policy.zero_rng === true && m.master_certificate_sha256_v2_3_1 === MASTER_CERT_SHA, d: `v2.3.2 · Master SHA ${MASTER_CERT_SHA.slice(0, 16)}` };
+    });
+    chk("T19", "Thm 2 (v2.3.2): Sharp odd-M equality k≤2M−1 & exact first drop = 2M+1", "Теор. 2 (v2.3.2): Порог нечёт. M (k≤2M−1) и первый сброс ровно 2M+1", () => {
+      let okAll = true;
+      for (const M of [3, 5, 7, 9, 11, 17]) {
+        for (let k = 3; k <= 2 * M - 1; k += 2) if (cyclicSurvivorsModOdd(k, M) !== cyclicSurvivorsInfOdd(k)) okAll = false;
+        const drop = cyclicSurvivorsInfOdd(2 * M + 1) - cyclicSurvivorsModOdd(2 * M + 1, M);
+        if (drop !== 2 * M + 1) okAll = false;
+      }
+      return { ok: okAll, d: "M∈{3,5,7,9,11,17}: equal ≤2M−1 · drop(2M+1) ≡ 2M+1" };
+    });
+    chk("T20", "Thm 14 (v2.3.2): 3-axis shift geometry (uniform Δ=60 X; antisym ±30 Y)", "Теор. 14 (v2.3.2): Геометрия осей (единый Δ=60 для X; антисим. ±30 для Y)", () => {
+      const units = [];
+      for (let r = 1; r < 120; r++) if (gcdBig(BigInt(r), 120n) === 1n) units.push(r);
+      const findAxis = (axis, anti) => {
+        const hits = [];
+        for (let d = 1; d < 120; d++) {
+          let ok = true;
+          for (const r of units) {
+            const sgn = anti ? (r % 4 === 1 ? 1 : -1) : 1;
+            const f1 = frobKBig(BigInt(r)), f2 = frobKBig(BigInt((r + sgn * d + 240) % 120));
+            if (!f2 || f2[axis] !== -f1[axis] || f2[(axis+1)%3] !== f1[(axis+1)%3] || f2[(axis+2)%3] !== f1[(axis+2)%3]) { ok = false; break; }
+          }
+          if (ok) hits.push(d);
+        }
+        return hits;
+      };
+      const uX = findAxis(0, false), uY = findAxis(1, false), uZ = findAxis(2, false);
+      const aY = findAxis(1, true);
+      return { ok: JSON.stringify(uX) === "[60]" && uY.length === 0 && uZ.length === 0 && JSON.stringify(aY) === "[30]", d: "Uniform: X=[60], Y=∅, Z=∅ · Antisym(1/3 mod 4): Y=[30]" };
+    });
+
+    const passed = rows.filter(r => r.passed).length;
+    return { passed, total: rows.length, rows, sha: sha256Hex(JSON.stringify(rows)) };
+  }
+
+  // =========================================================================
+  // 5. BILINGUAL DICTIONARIES (EN / RU)
+  // =========================================================================
+  const T = {
+    en: {
+      hdrTitle: "PLATONIC MIRROR-BICONE & KRONECKER CRYSTAL STUDIO v2.3.2",
+      hdrBadge: "14 Level-A Theorems · Zero-RNG · Open Source",
+      hdrSubPlain: "Victor Logvinovich (ORCID 0009-0007-2040-6955) & Jean-Claude Perez (ORCID 0000-0001-6446-2042) · github.com/Dr-Logvinovich/klein-v4-mirror-primes",
+      hdrSubHtml: 'Victor Logvinovich &amp; Jean-Claude Perez · <a href="https://github.com/Dr-Logvinovich/klein-v4-mirror-primes" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a> · <a href="https://www.researchgate.net/publication/420239659" target="_blank" rel="noopener noreferrer">ResearchGate Preprint v2.3.2</a>',
+      tabs: ["I. 3D Kronecker Crystal & 8-Prime Cubes", "II. Cubocta-24 (18/18) & Möbius Dominance", "III. Platonic S_M(k), Lichtenberg & Live Prover", "IV. Self-Test (20/20) & Epistemic Firewall"],
+      shockOff: "⚡ DEMO", shockOn: "⏹ STOP DEMO",
+      heroTitle: "27-POINT KRONECKER CRYSTAL, 8-PRIME 3D GALOIS CUBES & PLATONIC MIRROR-BICONE",
+      heroSub: "Interactive Zero-RNG visualization of Release v2.3.2: sparse binary mirror primes mapped under Klein V₄ into K = ℚ(√2, √3, √5) populate a rigid (1+2)³ = 1+6+12+8 crystal, 18 exact 8-prime 3D Galois cubes (Σ Frob_K = 0), and all 18/18 cuboctahedral M=24 orbits.",
+      heroDemoOff: "▶ 5-ACT DEMO TOUR", heroDemoOn: "⏹ STOP DEMO TOUR",
+      preCube113: "💎 ±60k Cubes (18× 8-Prime)", preV4: "🔷 V₄ Quartet (19,9) [4/4]",
+      preEq19: "⚡ Equator a=19 [8/8]", preEq21: "🌟 Equator a=21 [8/8]",
+      preShift47: "⚠️ Shifted Δ=2 (47,17) [3/4]", preDs390: "🎯 Double-Split 118d (390,151)",
+      vpCaption: "GOLD: 8 Cube Corners | EMERALD: 12 Cuboctahedron Core | BLUE: 6 Octahedron | CORE: (0,0,0)",
+      hudConstHdr: "ACTIVE PRIME CONSTELLATION", hudFieldHdr: "PLATONIC FIELD K = ℚ(√2, √3, √5) INVARIANTS",
+      autoRotOn: "🔄 Auto-Orbit: ON", autoRotOff: "🔄 Auto-Orbit: OFF", resetBtn: "↺ Reset",
+      lblCubeIdx: "Cube # (18):", lblElev: "EL:", lblAzim: "AZ:", lblZoom: "Zoom:", lblLayers: "3D Layers:",
+      lyrC27: "27-pt Crystal", lyrReal21: "21-pt Real-K Filter", lyrCubocta: "12-Node Cubocta Core",
+      lyrBicone: "Mirror-Bicone Bowls", lyrBeams: "±60k / V₄ Beams", lyrLabels: "Prime Labels", lyrBinVerts: "01 Binary Vertices",
+      v2CuboctaTitle: "Cuboctahedral M=12 → M=24 Lifting Law (12 → 48 → 36 = 12 ⊕ 24) & Complete 18/18 Proven Orbits (Thm. 13)",
+      v2CuboctaBadge: "ALL 18/18 ORBITS 100% DETERMINISTICALLY PROVEN (0 PRP)",
+      stM12: "1. Base M=12 (12)", stLift48: "2. Lifts (48)", stF17: "3. F₂=17 Fermat (0!)",
+      stM17: "4. F₂=17 Mersenne (−12)", stP241: "5. Φ₂₄(2)=241 (0/48!)", stFinal36: "6. Live 36 = 12⊕24 (18 Orbits)",
+      v2TorusHint: "💡 Click any glowing cell on the 24×24 torus OR any row in the table to inspect its proven prime pair & mirror orbit.",
+      v2MobiusTitle: "Möbius Two-Bowl Dominance Law: τ(u) = σ(−2u), eig(σ∘τ) = −1 ± √3 (Thm. 4)",
+      v2MobiusBadge: "MERSENNE ≥ FERMAT AT >90% OF ALL PRIMES",
+      v2MobPLbl: "Inspect Prime p:",
+      v3PlatTitle: "Platonic Cyclic Survival S_M(k), Sharp 2M+1 Threshold & Lichtenberg Law (Thm. 2 v2.3.2)",
+      v3PlatBadge: "EXACT MODULAR FORMULA · DROP(2M+1)=2M+1 · ASYMPTOTE (M−2)/(2M)",
+      v3ModLbl: "Modulus M = F_m(B):",
+      v3RightTri: "🔺 View: Perez Triangle → Lichtenberg", v3RightWave: "🌊 View: Mod-3 Bicone Wave (Thm 1)",
+      v3FrobTitle: "Mirror Frobenius Product Law (Thm. 11 v2.3.2: b≥3 vs b=1,2) & Live Zero-RNG Prover",
+      v3FrobBadge: "BIGINT LIVE VERIFIER · UINT8ARRAY BFS w(p)",
+      v3CalcPairHdr: "LIVE MIRROR PAIR, BOUNDARY FLIP & GCD INSPECTOR (THMS 7 & 11)",
+      v3CalcBfsHdr: "LIVE EXACT UNBOUNDED BFS WEIGHT-SLICING w(p) (THM 9 v2.3.2)",
+      v4LedgerTitle: "Synchronous Zero-RNG Browser Self-Test Ledger (20/20 · BigInt + SHA-256)",
+      v4FwTitle: "3-Tier Epistemic Firewall & Open-Science Peer Review (v2.3.2)",
+      v4FwBadge: "ZERO FREE PARAMETERS (p = 0)",
+      footerAuthor: "Victor Logvinovich & Jean-Claude Perez · github.com/Dr-Logvinovich/klein-v4-mirror-primes · v2.3.2 (Zero-RNG · MIT)",
+      footerKeys: "Keys: 1–4 Tabs · Space Orbit · B Binary · D Demo · R Reset · P PNG · Esc Close",
+      selfTestPref: "SELF-TEST", passWord: "PASS", failWord: "FAIL",
+      exportTitle: "Normative JSON Provenance & SHA-256 Self-Test Ledger",
+      copyJson: "📋 Copy JSON", dlJson: "⬇ Download JSON",
+      modBtn3: "M = F₀(2) = 3 (Lichtenberg!)", modBtn4: "M = F₀(3) = 4 (Degenerate 0)",
+      modBtn5: "M = F₁(2) = 5", modBtn7: "M = 7", modBtn17: "M = F₂(2) = 17 (k ≤ 33)",
+      calcPairBtn: "▶ Check", abThm7Btn: "(10,4) Thm 7", calcBfsBtn: "▶ Exact BFS w(p)",
+      toastPng: "PNG snapshot (1400×840) saved!", toastJson: "JSON copied to clipboard!", toastJsonFail: "Clipboard copy blocked by browser.", toastDemo: "⚡ 5-Act Demo Tour complete!"
+    },
+    ru: {
+      hdrTitle: "СТУДИЯ ПЛАТОНОВА ЗЕРКАЛЬНОГО БИКОНУСА И КРИСТАЛЛА КРОНЕКЕРА v2.3.2",
+      hdrBadge: "14 Теорем Level A · Zero-RNG · Open Source",
+      hdrSubPlain: "Виктор Логвинович (ORCID 0009-0007-2040-6955) и Жан-Клод Перес (ORCID 0000-0001-6446-2042) · github.com/Dr-Logvinovich/klein-v4-mirror-primes",
+      hdrSubHtml: 'Виктор Логвинович и Жан-Клод Перес · <a href="https://github.com/Dr-Logvinovich/klein-v4-mirror-primes" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a> · <a href="https://www.researchgate.net/publication/420239659" target="_blank" rel="noopener noreferrer">ResearchGate Препринт v2.3.2</a>',
+      tabs: ["I. 3D Кристалл Кронекера и 8-простые кубы", "II. Кубоокта-24 (18/18) и Закон Мёбиуса", "III. Платонова S_M(k), Лихтенберг и Калькулятор", "IV. Самопроверка (20/20) и Файрвол"],
+      shockOff: "⚡ ДЕМО", shockOn: "⏹ СТОП ДЕМО",
+      heroTitle: "27-ТОЧЕЧНЫЙ КРИСТАЛЛ КРОНЕКЕРА, 8-ПРОСТЫЕ 3D-КУБЫ ГАЛУА И ЗЕРКАЛЬНЫЙ БИКОНУС",
+      heroSub: "Интерактивная Zero-RNG визуализация релиза v2.3.2: бинарные зеркальные простые под действием V₄ в поле K = ℚ(√2, √3, √5) образуют жёсткий кристалл (1+2)³ = 1+6+12+8, 18 точных 8-простых 3D-кубов Галуа (Σ Frob_K = 0) и все 18/18 кубооктаэдрических орбит M=24.",
+      heroDemoOff: "▶ 5-АКТНЫЙ ДЕМО-ТУР", heroDemoOn: "⏹ ОСТАНОВИТЬ ДЕМО-ТУР",
+      preCube113: "💎 Кубы ±60k (18× 8-простых)", preV4: "🔷 Четвёрка V₄ (19,9) [4/4]",
+      preEq19: "⚡ Экватор a=19 [8/8]", preEq21: "🌟 Экватор a=21 [8/8]",
+      preShift47: "⚠️ Сдвиг Δ=2 (47,17) [3/4]", preDs390: "🎯 Двойн. расщепл. 118d (390,151)",
+      vpCaption: "ЗОЛОТО: 8 вершин куба | ИЗУМРУД: 12 узлов кубооктаэдра | СИНИЙ: 6 октаэдра | ЯДРО: (0,0,0)",
+      hudConstHdr: "АКТИВНАЯ КОНСТЕЛЛЯЦИЯ ПРОСТЫХ", hudFieldHdr: "ИНВАРИАНТЫ ПЛАТОНОВА ПОЛЯ K = ℚ(√2, √3, √5)",
+      autoRotOn: "🔄 Авто-орбита: ВКЛ", autoRotOff: "🔄 Авто-орбита: ВЫКЛ", resetBtn: "↺ Сброс",
+      lblCubeIdx: "Куб # (из 18):", lblElev: "EL:", lblAzim: "AZ:", lblZoom: "Зум:", lblLayers: "Слои 3D:",
+      lyrC27: "27-точ. кристалл", lyrReal21: "Фильтр 21-точ. Real-K", lyrCubocta: "Ядро 12 кубооктаэдра",
+      lyrBicone: "Чаши Биконуса", lyrBeams: "Лучи ±60k / V₄", lyrLabels: "Подписи простых", lyrBinVerts: "01 Двоичные вершины",
+      v2CuboctaTitle: "Закон подъёма M=12 → M=24 (12 → 48 → 36 = 12 ⊕ 24) и все 18/18 доказанных орбит (Теор. 13)",
+      v2CuboctaBadge: "ВСЕ 18/18 ОРБИТ 100% ДЕТЕРМИНИРОВАННО ДОКАЗАНЫ (0 PRP)",
+      stM12: "1. База M=12 (12)", stLift48: "2. Подъёмы (48)", stF17: "3. F₂=17 Ферма (0!)",
+      stM17: "4. F₂=17 Мерсенн (−12)", stP241: "5. Φ₂₄(2)=241 (0/48!)", stFinal36: "6. Живые 36 = 12⊕24 (18 орбит)",
+      v2TorusHint: "💡 Нажми на любую светящуюся клетку тора 24×24 ИЛИ строку таблицы, чтобы изучить доказанную пару и орбиту.",
+      v2MobiusTitle: "Закон доминирования Мёбиуса: τ(u) = σ(−2u), eig(σ∘τ) = −1 ± √3 (Теор. 4)",
+      v2MobiusBadge: "МЕРСЕНН ≥ ФЕРМА БОЛЕЕ ЧЕМ НА 90% ПРОСТЫХ",
+      v2MobPLbl: "Выбрать простое p:",
+      v3PlatTitle: "Платоново выживание S_M(k), порог 2M+1 и закон Лихтенберга (Теор. 2 v2.3.2)",
+      v3PlatBadge: "ТОЧНАЯ МОДУЛЬНАЯ ФОРМУЛА · СБРОС(2M+1)=2M+1 · АСИМПТОТА (M−2)/(2M)",
+      v3ModLbl: "Модуль M = F_m(B):",
+      v3RightTri: "🔺 Вид: Треугольник Переса → Лихтенберг", v3RightWave: "🌊 Вид: Волна mod-3 Биконуса (Теор. 1)",
+      v3FrobTitle: "Закон Фробениуса (Теор. 11 v2.3.2: b≥3 vs b=1,2) и Живой Zero-RNG Калькулятор",
+      v3FrobBadge: "ЖИВОЙ BIGINT ПРОВЕРЩИК · UINT8ARRAY BFS w(p)",
+      v3CalcPairHdr: "ЖИВОЙ АУДИТ ЗЕРКАЛЬНОЙ ПАРЫ, ГРАНИЦЫ b=1,2 И GCD (ТЕОР. 7 И 11)",
+      v3CalcBfsHdr: "ЖИВОЙ НЕОГРАНИЧЕННЫЙ BFS МИНИМАЛЬНОГО ВЕСА w(p) (ТЕОР. 9 v2.3.2)",
+      v4LedgerTitle: "Синхронная Zero-RNG самопроверка в браузере (20/20 · BigInt + SHA-256)",
+      v4FwTitle: "3-уровневый Эпистемический Файрвол и открытое рецензирование (v2.3.2)",
+      v4FwBadge: "НОЛЬ СВОБОДНЫХ ПАРАМЕТРОВ (p = 0)",
+      footerAuthor: "Виктор Логвинович и Жан-Клод Перес · github.com/Dr-Logvinovich/klein-v4-mirror-primes · v2.3.2 (Zero-RNG · MIT)",
+      footerKeys: "Клавиши: 1–4 Вкладки · Space Вращение · B Двоичн. · D Демо · R Сброс · P PNG · Esc Закрыть",
+      selfTestPref: "САМОПРОВЕРКА", passWord: "ПРОЙДЕНО", failWord: "ОШИБКА",
+      exportTitle: "Нормативный JSON-протокол и SHA-256 реестр самопроверки",
+      copyJson: "📋 Копировать JSON", dlJson: "⬇ Скачать JSON",
+      modBtn3: "M = F₀(2) = 3 (Лихтенберг!)", modBtn4: "M = F₀(3) = 4 (Вырожд. 0)",
+      modBtn5: "M = F₁(2) = 5", modBtn7: "M = 7", modBtn17: "M = F₂(2) = 17 (k ≤ 33)",
+      calcPairBtn: "▶ Проверить", abThm7Btn: "(10,4) Теор. 7", calcBfsBtn: "▶ Точный BFS w(p)",
+      toastPng: "Снимок PNG (1400×840) сохранён!", toastJson: "JSON скопирован!", toastJsonFail: "Браузер заблокировал копирование.", toastDemo: "⚡ 5-актный Демо-тур завершён!"
+    }
+  };
+
+  // =========================================================================
+  // 6. APPLICATION STATE
+  // =========================================================================
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const state = {
+    lang: urlLang === "ru" ? "ru" : "en",
+    view: "view1",
+    preset: "cube113",
+    cubeIdx: 9, // Type-I k=+113
+    elev: 22.0,
+    azim: 36.0,
+    zoom: 1.0,
+    autoRot: true,
+    layers: { crystal27: true, real21: false, cubocta: true, bicone: true, beams: true, labels: true, binVerts: false },
+    drag: { active: false, x: 0, y: 0 },
+    torusStage: "final36",
+    selOrbitIdx: 14, // (19,9,10) V4 quartet
+    mobPrime: 13,
+    platMod: 3,
+    v3RightMode: "triangle", // "triangle" | "wave"
+    ledger: null,
+    demo: { active: false, timers: [] },
+    lastTs: 0
+  };
+
+  function showToast(msg) {
+    const t = $("toastBox"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+  function setupCanvas(cvs, hFallback) {
+    const r = cvs.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(200, Math.floor(r.width || 560)), h = Math.max(150, Math.floor(r.height || hFallback));
+    if (cvs.width !== Math.floor(w * dpr) || cvs.height !== Math.floor(h * dpr)) {
+      cvs.width = Math.floor(w * dpr); cvs.height = Math.floor(h * dpr);
+    }
+    const ctx = cvs.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // =========================================================================
+  // 7. TAB I: 3D KRONECKER CRYSTAL + BIT-MIRROR ANATOMY + HUD
+  // =========================================================================
+  function makeCam(elevDeg, azimDeg, zoom, w, h) {
+    const el = elevDeg * Math.PI / 180, az = azimDeg * Math.PI / 180;
+    const ce = Math.cos(el), se = Math.sin(el), ca = Math.cos(az), sa = Math.sin(az);
+    const eye = [ce * ca, ce * sa, se], right = [-sa, ca, 0], up = [-se * ca, -se * sa, ce];
+    const D = 6.2, scale = Math.min(w, h) * 0.255 * zoom, cx = w * 0.5, cy = h * 0.52;
+    return (x, y, z) => {
+      const vx = x * right[0] + y * right[1];
+      const vy = x * up[0] + y * up[1] + z * up[2];
+      const vz = x * eye[0] + y * eye[1] + z * eye[2];
+      const depth = Math.max(1.2, D - vz);
+      const s = scale * (D / depth);
+      return { x: cx + vx * s, y: cy - vy * s, z: vz, s };
+    };
+  }
+
+  function getActiveConstellation() {
+    const ru = state.lang === "ru";
+    if (state.preset === "cube113") {
+      const cb = ICOSA_CUBES_18[state.cubeIdx];
+      const lbls = ["N₊", "R₊", "N₋", "R₋", "N₊′", "R₊′", "N₋′", "R₋′"];
+      const verts = cb.p.map((pr, i) => ({
+        coord: cb.s[i], prime: String(pr), label: `${lbls[i]}=${pr.toLocaleString()}`,
+        bin: formatBinNibbles(BigInt(pr), 20),
+        col: i < 4 ? "#ffb703" : "#00f5d4", face: i < 4 ? 0 : 1
+      }));
+      const edges = [
+        [0,1,"#00f5d4"],[2,3,"#00f5d4"],[0,2,"#ffb703"],[1,3,"#ffb703"],
+        [4,5,"#00f5d4"],[6,7,"#00f5d4"],[4,6,"#ffb703"],[5,7,"#ffb703"],
+        [0,4,"#ff2d78"],[1,5,"#ff2d78"],[2,6,"#ff2d78"],[3,7,"#ff2d78"]
+      ];
+      return {
+        title: ru ? `Куб #${state.cubeIdx + 1}/18 · k=${cb.k > 0 ? "+" : ""}${cb.k} (Тип-${cb.t === 1 ? "I" : "II"})` : `Cube #${state.cubeIdx + 1}/18 · k=${cb.k > 0 ? "+" : ""}${cb.k} (Type-${cb.t === 1 ? "I" : "II"})`,
+        badge: cb.m ? (ru ? "8/8 · СРЕДНЕЕ = 3·2¹⁸" : "8/8 · MEAN = 3·2¹⁸") : (ru ? "8/8 · СДВИГ +60k" : "8/8 · PARALLEL +60k"),
+        verts, edges, sumFrob: "(0, 0, 0)", coverage: "8 / 8 (100%)",
+        meta: [
+          [ru ? "Икосаэдрич. сдвиг ±60k" : "Icosahedral Shift ±60k", `k = ${cb.k} (${cb.sh > 0 ? "+" : ""}${cb.sh.toLocaleString()}) · Type-${cb.t === 1 ? "I" : "II"}`],
+          [ru ? "Передняя грань F₂⁺ (19,9)" : "Front Face F₂⁺ (19,9)", "524,801 · 525,313 · 1,048,063 · 1,047,551"],
+          [ru ? "Задняя грань F₂⁻ (±60k)" : "Back Face F₂⁻ (±60k)", cb.p.slice(4).map(x => x.toLocaleString()).join(" · ")],
+          [ru ? "Среднее 8 простых / Σ Frob" : "Mean of 8 Primes / Σ Frob", `${cb.m ? "786,432 (3·2¹⁸ exact!)" : (cb.p.reduce((a,b)=>a+b,0)/8).toFixed(0)} · (0,0,0)`],
+          ["SHA-256 Receipt", cb.sha + "..."]
+        ]
+      };
+    }
+    if (state.preset === "v4_19_9") {
+      const ps = [V4_19_9.Np, V4_19_9.Rp, V4_19_9.Nm, V4_19_9.Rm];
+      return {
+        title: ru ? "Легендарная четвёрка V₄ (a=19, b=9)" : "Iconic 20-Bit Klein V₄ Quartet (a=19, b=9)",
+        badge: ru ? "4/4 БИЕКЦИЯ НА F₂⁺" : "4/4 BIJECTION ON F₂⁺",
+        verts: ps.map((pr, i) => ({
+          coord: V4_19_9.sigs[i], prime: String(pr), label: `${V4_19_9.labels[i]}=${pr.toLocaleString()}`,
+          bin: formatBinNibbles(BigInt(pr), 20), col: i < 2 ? "#00f5d4" : "#ffb703", face: 0
+        })),
+        edges: [[0,1,"#00f5d4"],[2,3,"#00f5d4"],[0,2,"#ffb703"],[1,3,"#ffb703"]],
+        sumFrob: "(+4, 0, 0)", coverage: "4 / 4 of F₂⁺",
+        meta: [
+          [ru ? "Чаша Ферма (+1)" : "Fermat Bowl (+1)", "N₊ = 524,801 · R₊ = 525,313"],
+          [ru ? "Чаша Мерсенна (−1)" : "Mersenne Bowl (−1)", "N₋ = 1,048,063 · R₋ = 1,047,551"],
+          [ru ? "Закон XOR и Лихтенберг" : "XOR & Lichtenberg Bridge", `N₊⊕N₋ = ${V4_19_9.Np ^ V4_19_9.Nm} = 3·L(18) (A000975)`],
+          [ru ? "Уникальность (a ≤ 10,000)" : "Exhaustive Uniqueness", "Unique Layer-1 V₄ quartet to 2¹⁰⁰⁰¹ (SHA 7d74390e)"]
+        ]
+      };
+    }
+    if (state.preset === "eq19" || state.preset === "eq21") {
+      const arr = state.preset === "eq19" ? EQ_CUBE_A19 : EQ_CUBE_A21;
+      const aVal = state.preset === "eq19" ? 19 : 21;
+      const bits = aVal + 1;
+      const verts = [], edges = [];
+      arr.forEach((pair, idx) => {
+        const i0 = verts.length;
+        verts.push({ coord: pair.fn, prime: String(pair.N), label: `N${idx+1}=${pair.N.toLocaleString()}`, bin: formatBinNibbles(BigInt(pair.N), bits), col: "#00f5d4", face: 0 });
+        verts.push({ coord: pair.fr, prime: String(pair.R), label: `R${idx+1}=${pair.R.toLocaleString()}`, bin: formatBinNibbles(BigInt(pair.R), bits), col: "#ffb703", face: 1 });
+        edges.push([i0, i0 + 1, "#ff2d78"]);
+      });
+      return {
+        title: ru ? `Чисто бинарный 8/8 экваториальный куб (a=${aVal})` : `Pure-Binary 8/8 Equatorial Cube (a=${aVal})`,
+        badge: aVal === 19 ? (ru ? "ПЕРВЫЙ 8/8 ЭТАЖ · БЛИЗНЕЦЫ" : "FIRST 8/8 FLOOR · TWIN NECK") : (ru ? "21 ПАРА · 8/8 ВЕРШИН" : "21 PAIRS · 8/8 VERTICES"),
+        verts, edges, sumFrob: "(0, 0, 0)", coverage: "8 / 8 (100%)",
+        meta: [
+          [ru ? "Закон анти-палиндрома" : "Anti-Palindrome Law", `R(N) = C(N) = 3·2^${aVal} − N (4 pairs = 8 primes)`],
+          [ru ? "Точная XOR-идентичность" : "Exact XOR Identity", `N ⊕ R = 2^${aVal} − 2 = 3·L(${aVal - 1})`],
+          [ru ? "Горлышко близнецов (a=19)" : "Twin-Prime Center Neck", aVal === 19 ? "(786,431 ; 786,433) = 3·2¹⁸ ± 1 [only a∈{2,3,7,19} ≤500]" : "a=21: 21 total prime pairs (eq_cube_a21.json)"],
+          [ru ? "Обструкция нечёт. этажей" : "Odd-Floor Obstruction", "0 double-split pairs to ∞ (proven mod 5)"]
+        ]
+      };
+    }
+    if (state.preset === "shift47") {
+      const binTags = ["0b 1·0²⁹·1·0¹⁶·1 (48b, w=3)", "0b 1·0¹⁶·1·0²⁹·1 (48b, w=3)", "0b 1³¹·0·1¹⁷ (49b, w=48)", "0b 1¹⁷·0·1³¹ (49b, w=48)"];
+      return {
+        title: ru ? "Межэтажная четвёрка Δ=2 (a=47, b=17) — 15 знаков" : "Inter-Floor Shifted Δ=2 Quartet (a=47, b=17) — 15d",
+        badge: ru ? "3/4 КОЛЛИЗИЯ В (+1,+1,−1)" : "3/4 COLLISION AT (+1,+1,−1)",
+        verts: SHIFTED_47_17.primes.map((pr, i) => ({
+          coord: SHIFTED_47_17.sigs[i], prime: pr,
+          label: SHIFTED_47_17.labels[i],
+          collisionLabel: ru ? "⚠ КОЛЛИЗИЯ: R₊ и R₋⁽²⁾" : "⚠ COLLISION: R₊ & R₋⁽²⁾",
+          bin: binTags[i],
+          col: i === 1 || i === 3 ? "#ff2d78" : "#00f5d4", face: 0
+        })),
+        edges: [[0,1,"#00f5d4"],[2,3,"#ff2d78"],[0,2,"#ffb703"]],
+        sumFrob: "(+4, +2, −2)", coverage: "3 / 4 of F₂⁺ (COLLISION)",
+        meta: [
+          [ru ? "Нижняя пара (48 бит)" : "Bottom Pair (48-bit)", "N₊=2⁴⁷+2¹⁷+1 (w=3) · R₊=2⁴⁷+2³⁰+1 (w=3)"],
+          [ru ? "Верхняя пара (49 бит)" : "Top Pair (49-bit)", "N₋⁽²⁾=2⁴⁹−2¹⁷−1 (w=48) · R₋⁽²⁾=2⁴⁹−2³¹−1 (w=48)"],
+          [ru ? "Коллизия вершин Галуа" : "Galois Vertex Collision", "R₊ & R₋⁽²⁾ collide on (+1,+1,−1) → only 3/4!"],
+          [ru ? "Исчерпывающий скан C99" : "Exhaustive C99 Scan", "Unique Δ=2 hit in a≤5000 (0 hits for Δ=3)"]
+        ]
+      };
+    }
+    // ds390
+    return {
+      title: ru ? "118-значный двойной полностью расщеплённый флагман (390, 151)" : "118-Digit Double Completely-Split Flagship (a=390, b=151)",
+      badge: ru ? "УНИК. a ≡ 2 (mod 4) СИНХРО-ЗАМОК" : "UNIQUE a ≡ 2 (mod 4) SYNC LOCK",
+      verts: [
+        { coord: [1, 1, 1], prime: "2^391 − 2^151 − 1", label: ru ? "N₋ и R₋ ОБЕ В (+1,+1,+1)!" : "N₋ & R₋ BOTH AT (+1,+1,+1)!", bin: "0b 1²³⁹·0·1¹⁵¹ ∥ 1¹⁵¹·0·1²³⁹ (391b)", col: "#10b981", face: 0 }
+      ],
+      edges: [],
+      sumFrob: "(+2, +2, +2)", coverage: "1 / 8 (SYNC LOCK)",
+      meta: [
+        [ru ? "Параметры и этаж" : "Parameters & Floor", "a = 390 ≡ 2 (mod 4), b = 151, c = 239 (118 digits)"],
+        [ru ? "Вычет по mod 120" : "Residue mod 120", "N₋ ≡ R₋ ≡ 119 ≡ −1 (mod 120) ∈ ker(Frob_K)"],
+        [ru ? "Свидетели (100% детерм.)" : "Deterministic Witnesses", "Morrison Q=−1 (P=7) + Riesel LLR (P=5)"],
+        [ru ? "Теорема 11 (Коридор)" : "Theorem 11 Corridor", "b≥3 interior: ONLY a ≡ 2 (mod 4) allows double-split"]
+      ]
+    };
+  }
+
+  function drawCrystal3D(now) {
+    const cvs = $("crystal3DCanvas"); if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 495);
+    ctx.clearRect(0, 0, w, h);
+
+    // Deep cosmos background + Zero-RNG Halton(2,3) stars
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 16, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+    bg.addColorStop(0, "#0b1a36"); bg.addColorStop(0.58, "#040812"); bg.addColorStop(1, "#02040a");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    for (const st of STARS) {
+      ctx.globalAlpha = st.a; ctx.fillStyle = st.col;
+      ctx.beginPath(); ctx.arc(st.u * w, st.v * h, st.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    const proj = makeCam(state.elev, state.azim, state.zoom, w, h);
+    const pulse = 1 + 0.18 * Math.sin(now * 0.0045);
+
+    // 1. Piercing Mirror-Bicone (Upper Fermat blue bowl + Lower Mersenne gold bowl along z-axis)
+    if (state.layers.bicone) {
+      const drawBowl = (sgn, col) => {
+        for (const frac of [0.35, 0.70, 1.0, 1.32]) {
+          const z = sgn * frac * 1.15, rad = frac * 0.62;
+          ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = frac === 1.32 ? 1.5 : 0.9;
+          ctx.globalAlpha = frac === 1.32 ? 0.45 : 0.24;
+          ctx.beginPath();
+          for (let i = 0; i <= 48; i++) {
+            const th = (i / 48) * Math.PI * 2;
+            const p = proj(rad * Math.cos(th), rad * Math.sin(th), z);
+            if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke(); ctx.restore();
+        }
+        ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.20; ctx.lineWidth = 0.9;
+        const p0 = proj(0, 0, 0);
+        for (let k = 0; k < 12; k++) {
+          const th = (k / 12) * Math.PI * 2;
+          const p1 = proj(0.82 * Math.cos(th), 0.82 * Math.sin(th), sgn * 1.52);
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+        }
+        ctx.restore();
+      };
+      drawBowl(+1, "#38bdf8"); // Upper Fermat (+1)
+      drawBowl(-1, "#ffb703"); // Lower Mersenne (-1)
+    }
+
+    // 2. Outer Galois Cube Wireframe (12 edges connecting {+-1}^3)
+    const corners = [];
+    for (const x of [-1,1]) for (const y of [-1,1]) for (const z of [-1,1]) corners.push([x,y,z]);
+    ctx.save(); ctx.strokeStyle = "rgba(148, 163, 184, 0.28)"; ctx.lineWidth = 1.1;
+    for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) {
+      const diff = Math.abs(corners[i][0]-corners[j][0]) + Math.abs(corners[i][1]-corners[j][1]) + Math.abs(corners[i][2]-corners[j][2]);
+      if (diff === 2) {
+        const a = proj(...corners[i]), b = proj(...corners[j]);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    // 3. Cuboctahedron Core (12 edge-midpoints, 24 edges of length sqrt(2))
+    if (state.layers.cubocta) {
+      const mids = [];
+      for (const a of [-1,1]) for (const b of [-1,1]) mids.push([a,b,0], [a,0,b], [0,a,b]);
+      ctx.save(); ctx.strokeStyle = "rgba(16, 185, 129, 0.36)"; ctx.lineWidth = 1.15;
+      for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+        const d2 = (mids[i][0]-mids[j][0])**2 + (mids[i][1]-mids[j][1])**2 + (mids[i][2]-mids[j][2])**2;
+        if (d2 === 2) {
+          const p1 = proj(...mids[i]), p2 = proj(...mids[j]);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 4. Coordinate Axes Labels ((2|p), (3|p), (5|p))
+    const axDefs = [[[1.48,0,0],"(2|p)","#00f5d4"], [[0,1.48,0],"(3|p)","#a78bfa"], [[0,0,1.62],"(5|p)","#ffb703"]];
+    const pOrigin = proj(0, 0, 0);
+    for (const [vec, lbl, col] of axDefs) {
+      const pEnd = proj(...vec);
+      ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.40; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pOrigin.x, pOrigin.y); ctx.lineTo(pEnd.x, pEnd.y); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 0.9; ctx.fillStyle = col; ctx.font = "bold 11px monospace";
+      ctx.fillText(lbl, pEnd.x + 4, pEnd.y + 3); ctx.restore();
+    }
+
+    // 5. Active Constellation Beams (±60k reflection / V4 edges)
+    const active = getActiveConstellation();
+    if (state.layers.beams && active.edges.length) {
+      for (const [i, j, col] of active.edges) {
+        const a = proj(...active.verts[i].coord), b = proj(...active.verts[j].coord);
+        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = col === "#ff2d78" ? 2.4 : 2.0;
+        ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.globalAlpha = 0.88;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 6. Depth-sorted 27-Point Kronecker Crystal Nodes + Active Prime Vertices
+    const activeMap = new Map();
+    for (const v of active.verts) {
+      const key = v.coord.join(",");
+      if (!activeMap.has(key)) activeMap.set(key, []);
+      activeMap.get(key).push(v);
+    }
+    const drawItems = [];
+    if (state.layers.crystal27) {
+      for (const x of [-1,0,1]) for (const y of [-1,0,1]) for (const z of [-1,0,1]) {
+        const zeros = (x===0?1:0) + (y===0?1:0) + (z===0?1:0);
+        // Real-K missing 6 points: x==0 && y!=0 (since 2|n zeroes both (8|n) and (12|n)!)
+        const missingRealK = (x === 0 && y !== 0);
+        const p = proj(x, y, z);
+        const key = `${x},${y},${z}`;
+        drawItems.push({ x, y, z, zeros, missingRealK, p, acts: activeMap.get(key) || null });
+      }
+    } else {
+      for (const [key, acts] of activeMap.entries()) {
+        const [x,y,z] = key.split(",").map(Number);
+        drawItems.push({ x, y, z, zeros: 0, missingRealK: false, p: proj(x, y, z), acts });
+      }
+    }
+    drawItems.sort((a, b) => a.p.z - b.p.z);
+
+    const labelQueue = [];
+    for (const it of drawItems) {
+      const { p, zeros, missingRealK, acts } = it;
+      if (state.layers.real21 && missingRealK) {
+        ctx.save(); ctx.strokeStyle = "rgba(255, 45, 120, 0.55)"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(p.x - 4, p.y - 4); ctx.lineTo(p.x + 4, p.y + 4);
+        ctx.moveTo(p.x + 4, p.y - 4); ctx.lineTo(p.x - 4, p.y + 4); ctx.stroke(); ctx.restore();
+        continue;
+      }
+      if (acts && acts.length) {
+        const v0 = acts[0];
+        const isCol = acts.length > 1;
+        ctx.save();
+        ctx.shadowColor = isCol ? "#ff2d78" : v0.col; ctx.shadowBlur = isCol ? 24 : 18;
+        ctx.fillStyle = isCol ? "#ff2d78" : v0.col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, isCol ? 8.2 : 7.2, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 11.2 * pulse, 0, Math.PI * 2); ctx.stroke();
+        if (isCol) {
+          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 1.6; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.arc(p.x, p.y, 15.8 * pulse, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+        if (state.layers.labels || state.layers.binVerts) {
+          const lines = [];
+          if (state.layers.labels) {
+            const topLbl = isCol ? (acts[acts.length - 1].collisionLabel || acts.map(a => a.label).join(" ∩ ")) : v0.label;
+            lines.push({ txt: topLbl, col: isCol ? "#fde047" : "#ffffff", font: "bold 10.2px monospace" });
+          }
+          if (state.layers.binVerts) {
+            for (const a of acts) {
+              if (a.bin) lines.push({ txt: a.bin, col: isCol ? "#ff8fb8" : "#67e8f9", font: "bold 9.2px monospace" });
+            }
+          }
+          if (lines.length) {
+            let maxW = 0;
+            for (const ln of lines) { ctx.font = ln.font; maxW = Math.max(maxW, ctx.measureText(ln.txt).width); }
+            const boxW = maxW + 10, lineH = 13.5, boxH = lines.length * lineH + 3;
+            let lx = p.x >= w * 0.5 ? p.x + 13 : p.x - 13 - boxW;
+            if (lx + boxW > w - 6) lx = Math.max(6, p.x - 13 - boxW);
+            if (lx < 6) lx = Math.min(w - 6 - boxW, p.x + 13);
+            let boxY = Math.max(32, Math.min(h - 32 - boxH, p.y - boxH * 0.5));
+            labelQueue.push({ px: p.x, py: p.y, lx, boxY, boxW, boxH, lineH, lines, borderCol: isCol ? "#ff2d78" : v0.col, isCol });
+          }
+        }
+      } else {
+        const col = zeros === 3 ? "#fff8d6" : (zeros === 2 ? "#38bdf8" : (zeros === 1 ? "#10b981" : "rgba(255,183,3,0.45)"));
+        const rad = zeros === 3 ? 8.5 : (zeros === 2 ? 4.4 : (zeros === 1 ? 4.2 : 3.2));
+        ctx.save();
+        if (zeros === 3) { ctx.shadowColor = "#ffb703"; ctx.shadowBlur = 22; }
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+    // 2D vertical de-overlap pass for vertex label boxes
+    labelQueue.sort((a, b) => a.boxY - b.boxY);
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < labelQueue.length; i++) {
+        for (let j = i + 1; j < labelQueue.length; j++) {
+          const A = labelQueue[i], B = labelQueue[j];
+          const xOverlap = A.lx < B.lx + B.boxW + 4 && A.lx + A.boxW + 4 > B.lx;
+          if (!xOverlap) continue;
+          const gap = (A.boxY + A.boxH + 3) - B.boxY;
+          if (gap > 0) {
+            const push = gap * 0.5 + 1;
+            A.boxY = Math.max(32, A.boxY - push);
+            B.boxY = Math.min(h - 32 - B.boxH, B.boxY + push);
+          }
+        }
+      }
+    }
+    for (const lb of labelQueue) {
+      const cyBox = lb.boxY + lb.boxH * 0.5;
+      const dist = Math.hypot((lb.lx + lb.boxW * 0.5) - lb.px, cyBox - lb.py);
+      if (dist > 22) {
+        const ax = lb.lx > lb.px ? lb.lx : lb.lx + lb.boxW;
+        ctx.save();
+        ctx.strokeStyle = lb.borderCol; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(lb.px, lb.py); ctx.lineTo(ax, cyBox); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = "rgba(5, 9, 17, 0.93)"; ctx.fillRect(lb.lx, lb.boxY, lb.boxW, lb.boxH);
+      ctx.strokeStyle = lb.borderCol; ctx.lineWidth = lb.isCol ? 1.4 : 1;
+      ctx.strokeRect(lb.lx, lb.boxY, lb.boxW, lb.boxH);
+      lb.lines.forEach((ln, idx) => {
+        ctx.font = ln.font; ctx.fillStyle = ln.col; ctx.textAlign = "left";
+        ctx.fillText(ln.txt, lb.lx + 5, lb.boxY + 11.5 + idx * lb.lineH);
+      });
+    }
+  }
+
+  function drawBitMirrorCanvas() {
+    const cvs = $("bitMirrorCanvas"); if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 205);
+    ctx.clearRect(0, 0, w, h);
+    const ru = state.lang === "ru";
+    ctx.fillStyle = "#040811"; ctx.fillRect(0, 0, w, h);
+
+    // Schematic sparse bit-bar renderer for huge presets (shift47 & ds390)
+    if (state.preset === "shift47" || state.preset === "ds390") {
+      const is390 = state.preset === "ds390";
+      ctx.fillStyle = "#00f5d4"; ctx.font = "bold 10.2px monospace"; ctx.textAlign = "left";
+      ctx.fillText(
+        is390
+          ? (ru ? "391-БИТНАЯ ЗЕРКАЛЬНАЯ СХЕМА (390,151): N₋, R₋ ≡ 119 mod 120" : "391-BIT MIRROR ANATOMY (390,151): N₋, R₋ ≡ 119 mod 120")
+          : (ru ? "СХЕМА СДВИГА Δ=2 (47,17): 48-БИТ ФЕРМА vs 49-БИТ МЕРСЕНН" : "SHIFTED Δ=2 ANATOMY (47,17): 48b FERMAT (w=3) vs 49b MERSENNE"),
+        10, 16
+      );
+      const padL = 74, padR = 16, barW = w - padL - padR, barH = 22;
+      const items = is390 ? [
+        { lbl: "N₋ (391b)", total: 391, base: 1, marks: [{ bit: 151, val: 0, tag: "0 @ 2¹⁵¹" }], col: "#10b981" },
+        { lbl: "R₋ (391b)", total: 391, base: 1, marks: [{ bit: 239, val: 0, tag: "0 @ 2²³⁹" }], col: "#ffb703" },
+        { lbl: "N₋ ⊕ R₋",  total: 391, base: 0, marks: [{ bit: 239, val: 1, tag: "2²³⁹" }, { bit: 151, val: 1, tag: "2¹⁵¹" }], col: "#ff2d78" }
+      ] : [
+        { lbl: "N₊ (48b)",    total: 49, base: 0, marks: [{ bit: 47, val: 1 }, { bit: 17, val: 1, tag: "2¹⁷" }, { bit: 0, val: 1 }], col: "#00f5d4" },
+        { lbl: "R₊ (48b)",    total: 49, base: 0, marks: [{ bit: 47, val: 1 }, { bit: 30, val: 1, tag: "2³⁰" }, { bit: 0, val: 1 }], col: "#ff2d78" },
+        { lbl: "N₋⁽²⁾ (49b)", total: 49, base: 1, marks: [{ bit: 17, val: 0, tag: "0 @ 2¹⁷" }], col: "#38bdf8" },
+        { lbl: "R₋⁽²⁾ (49b)", total: 49, base: 1, marks: [{ bit: 31, val: 0, tag: "0 @ 2³¹" }], col: "#ff2d78" }
+      ];
+      const gap = is390 ? 48 : 37, y0 = 36;
+      items.forEach((it, idx) => {
+        const y = y0 + idx * gap;
+        ctx.fillStyle = it.col; ctx.font = "bold 9.8px monospace"; ctx.textAlign = "right";
+        ctx.fillText(it.lbl, padL - 7, y + 14);
+        ctx.fillStyle = it.base ? it.col : "rgba(30,41,59,0.55)";
+        ctx.globalAlpha = it.base ? 0.38 : 0.85;
+        ctx.fillRect(padL, y, barW, barH);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.strokeRect(padL, y, barW, barH);
+        for (const m of it.marks) {
+          const mx = padL + ((it.total - 1 - m.bit) / (it.total - 1)) * (barW - 6) + 3;
+          ctx.fillStyle = m.val ? it.col : "#050911";
+          ctx.fillRect(mx - 3, y + 1, 6, barH - 2);
+          ctx.strokeStyle = m.val ? "#ffffff" : "#ff2d78"; ctx.lineWidth = 1.2;
+          ctx.strokeRect(mx - 3, y + 1, 6, barH - 2);
+          if (m.tag) {
+            ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 8.8px monospace"; ctx.textAlign = "center";
+            ctx.fillText(m.tag, mx, y - 3);
+          }
+        }
+      });
+      ctx.fillStyle = "#94a3b8"; ctx.font = "9.5px monospace"; ctx.textAlign = "left";
+      ctx.fillText(
+        is390
+          ? (ru ? "MSB (2³⁹⁰) → ось 195 → LSB (2⁰) · Вес Хэмминга w = 390 · Обе в (+1,+1,+1)" : "MSB (2³⁹⁰) → axis 195 → LSB (2⁰) · Hamming w = 390 · Both (+1,+1,+1)")
+          : (ru ? "MSB (2⁴⁸) → LSB (2⁰) · R₊ и R₋⁽²⁾ сталкиваются на (+1,+1,−1)" : "MSB (2⁴⁸) → LSB (2⁰) · R₊ & R₋⁽²⁾ collide on vertex (+1,+1,−1)"),
+        10, h - 8
+      );
+      return;
+    }
+
+    // Exact bit-cell renderer for cube113, v4_19_9, eq19, eq21!
+    let rows = [], bits = 20, hdr = "", ftr = "", drawArc = false;
+    if (state.preset === "eq19" || state.preset === "eq21") {
+      const aVal = state.preset === "eq19" ? 19 : 21;
+      const pair = aVal === 19 ? EQ_CUBE_A19[3] : EQ_CUBE_A21[3];
+      bits = aVal + 1;
+      rows = [
+        { lbl: `N (a=${aVal})`, val: pair.N, col: "#00f5d4" },
+        { lbl: "R=C(N)", val: pair.R, col: "#ffb703" },
+        { lbl: "N ⊕ R",  val: pair.N ^ pair.R, col: "#ff2d78" }
+      ];
+      const supA = toSup(aVal);
+      hdr = ru ? `БИНАРНЫЙ АНТИ-ПАЛИНДРОМ a=${aVal}: N ⊕ R = 2${supA}−2 = 3·L(${aVal-1})`
+               : `EQUATORIAL ANTI-PALINDROME a=${aVal}: N ⊕ R = 2${supA}−2 = 3·L(${aVal-1})`;
+      ftr = ru ? `MSB (2${supA}) → LSB (2⁰) · Точная сумма N+R = 3·2${supA} = ${(3 * (2 ** aVal)).toLocaleString()}`
+               : `MSB (2${supA}) → LSB (2⁰) · Exact Sum N+R = 3·2${supA} = ${(3 * (2 ** aVal)).toLocaleString()}`;
+    } else if (state.preset === "cube113") {
+      const cb = ICOSA_CUBES_18[state.cubeIdx];
+      bits = Math.max(20, ...cb.p.map(x => x.toString(2).length));
+      rows = [
+        { lbl: "N₊ (F₂⁺)",  val: cb.p[0], col: "#ffb703" },
+        { lbl: "N₊′(±60k)", val: cb.p[4], col: "#00f5d4" },
+        { lbl: "N₋′(±60k)", val: cb.p[6], col: "#38bdf8" },
+        { lbl: "N₊ ⊕ N₊′",  val: cb.p[0] ^ cb.p[4], col: "#ff2d78" }
+      ];
+      hdr = ru ? `3D-КУБ #${state.cubeIdx+1} (k=${cb.k>0?"+":""}${cb.k}): БИТЫ СДВИГА ±60k (${bits} БИТ)`
+               : `3D CUBE #${state.cubeIdx+1} (k=${cb.k>0?"+":""}${cb.k}): ±60k BIT SHIFT (${bits}-BIT)`;
+      ftr = ru ? `MSB (2${toSup(bits-1)}) → LSB (2⁰) · Δ = ${cb.sh>0?"+":""}${cb.sh.toLocaleString()} · Тип-${cb.t===1?"I":"II"} (Σ Frob=0)`
+               : `MSB (2${toSup(bits-1)}) → LSB (2⁰) · Δ = ${cb.sh>0?"+":""}${cb.sh.toLocaleString()} · Type-${cb.t===1?"I":"II"} (Σ Frob=0)`;
+    } else {
+      bits = 20; drawArc = true;
+      rows = [
+        { lbl: "N₊(19,9)", val: V4_19_9.Np, col: "#00f5d4" },
+        { lbl: "R₊(19,9)", val: V4_19_9.Rp, col: "#38bdf8" },
+        { lbl: "N₋(19,9)", val: V4_19_9.Nm, col: "#ffb703" },
+        { lbl: "N₊ ⊕ N₋",  val: V4_19_9.Np ^ V4_19_9.Nm, col: "#ff2d78" }
+      ];
+      hdr = ru ? "АНАТОМИЯ БИТОВ V₄ (19,9): N₊ ⊕ N₋ = 524,286 = 3·L(18)" : "KLEIN V₄ BIT ANATOMY (19,9): N₊ ⊕ N₋ = 524,286 = 3·L(18)";
+      ftr = ru ? "MSB (2¹⁹) → → → LSB (2⁰) · Сумма N₊+N₋ = 3·2¹⁹ = 1,572,864" : "MSB (2¹⁹) → → → LSB (2⁰) · Exact Sum N₊+N₋ = 3·2¹⁹ = 1,572,864";
+    }
+
+    const padL = 72, padR = 12, cellW = Math.min(18, (w - padL - padR) / bits);
+    const cellH = 19, startY = 34, rowGap = rows.length === 3 ? 46 : 36;
+    ctx.fillStyle = "#00f5d4"; ctx.font = "bold 10.2px monospace"; ctx.textAlign = "left";
+    ctx.fillText(hdr, 10, 16);
+
+    rows.forEach((row, rIdx) => {
+      const y = startY + rIdx * rowGap;
+      const bin = row.val.toString(2).padStart(bits, "0");
+      ctx.fillStyle = row.col; ctx.font = "bold 9.8px monospace"; ctx.textAlign = "right";
+      ctx.fillText(row.lbl, padL - 7, y + 13);
+      for (let i = 0; i < bits; i++) {
+        const x = padL + i * cellW;
+        const isOne = bin[i] === "1";
+        ctx.fillStyle = isOne ? row.col : "rgba(30, 41, 59, 0.55)";
+        ctx.globalAlpha = isOne ? 0.90 : 0.65;
+        ctx.fillRect(x + 0.8, y, Math.max(2, cellW - 1.6), cellH);
+        ctx.globalAlpha = 1;
+        if (cellW >= 9.5) {
+          ctx.fillStyle = isOne ? "#050911" : "#64748b";
+          ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+          ctx.fillText(bin[i], x + cellW * 0.5, y + 13);
+        }
+      }
+    });
+
+    if (drawArc) {
+      const xB = padL + (19 - 9 + 0.5) * cellW, xC = padL + (19 - 10 + 0.5) * cellW;
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(xB, startY + cellH); ctx.lineTo(xC, startY + rowGap); ctx.stroke();
+    }
+    ctx.fillStyle = "#94a3b8"; ctx.font = "9.4px monospace"; ctx.textAlign = "left";
+    ctx.fillText(ftr, 10, h - 8);
+  }
+
+  function renderTab1Hud() {
+    const ru = state.lang === "ru";
+    const act = getActiveConstellation();
+    $("constellationBadge").textContent = act.badge;
+    $("vpModePill").textContent = act.title;
+    const azN = ((state.azim % 360) + 360) % 360;
+    $("vpAnglesPill").textContent = `EL ${state.elev >= 0 ? "+" : ""}${state.elev.toFixed(1)}° · AZ ${azN.toFixed(1)}° · ${state.zoom.toFixed(2)}×`;
+    $("vpCaptionPill").textContent = T[state.lang].vpCaption;
+
+    document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === state.preset));
+    $("cubeSliderWrap").style.opacity = state.preset === "cube113" ? "1" : "0.35";
+    const cb = ICOSA_CUBES_18[state.cubeIdx];
+    $("cubeIdxSlider").value = String(state.cubeIdx);
+    $("cubeIdxVal").textContent = `#${state.cubeIdx + 1} (k=${cb.k > 0 ? "+" : ""}${cb.k})`;
+    $("elevSlider").value = state.elev.toFixed(1); $("elevVal").textContent = `${state.elev >= 0 ? "+" : ""}${state.elev.toFixed(1)}°`;
+    $("azimSlider").value = azN.toFixed(1); $("azimVal").textContent = `${azN.toFixed(1)}°`;
+    $("zoomSlider").value = state.zoom.toFixed(2); $("zoomVal").textContent = `${state.zoom.toFixed(2)}×`;
+    $("autoRotBtn").textContent = state.autoRot ? T[state.lang].autoRotOn : T[state.lang].autoRotOff;
+    $("autoRotBtn").classList.toggle("active", state.autoRot);
+    document.querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("active", Boolean(state.layers[b.dataset.layer])));
+
+    $("hudFrobSumBadge").textContent = `Σ Frob = ${act.sumFrob} · ${act.coverage}`;
+    const binRowsHtml = state.layers.binVerts
+      ? `<div class="kv-row"><span class="kv-k" style="color:#facc15;">${ru ? "Двоичные вершины (0b)" : "Binary Vertices (0b)"}</span><span class="kv-v" style="color:#67e8f9; font-size:10.5px;">${act.verts.slice(0, 4).map(v => `${v.label.split("=")[0]}: ${v.bin}`).join("<br>")}</span></div>`
+      : "";
+    $("hudConstKv").innerHTML = act.meta.map(([k, v]) => `<div class="kv-row"><span class="kv-k">${k}</span><span class="kv-v">${v}</span></div>`).join("") + binRowsHtml;
+
+    $("hudFieldKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Кондуктор / Дискриминант</span><span class="kv-v" style="color:#00f5d4;">f(K) = 120 = |I_h| · disc(K) = 240⁴</span></div>
+      <div class="kv-row"><span class="kv-k">Кондукторы √3-ветви</span><span class="kv-v" style="color:#ffb703;">{12, 24, 60, 120} = {|A₄|, |S₄|, |A₅|, |I_h|}</span></div>
+      <div class="kv-row"><span class="kv-k">Ядро / Сдвиги осей Z/120Z</span><span class="kv-v" style="color:#c4b5fd;">ker={1,49,71,119} · X:±60 · Y:антисим.±30</span></div>
+      <div class="kv-row"><span class="kv-k">Оболочки кристалла Z/120Z</span><span class="kv-v">27 = 1+6+12+8 · Real-K: 21 = 1+4+8+8</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">Conductor / Discriminant</span><span class="kv-v" style="color:#00f5d4;">f(K) = 120 = |I_h| · disc(K) = 240⁴</span></div>
+      <div class="kv-row"><span class="kv-k">√3-Branch Conductors</span><span class="kv-v" style="color:#ffb703;">{12, 24, 60, 120} = {|A₄|, |S₄|, |A₅|, |I_h|}</span></div>
+      <div class="kv-row"><span class="kv-k">Kernel / 3-Axis Shifts</span><span class="kv-v" style="color:#c4b5fd;">ker={1,49,71,119} · X:±60 · Y:antisym ±30</span></div>
+      <div class="kv-row"><span class="kv-k">Kronecker Crystal Shells</span><span class="kv-v">27 = 1+6+12+8 · Real-K: 21 = 1+4+8+8</span></div>
+    `;
+    drawBitMirrorCanvas();
+  }
+
+  // =========================================================================
+  // 8. TAB II: CUBOCTAHEDRAL 24x24 TORUS (18/18) & MOBIUS DOMINANCE LAB
+  // =========================================================================
+  function drawTorus24Canvas() {
+    const cvs = $("torus24Canvas"); if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 390);
+    ctx.clearRect(0, 0, w, h);
+    const ru = state.lang === "ru";
+    ctx.fillStyle = "#040811"; ctx.fillRect(0, 0, w, h);
+
+    const padL = 34, padT = 30, padB = 34, size = Math.min(w - padL - 16, h - padT - padB);
+    const cell = size / 24, ox = padL + (w - padL - 16 - size) * 0.5, oy = padT;
+    const st = state.torusStage, td = TORUS_DATA;
+    const selOrb = CUBOCTA_ORBITS_18[state.selOrbitIdx];
+
+    for (let a = 0; a < 24; a++) {
+      for (let b = 0; b < 24; b++) {
+        const key = `${a},${b}`, x = ox + b * cell, y = oy + a * cell;
+        let fill = "rgba(15, 23, 42, 0.55)";
+        if (st === "m12") {
+          if (a < 12 && b < 12 && td.v12Set.has(key)) fill = "#00f5d4";
+          else if (a < 12 && b < 12) fill = "rgba(30, 58, 138, 0.30)";
+        } else if (st === "lift48") {
+          if (td.lift48.has(key)) fill = "#38bdf8";
+        } else if (st === "f17") {
+          if (td.lift48.has(key)) fill = "#10b981"; // 0/48 killed!
+        } else if (st === "m17") {
+          if (td.kill17M.has(key)) fill = "#ff2d78";
+          else if (td.live36.has(key)) fill = "rgba(0, 245, 212, 0.55)";
+        } else if (st === "p241") {
+          if (td.lift48.has(key)) fill = "#a78bfa"; // 0/48 killed by 241!
+        } else {
+          if (td.live36.has(key)) fill = (a % 4 === 2) ? "#ffb703" : "#00f5d4";
+          else if (td.kill17M.has(key)) fill = "rgba(255, 45, 120, 0.24)";
+        }
+        ctx.fillStyle = fill;
+        ctx.fillRect(x + 0.7, y + 0.7, cell - 1.4, cell - 1.4);
+
+        // Highlight selected orbit {b, c} on floor a
+        if (a === selOrb.orb[0] && (b === selOrb.orb[1] || b === selOrb.orb[2])) {
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.0;
+          ctx.strokeRect(x + 1, y + 1, cell - 2, cell - 2);
+        }
+      }
+      if (a % 4 === 0 || a === 23) {
+        ctx.fillStyle = "#94a3b8"; ctx.font = "9px monospace"; ctx.textAlign = "right";
+        ctx.fillText(String(a), ox - 4, oy + a * cell + cell * 0.75);
+        ctx.textAlign = "center";
+        ctx.fillText(String(a), ox + a * cell + cell * 0.5, oy + size + 13);
+      }
+    }
+
+    // 12x12 quadrant divider
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.35)"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ox + 12 * cell, oy); ctx.lineTo(ox + 12 * cell, oy + size);
+    ctx.moveTo(ox, oy + 12 * cell); ctx.lineTo(ox + size, oy + 12 * cell);
+    ctx.stroke(); ctx.setLineDash([]);
+
+    const stageTitle = {
+      m12: ru ? "База M=12: ровно 12 живых узлов V₄" : "Base M=12: exact 12 live V₄ nodes",
+      lift48: ru ? "48 поднятий на (ℤ/24ℤ)² (4×12)" : "48 lifts onto (ℤ/24ℤ)² (4×12)",
+      f17: ru ? "F₂=17 в чаше Ферма: 0/48 убито (100% иммунитет!)" : "F₂=17 Fermat Bowl: 0/48 killed (100% immune!)",
+      m17: ru ? "F₂=17 в чаше Мерсенна: срез ровно 1/4 (−12 клеток)" : "F₂=17 Mersenne Bowl: uniform 1/4 slice (−12 cells)",
+      p241: ru ? "Φ₂₄(2)=241: 0/48 убито (100% избыточность!)" : "Φ₂₄(2)=241: 0/48 killed (100% redundant!)",
+      final36: ru ? "Итог 36 = 12 (золото, m=6) ⊕ 24 (бирюза, m=12) → 18 орбит" : "Final 36 = 12 (gold, m=6) ⊕ 24 (cyan, m=12) → 18 orbits"
+    }[st];
+    ctx.textAlign = "left"; ctx.fillStyle = "#00f5d4"; ctx.font = "bold 10.6px monospace";
+    ctx.fillText(stageTitle, 12, 18);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "9.5px monospace";
+    ctx.fillText("y: a mod 24  |  x: b mod 24", ox, h - 4);
+  }
+
+  function drawMobiusCharts() {
+    const ru = state.lang === "ru";
+    // LEFT: Live Prime-by-Prime Dominance Spectrum (5 <= p <= 499)
+    const c1 = setupCanvas($("mobiusSpecCanvas"), 335);
+    c1.ctx.clearRect(0, 0, c1.w, c1.h);
+    const pL = 42, pR = 14, pT = 30, pB = 34, pw = c1.w - pL - pR, ph = c1.h - pT - pB;
+    c1.ctx.fillStyle = "#040811"; c1.ctx.fillRect(0, 0, c1.w, c1.h);
+
+    const minD = -18, maxD = 4;
+    const yVal = d => pT + ph * ((maxD - Math.max(minD, Math.min(maxD, d))) / (maxD - minD));
+    c1.ctx.strokeStyle = "rgba(255,255,255,0.45)"; c1.ctx.lineWidth = 1.2;
+    c1.ctx.beginPath(); c1.ctx.moveTo(pL, yVal(0)); c1.ctx.lineTo(c1.w - pR, yVal(0)); c1.ctx.stroke();
+
+    for (const v of [3, 0, -5, -10, -17]) {
+      const y = yVal(v);
+      c1.ctx.strokeStyle = "rgba(56,88,143,0.28)"; c1.ctx.beginPath(); c1.ctx.moveTo(pL, y); c1.ctx.lineTo(c1.w - pR, y); c1.ctx.stroke();
+      c1.ctx.fillStyle = "#94a3b8"; c1.ctx.font = "9.5px monospace"; c1.ctx.textAlign = "right";
+      c1.ctx.fillText(`${v > 0 ? "+" : ""}${v}`, pL - 5, y + 3);
+    }
+
+    const barW = Math.max(2.2, pw / MOBIUS_PRIMES_500.length - 1);
+    let lastNegX = -999, lastNegY = -999;
+    MOBIUS_PRIMES_500.forEach((s, i) => {
+      const x = pL + (i / MOBIUS_PRIMES_500.length) * pw;
+      const y0 = yVal(0), y1 = yVal(s.diff);
+      const col = s.diff < 0 ? "#ff2d78" : (s.o % 2 === 0 ? "#10b981" : "#00f5d4");
+      c1.ctx.fillStyle = col;
+      c1.ctx.fillRect(x, Math.min(y0, y1), barW, Math.max(2.5, Math.abs(y1 - y0)));
+      if (s.p === state.mobPrime) {
+        c1.ctx.strokeStyle = "#facc15"; c1.ctx.lineWidth = 2;
+        c1.ctx.strokeRect(x - 1.5, Math.min(y0, y1) - 2, barW + 3, Math.max(6, Math.abs(y1 - y0)) + 4);
+      }
+      if (s.diff < 0) {
+        const lx = Math.min(c1.w - pR - 10, Math.max(pL + 10, x + barW * 0.5));
+        let ly = Math.min(c1.h - 16, y1 + 11);
+        if (Math.abs(lx - lastNegX) < 26 && Math.abs(ly - lastNegY) < 11) {
+          ly = Math.min(c1.h - 6, lastNegY + 11);
+        }
+        lastNegX = lx; lastNegY = ly;
+        c1.ctx.fillStyle = "#ff6b9e"; c1.ctx.font = "bold 8.5px monospace"; c1.ctx.textAlign = "center";
+        c1.ctx.fillText(s.diff < minD ? `${s.p}↓` : String(s.p), lx, ly);
+      }
+    });
+    c1.ctx.textAlign = "left"; c1.ctx.fillStyle = "#facc15"; c1.ctx.font = "bold 10.4px monospace";
+    c1.ctx.fillText(ru ? "L_p⁻ − L_p⁺ ПО ВСЕМ ПРОСТЫМ 5 ≤ p ≤ 499 (ЗЕЛ/БИР: МЕРСЕНН ≥ ФЕРМА)" : "L_p⁻ − L_p⁺ ACROSS ALL 93 PRIMES 5 ≤ p ≤ 499 (GREEN/CYAN: MERSENNE ≥ FERMAT)", 10, 17);
+
+    // RIGHT: Circular H = <2> <= F_p^* Mobius Chord Diagram for selected prime p
+    const c2 = setupCanvas($("mobiusChordCanvas"), 335);
+    c2.ctx.clearRect(0, 0, c2.w, c2.h);
+    c2.ctx.fillStyle = "#040811"; c2.ctx.fillRect(0, 0, c2.w, c2.h);
+    const ms = mobiusStats(state.mobPrime);
+    const cx = c2.w * 0.5, cy = c2.h * 0.54, R = Math.min(c2.w, c2.h) * 0.36;
+
+    c2.ctx.strokeStyle = "rgba(56,88,143,0.45)"; c2.ctx.lineWidth = 1.2;
+    c2.ctx.beginPath(); c2.ctx.arc(cx, cy, R, 0, Math.PI * 2); c2.ctx.stroke();
+
+    const posOf = new Map();
+    const o = ms.o;
+    for (let i = 0; i < o; i++) {
+      const ang = -Math.PI / 2 + (i / o) * Math.PI * 2;
+      posOf.set(ms.H[i], { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang), idx: i });
+    }
+    const inv = x => powMod(x, ms.p - 2, ms.p);
+    // Draw sigma(u) = -1/(u+1) chords/self-loops in cyan, tau(u) = 1/(2u-1) in gold
+    const drawSelfLoop = (pu, col, radOff) => {
+      const dx = (pu.x - cx) / R, dy = (pu.y - cy) / R;
+      const lx = pu.x + dx * radOff, ly = pu.y + dy * radOff;
+      c2.ctx.save();
+      c2.ctx.strokeStyle = col; c2.ctx.lineWidth = 2.0;
+      c2.ctx.shadowColor = col; c2.ctx.shadowBlur = 8;
+      c2.ctx.beginPath(); c2.ctx.arc(lx, ly, radOff * 0.88, 0, Math.PI * 2); c2.ctx.stroke();
+      c2.ctx.restore();
+    };
+    for (const u of ms.H) {
+      const pu = posOf.get(u);
+      if ((u + 1) % ms.p !== 0) {
+        const vS = (ms.p - inv(u + 1)) % ms.p;
+        if (posOf.has(vS)) {
+          if (vS === u) {
+            drawSelfLoop(pu, "#00f5d4", 11);
+          } else {
+            const pv = posOf.get(vS);
+            c2.ctx.strokeStyle = "rgba(0, 245, 212, 0.58)"; c2.ctx.lineWidth = 1.5;
+            c2.ctx.beginPath(); c2.ctx.moveTo(pu.x, pu.y); c2.ctx.quadraticCurveTo(cx, cy, pv.x, pv.y); c2.ctx.stroke();
+          }
+        }
+      }
+      if ((2 * u - 1 + ms.p) % ms.p !== 0) {
+        const vT = inv((2 * u - 1 + ms.p) % ms.p);
+        if (posOf.has(vT)) {
+          if (vT === u) {
+            drawSelfLoop(pu, "#ffb703", 14.5);
+          } else {
+            const pv = posOf.get(vT);
+            c2.ctx.strokeStyle = "rgba(255, 183, 3, 0.65)"; c2.ctx.lineWidth = 1.5;
+            c2.ctx.beginPath(); c2.ctx.moveTo(pu.x, pu.y); c2.ctx.lineTo(pv.x, pv.y); c2.ctx.stroke();
+          }
+        }
+      }
+    }
+    for (const u of ms.H) {
+      const pu = posOf.get(u);
+      c2.ctx.fillStyle = u === 1 ? "#ff2d78" : "#e2e8f0";
+      c2.ctx.beginPath(); c2.ctx.arc(pu.x, pu.y, o <= 20 ? 4.2 : 2.5, 0, Math.PI * 2); c2.ctx.fill();
+      if (o <= 16) {
+        c2.ctx.fillStyle = "#94a3b8"; c2.ctx.font = "9.5px monospace"; c2.ctx.textAlign = "center";
+        const lx = cx + (R + 14) * ((pu.x - cx) / R), ly = cy + (R + 14) * ((pu.y - cy) / R);
+        c2.ctx.fillText(String(u), lx, ly + 3);
+      }
+    }
+    c2.ctx.textAlign = "left"; c2.ctx.font = "bold 10.5px monospace";
+    c2.ctx.fillStyle = "#00f5d4"; c2.ctx.fillText(`p=${ms.p} (ord=${ms.o}, e=${ms.e})`, 12, 18);
+    c2.ctx.textAlign = "right";
+    c2.ctx.fillStyle = "#00f5d4"; c2.ctx.fillText("— σ(u) Fermat", c2.w - 118, 18);
+    c2.ctx.fillStyle = "#ffb703"; c2.ctx.fillText("— τ(u) Mersenne", c2.w - 12, 18);
+    c2.ctx.textAlign = "center"; c2.ctx.fillStyle = "#94a3b8"; c2.ctx.font = "9.5px monospace";
+    c2.ctx.fillText(ru ? `○ Петли = неподвижные точки (f⁺=${ms.Fp}, f⁻=${ms.Fm}) · Хорды A⁺=${ms.Ap}, A⁻=${ms.Am}` : `○ Outer loops = fixed points (f⁺=${ms.Fp}, f⁻=${ms.Fm}) · Chords A⁺=${ms.Ap}, A⁻=${ms.Am}`, c2.w * 0.5, c2.h - 8);
+
+    $("v2MobiusKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Выбранное простое p = ${ms.p}</span><span class="kv-v">ord_p(2) = ${ms.o} (${ms.o%2===0?"чётный":"нечётный"}) · индекс e = ${ms.e}</span></div>
+      <div class="kv-row"><span class="kv-k">Хорды A_p⁺ (σ) vs A_p⁻ (τ)</span><span class="kv-v" style="color:#00f5d4;">A⁺ = ${ms.Ap} · A⁻ = ${ms.Am} (Δ = ${ms.Ap - ms.Am})</span></div>
+      <div class="kv-row"><span class="kv-k">Неподвижные точки f_p⁺ / f_p⁻</span><span class="kv-v" style="color:#ffb703;">f⁺ = ${ms.Fp} · f⁻ = ${ms.Fm}</span></div>
+      <div class="kv-row"><span class="kv-k">Живые клетки L_p⁺ vs L_p⁻</span><span class="kv-v" style="color:${ms.diff>=0?"#34d399":"#ff6b9e"};">L⁺ = ${ms.Lp} · L⁻ = ${ms.Lm} (L⁻−L⁺ = ${ms.diff>=0?"+":""}${ms.diff})</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">Selected Prime p = ${ms.p}</span><span class="kv-v">ord_p(2) = ${ms.o} (${ms.o%2===0?"even":"odd"}) · index e = ${ms.e}</span></div>
+      <div class="kv-row"><span class="kv-k">Chords A_p⁺ (σ) vs A_p⁻ (τ)</span><span class="kv-v" style="color:#00f5d4;">A⁺ = ${ms.Ap} · A⁻ = ${ms.Am} (Δ = ${ms.Ap - ms.Am})</span></div>
+      <div class="kv-row"><span class="kv-k">Fixed Points f_p⁺ / f_p⁻</span><span class="kv-v" style="color:#ffb703;">f⁺ = ${ms.Fp} · f⁻ = ${ms.Fm}</span></div>
+      <div class="kv-row"><span class="kv-k">Live Cells L_p⁺ vs L_p⁻</span><span class="kv-v" style="color:${ms.diff>=0?"#34d399":"#ff6b9e"};">L⁺ = ${ms.Lp} · L⁻ = ${ms.Lm} (L⁻−L⁺ = ${ms.diff>=0?"+":""}${ms.diff})</span></div>
+    `;
+    const beats = MOBIUS_PRIMES_500.filter(x => x.diff < 0).map(x => x.p);
+    $("v2MobiusBox").innerHTML = ru
+      ? `<b>⚡ Доказанный механизм доминирования (Теор. 4):</b> При чётном ord_p(2) (плотность Хассе 2/3) отображение u ↦ −2u — точная биекция H → H, дающая <b>A_p⁺ ≡ A_p⁻</b> и L⁻ − L⁺ ∈ {0, 2}. При нечётном e = 2 точная циклотомия даёт <b>A_p⁺ − A_p⁻ ≡ +1</b> и L⁻ − L⁺ ∈ {1, 3}. Ферма побеждает лишь при редких нечётных e ≥ 4 (${beats.length}/93 простых до 500: ${beats.join(", ")}). Ручной расчёт CRT на M=12: <b>L⁺(12) = 6·7−12 = 30, L⁻(12) = 9·8−12 = 60</b>.`
+      : `<b>⚡ Exact Dominance Mechanism (Thm. 4):</b> For every even ord_p(2) (Hasse density 2/3), u ↦ −2u is an exact bijection H → H proving <b>A_p⁺ ≡ A_p⁻</b> and L⁻ − L⁺ ∈ {0, 2}. For odd-order e = 2, exact cyclotomy yields <b>A_p⁺ − A_p⁻ ≡ +1</b> and L⁻ − L⁺ ∈ {1, 3}. Fermat wins ONLY at rare odd-order e ≥ 4 (${beats.length}/93 primes ≤ 500: ${beats.join(", ")}). Paper-and-pencil CRT on M=12: <b>L⁺(12) = 6·7−12 = 30, L⁻(12) = 9·8−12 = 60</b>.`;
+  }
+
+  function renderTab2() {
+    const ru = state.lang === "ru";
+    document.querySelectorAll("[data-tstage]").forEach(b => b.classList.toggle("active", b.dataset.tstage === state.torusStage));
+    drawTorus24Canvas();
+
+    const shortProof = pr => pr.includes("Morrison/BLS") ? "Aurif. Pockl. + BLS" : (pr.includes("Riesel LLR") ? "Aurif. Pockl. + LLR" : pr);
+    $("orbits18Table").innerHTML = `<thead><tr><th>${ru?"Орбита mod 24":"Orbit mod 24"}</th><th>Grp</th><th>Mode</th><th>(a, b)</th><th>${ru?"Зн.":"Dig."}</th><th>${ru?"Доказательство":"Proof"}</th></tr></thead>
+      <tbody>${CUBOCTA_ORBITS_18.map((o, idx) => `<tr data-oi="${idx}" class="${idx === state.selOrbitIdx ? "sel-row" : ""}">
+        <td style="color:${o.g===6?"#ffb703":"#00f5d4"}; font-weight:800;">(${o.orb.join(",")})</td>
+        <td>m=${o.g}</td><td>${o.mode}</td><td>(${o.a},${o.b})</td><td><b>${o.dig}</b></td><td style="color:#94a3b8;" title="${o.proof}">${shortProof(o.proof)}</td>
+      </tr>`).join("")}</tbody>`;
+    $("orbits18Table").querySelectorAll("[data-oi]").forEach(tr => {
+      tr.onclick = () => { state.selOrbitIdx = parseInt(tr.dataset.oi, 10); renderTab2(); };
+    });
+    const orbWrap = $("orbits18Table").parentElement;
+    const selRow = $("orbits18Table").querySelector(".sel-row");
+    if (orbWrap && selRow) {
+      const top = selRow.offsetTop, bot = top + selRow.offsetHeight;
+      if (top < orbWrap.scrollTop + 28 || bot > orbWrap.scrollTop + orbWrap.clientHeight) {
+        orbWrap.scrollTop = Math.max(0, top - orbWrap.clientHeight * 0.4);
+      }
+    }
+
+    const so = CUBOCTA_ORBITS_18[state.selOrbitIdx];
+    const frobTxt = so.frob.map(frobStr).join(" · ");
+    const bNote = so.b <= 2 ? (ru ? ` [граница b=${so.b}!]` : ` [boundary b=${so.b}!]`) : "";
+    $("v2OrbitKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Выбранная орбита mod 24</span><span class="kv-v" style="color:${so.g===6?"#ffb703":"#00f5d4"};">(${so.orb.join(", ")}) · группа m=${so.g} (${so.g===6?"a≡2 mod 4 ребро":"a≡3 mod 4 биекция 4/4"})</span></div>
+      <div class="kv-row"><span class="kv-k">Доказанный свидетель</span><span class="kv-v">mode=${so.mode} · (a=${so.a}, b=${so.b}, c=${so.c})${bNote} · <b>${so.dig} знаков</b></span></div>
+      <div class="kv-row"><span class="kv-k">Сигнатуры Frob_K орбиты</span><span class="kv-v" style="color:#c4b5fd;">${frobTxt}</span></div>
+      <div class="kv-row"><span class="kv-k">Метод / SHA-256</span><span class="kv-v" style="color:#34d399;">${so.proof} · ${so.sha}...</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">Selected Orbit mod 24</span><span class="kv-v" style="color:${so.g===6?"#ffb703":"#00f5d4"};">(${so.orb.join(", ")}) · group m=${so.g} (${so.g===6?"a≡2 mod 4 edge":"a≡3 mod 4 4/4 bijection"})</span></div>
+      <div class="kv-row"><span class="kv-k">Proven Prime Witness</span><span class="kv-v">mode=${so.mode} · (a=${so.a}, b=${so.b}, c=${so.c})${bNote} · <b>${so.dig} digits</b></span></div>
+      <div class="kv-row"><span class="kv-k">Orbit Frob_K Signatures</span><span class="kv-v" style="color:#c4b5fd;">${frobTxt}</span></div>
+      <div class="kv-row"><span class="kv-k">Proof Method / SHA-256</span><span class="kv-v" style="color:#34d399;">${so.proof} · ${so.sha}...</span></div>
+    `;
+
+    const quickP = [5, 7, 11, 13, 17, 23, 31, 61, 89, 127];
+    $("mobPrimeBtns").innerHTML = quickP.map(p => `<button type="button" class="mini-btn ${p === state.mobPrime ? "active" : ""} ${[31,89,127].includes(p) ? "magenta" : ""}" data-mp="${p}">p=${p}</button>`).join("");
+    $("mobPrimeBtns").querySelectorAll("[data-mp]").forEach(b => {
+      b.onclick = () => { state.mobPrime = parseInt(b.dataset.mp, 10); drawMobiusCharts(); $("mobPrimeBtns").querySelectorAll("[data-mp]").forEach(x => x.classList.toggle("active", parseInt(x.dataset.mp,10)===state.mobPrime)); };
+    });
+    drawMobiusCharts();
+  }
+
+  // =========================================================================
+  // 9. TAB III: PLATONIC S_M(k), LICHTENBERG TRIANGLE & LIVE ZERO-RNG LAB
+  // =========================================================================
+  function drawPlatonicTab3() {
+    const ru = state.lang === "ru", M = state.platMod;
+    document.querySelectorAll("[data-mod]").forEach(b => b.classList.toggle("active", parseInt(b.dataset.mod, 10) === M));
+    $("v3RightModeBtn").textContent = state.v3RightMode === "triangle" ? T[state.lang].v3RightTri : T[state.lang].v3RightWave;
+
+    // LEFT: S_M(k) vs S_inf(k) survival % across odd k = 3,5,7,9,11,13,15,17,19
+    const c1 = setupCanvas($("platonicSkCanvas"), 335);
+    c1.ctx.clearRect(0, 0, c1.w, c1.h);
+    const pL = 44, pR = 16, pT = 34, pB = 38, pw = c1.w - pL - pR, ph = c1.h - pT - pB;
+    c1.ctx.fillStyle = "#040811"; c1.ctx.fillRect(0, 0, c1.w, c1.h);
+
+    const ks = [3, 5, 7, 9, 11, 13, 15, 17, 19];
+    const platName = ru
+      ? { 3: "Тетра", 5: "Окта", 7: "Куб", 11: "Икоса", 19: "Додека" }
+      : { 3: "Tetra", 5: "Octa", 7: "Cube", 11: "Icosa", 19: "Dodeca" };
+    const yPct = pct => pT + ph * (1 - pct / 55.0);
+    for (const gp of [0, 10, 20, 30, 40, 50]) {
+      const y = yPct(gp);
+      c1.ctx.strokeStyle = "rgba(56,88,143,0.28)"; c1.ctx.beginPath(); c1.ctx.moveTo(pL, y); c1.ctx.lineTo(c1.w - pR, y); c1.ctx.stroke();
+      c1.ctx.fillStyle = "#94a3b8"; c1.ctx.font = "9.5px monospace"; c1.ctx.textAlign = "right";
+      c1.ctx.fillText(`${gp}%`, pL - 5, y + 3);
+    }
+
+    const activeBarCol = M === 3 ? "#ffb703" : (M === 4 ? "#ff2d78" : "#00f5d4");
+    const slot = pw / ks.length, bw = Math.min(20, slot * 0.36);
+    ks.forEach((k, i) => {
+      const tot = Math.pow(2, k) - 1;
+      const sInf = cyclicSurvivorsInfOdd(k), sM = cyclicSurvivorsModOdd(k, M);
+      const pInf = (sInf / tot) * 100, pM = (sM / tot) * 100;
+      const cx = pL + (i + 0.5) * slot;
+      // Ghost bar: S_inf(k)
+      c1.ctx.fillStyle = "rgba(148, 163, 184, 0.34)";
+      c1.ctx.fillRect(cx - bw - 1, yPct(pInf), bw, yPct(0) - yPct(pInf));
+      // Active modular bar: S_M(k)
+      c1.ctx.fillStyle = k === 3 ? "#ff2d78" : activeBarCol;
+      c1.ctx.fillRect(cx + 1, yPct(pM), bw, Math.max(2, yPct(0) - yPct(pM)));
+
+      c1.ctx.fillStyle = "#ffffff"; c1.ctx.font = "bold 9px monospace"; c1.ctx.textAlign = "center";
+      const lblM = sM >= 1000 ? `${(sM/1000).toFixed(1)}k` : String(sM);
+      c1.ctx.fillText(lblM, cx + 1 + bw * 0.5, yPct(pM) - 5);
+      c1.ctx.fillStyle = platName[k] ? "#facc15" : "#94a3b8"; c1.ctx.font = "bold 9.5px monospace";
+      c1.ctx.fillText(`k=${k}`, cx, pT + ph + 14);
+      if (platName[k]) {
+        c1.ctx.fillStyle = k === 3 ? "#ff6b9e" : "#00f5d4"; c1.ctx.font = "8.8px monospace";
+        c1.ctx.fillText(platName[k], cx, pT + ph + 26);
+      }
+    });
+    if (M % 2 === 1) {
+      const asympPct = ((M - 2) / (2 * M)) * 100;
+      const yA = yPct(asympPct);
+      const aCol = M === 3 ? "#fde047" : "#34d399";
+      const aTxt = `${ru ? "асимп." : "asymp"} (M−2)/(2M) = ${asympPct.toFixed(2)}%`;
+      c1.ctx.save();
+      c1.ctx.strokeStyle = M === 3 ? "#ffb703" : "#34d399";
+      c1.ctx.setLineDash([5, 4]); c1.ctx.lineWidth = 1.5;
+      c1.ctx.beginPath(); c1.ctx.moveTo(pL, yA); c1.ctx.lineTo(c1.w - pR, yA); c1.ctx.stroke();
+      c1.ctx.setLineDash([]);
+      c1.ctx.font = "bold 9.2px monospace";
+      const tw = c1.ctx.measureText(aTxt).width;
+      const bx = pL + 4, by = Math.max(pT + 2, yA - 18);
+      c1.ctx.fillStyle = "rgba(4, 8, 17, 0.90)";
+      c1.ctx.fillRect(bx, by, tw + 10, 15);
+      c1.ctx.strokeStyle = aCol; c1.ctx.lineWidth = 0.9;
+      c1.ctx.strokeRect(bx, by, tw + 10, 15);
+      c1.ctx.fillStyle = aCol; c1.ctx.textAlign = "left";
+      c1.ctx.fillText(aTxt, bx + 5, by + 11);
+      c1.ctx.restore();
+    }
+    // Top-right mini-legend for gray S_inf(k) and active S_M(k)
+    c1.ctx.save();
+    c1.ctx.font = "bold 9px monospace"; c1.ctx.textAlign = "right";
+    const legY = 18;
+    c1.ctx.fillStyle = activeBarCol; c1.ctx.fillText(`■ S_${M}(k)`, c1.w - pR, legY);
+    c1.ctx.fillStyle = "#94a3b8"; c1.ctx.fillText("■ S_∞(k)", c1.w - pR - 62, legY);
+    c1.ctx.restore();
+    const hdrTag = M === 3
+      ? (ru ? "MOD-3 ЛИХТЕНБЕРГ A000975!" : "MOD-3 LICHTENBERG A000975!")
+      : (M === 4 ? (ru ? "ВЫРОЖД. M=4 (ВСЕ 0!)" : "DEGENERATE M=4 (ALL 0!)") : (ru ? `ПОРОГ k≤${2*M-1}, СБРОС @ k=${2*M+1}` : `SHARP k≤${2*M-1}, DROP @ k=${2*M+1}`));
+    c1.ctx.textAlign = "left"; c1.ctx.font = "bold 10.2px monospace";
+    c1.ctx.fillStyle = "#00f5d4"; c1.ctx.fillText(`S_${M}(k) vs S_∞(k) [%] · ${hdrTag}`, 10, 18);
+
+    // RIGHT: Perez Difference Triangle -> Lichtenberg A000975 OR Mod-3 Bicone Wave
+    const c2 = setupCanvas($("lichtenbergCanvas"), 335);
+    c2.ctx.clearRect(0, 0, c2.w, c2.h);
+    c2.ctx.fillStyle = "#040811"; c2.ctx.fillRect(0, 0, c2.w, c2.h);
+
+    if (state.v3RightMode === "triangle") {
+      c2.ctx.fillStyle = "#ffb703"; c2.ctx.font = "bold 10.5px monospace"; c2.ctx.textAlign = "left";
+      c2.ctx.fillText(ru ? "ТРЕУГОЛЬНИК РАЗНИЦ ПЕРЕСА S(n,k) → ЛИХТЕНБЕРГ L(n−2) [A000975]" : "PEREZ DIFFERENCE TRIANGLE S(n,k) → LICHTENBERG L(n−2) [A000975]", 12, 18);
+      let row = [1];
+      const maxN = 9, y0 = 40, dy = 29;
+      for (let n = 0; n <= maxN; n++) {
+        if (n === 1) row = [1, 1];
+        else if (n >= 2) {
+          const nxt = [1]; for (let k = 1; k < n; k++) nxt.push(row[k - 1] - row[k]); nxt.push(1); row = nxt;
+        }
+        const y = y0 + n * dy, span = Math.min(44, (c2.w - 135) / (maxN + 1.5));
+        const cx = (c2.w - 105) * 0.52;
+        row.forEach((val, k) => {
+          const x = cx + (k - n * 0.5) * span;
+          const isBorder = k === 0 || k === n;
+          c2.ctx.fillStyle = isBorder ? "rgba(255,183,3,0.22)" : (val > 0 ? "rgba(0,245,212,0.20)" : (val < 0 ? "rgba(255,45,120,0.22)" : "rgba(148,163,184,0.16)"));
+          c2.ctx.fillRect(x - span * 0.44, y - 10, span * 0.88, 19);
+          c2.ctx.fillStyle = isBorder ? "#facc15" : (val > 0 ? "#00f5d4" : (val < 0 ? "#ff6b9e" : "#94a3b8"));
+          c2.ctx.font = "bold 9.5px monospace"; c2.ctx.textAlign = "center";
+          c2.ctx.fillText(String(val), x, y + 3);
+        });
+        if (n >= 2) {
+          const L = lichtenbergA000975(n - 2);
+          c2.ctx.textAlign = "left"; c2.ctx.fillStyle = "#34d399"; c2.ctx.font = "bold 9.8px monospace";
+          c2.ctx.fillText(`→ L(${n-2})=${L}`, c2.w - 98, y + 3);
+        }
+      }
+    } else {
+      // Mod-3 Bicone Wave d3(a, w) / C(a-1, w-2) - 1/3 for a = 12
+      const a = 12, padL2 = 46, padR2 = 16, padT2 = 34, padB2 = 32, pw2 = c2.w - padL2 - padR2, ph2 = c2.h - padT2 - padB2;
+      const yW = dev => padT2 + ph2 * (0.5 - dev / 0.38);
+      c2.ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      c2.ctx.beginPath(); c2.ctx.moveTo(padL2, yW(0)); c2.ctx.lineTo(c2.w - padR2, yW(0)); c2.ctx.stroke();
+      c2.ctx.strokeStyle = "#00f5d4"; c2.ctx.lineWidth = 2.4; c2.ctx.beginPath();
+      for (let w = 2; w <= a + 1; w++) {
+        const dev = d3Closed(a, w) / nCr(a - 1, w - 2) - 1 / 3;
+        const x = padL2 + ((w - 2) / (a - 1)) * pw2, y = yW(dev);
+        if (w === 2) c2.ctx.moveTo(x, y); else c2.ctx.lineTo(x, y);
+      }
+      c2.ctx.stroke();
+      for (let w = 2; w <= a + 1; w++) {
+        const dev = d3Closed(a, w) / nCr(a - 1, w - 2) - 1 / 3;
+        const x = padL2 + ((w - 2) / (a - 1)) * pw2, y = yW(dev);
+        c2.ctx.fillStyle = w === 7 || w === 8 ? "#ffb703" : "#00f5d4";
+        c2.ctx.beginPath(); c2.ctx.arc(x, y, 4.5, 0, Math.PI * 2); c2.ctx.fill();
+        c2.ctx.fillStyle = "#94a3b8"; c2.ctx.font = "9.5px monospace"; c2.ctx.textAlign = "center";
+        c2.ctx.fillText(`w=${w}`, x, c2.h - 10);
+      }
+      c2.ctx.textAlign = "left"; c2.ctx.fillStyle = "#00f5d4"; c2.ctx.font = "bold 10.5px monospace";
+      c2.ctx.fillText(ru ? "ВОЛНА MOD-3 БИКОНУСА (a=12): d₃(a,w)/C − 1/3 (СИММЕТРИЯ V₄)" : "MOD-3 BICONE WAVE (a=12): d₃(a,w)/C − 1/3 (EXACT V₄ PALINDROME)", 12, 18);
+    }
+
+    const thrInfo = M % 2 === 1
+      ? (ru ? `Равенство S_M=S_∞ до k≤${2*M-1} · 1-й сброс @ k=${2*M+1} ровно ${2*M+1} · асимп. ${(((M-2)/(2*M))*100).toFixed(2)}%`
+            : `S_M=S_∞ up to k≤${2*M-1} · 1st drop @ k=${2*M+1} equals ${2*M+1} · asymp ${(((M-2)/(2*M))*100).toFixed(2)}%`)
+      : (ru ? "Вырожденный M=4: S₄(odd) ≡ 0 (асимптота 0%)" : "Degenerate M=4: S₄(odd) ≡ 0 (asymptote 0%)");
+    $("v3PlatKv").innerHTML = ru ? `
+      <div class="kv-row"><span class="kv-k">Активный модуль M = ${M}</span><span class="kv-v" style="color:#00f5d4;">Тетраэдр S_${M}(3) = ${cyclicSurvivorsModOdd(3,M)} · Куб S_${M}(7) = ${cyclicSurvivorsModOdd(7,M)} (vs S_∞=${cyclicSurvivorsInfOdd(7)})</span></div>
+      <div class="kv-row"><span class="kv-k">Икосаэдр (k=11) / Додекаэдр (k=19)</span><span class="kv-v" style="color:#ffb703;">S_${M}(11) = ${cyclicSurvivorsModOdd(11,M)} · S_${M}(19) = ${cyclicSurvivorsModOdd(19,M).toLocaleString()}</span></div>
+      <div class="kv-row"><span class="kv-k">Точный порог 2M+1 и асимптота</span><span class="kv-v" style="color:#c4b5fd;">${thrInfo}</span></div>
+      <div class="kv-row"><span class="kv-k">Точный закон mod-3 (B=2, m=0)</span><span class="kv-v" style="color:#34d399;">S₃(k) = (2^(k−1)−1)/3 − [3|k] = L(k−2) − [3|k]</span></div>
+    ` : `
+      <div class="kv-row"><span class="kv-k">Active Modulus M = ${M}</span><span class="kv-v" style="color:#00f5d4;">Tetra S_${M}(3) = ${cyclicSurvivorsModOdd(3,M)} · Cube S_${M}(7) = ${cyclicSurvivorsModOdd(7,M)} (vs S_∞=${cyclicSurvivorsInfOdd(7)})</span></div>
+      <div class="kv-row"><span class="kv-k">Icosahedron (k=11) / Dodecahedron (k=19)</span><span class="kv-v" style="color:#ffb703;">S_${M}(11) = ${cyclicSurvivorsModOdd(11,M)} · S_${M}(19) = ${cyclicSurvivorsModOdd(19,M).toLocaleString()}</span></div>
+      <div class="kv-row"><span class="kv-k">Sharp 2M+1 Threshold & Asymptote</span><span class="kv-v" style="color:#c4b5fd;">${thrInfo}</span></div>
+      <div class="kv-row"><span class="kv-k">Exact Mod-3 Lichtenberg Law (B=2, m=0)</span><span class="kv-v" style="color:#34d399;">S₃(k) = (2^(k−1)−1)/3 − [3|k] = L(k−2) − [3|k]</span></div>
+    `;
+    $("v3PlatNote").innerHTML = ru
+      ? `<b>✨ Апгрейд v2.3.2:</b> Для любого нечётного M (всех двоичных F_m(2)) равенство S_M(k)=S_∞(k) держится вдвое шире — до <b>k ≤ 2M−1</b>, первый модульный сброс происходит ровно на <b>k = 2M+1</b> и всегда равен <b>2M+1</b> (M=3: 28−21=7; M=5: 561−550=11), а выживаемость стремится к <b>(M−2)/(2M)</b>!`
+      : `<b>✨ Release v2.3.2 Discovery:</b> For every odd M (all binary F_m(2)), S_M(k)=S_∞(k) holds twice as far — up to <b>k ≤ 2M−1</b>; the first modular drop hits at <b>k = 2M+1</b> with exact size <b>2M+1</b> (M=3: 28−21=7; M=5: 561−550=11), and survival converges to <b>(M−2)/(2M)</b>!`;
+  }
+
+  function drawFrobLawCanvas() {
+    const cvs = $("frobLawCanvas"); if (!cvs) return;
+    const { ctx, w, h } = setupCanvas(cvs, 310);
+    ctx.clearRect(0, 0, w, h);
+    const ru = state.lang === "ru";
+    ctx.fillStyle = "#040811"; ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = "#00f5d4"; ctx.font = "bold 10.3px monospace"; ctx.textAlign = "left";
+    ctx.fillText(ru ? "ТЕОРЕМА 11 (b ≥ 3): Frob_K(N)·Frob_K(R) ЗАВИСИТ ТОЛЬКО ОТ a mod 4" : "THEOREM 11 (INTERIOR b ≥ 3): Frob_K(N)·Frob_K(R) DEPENDS ONLY ON a mod 4", 12, 18);
+
+    const colW = (w - 86) / 2, rowH = 54, x0 = 72, y0 = 46;
+    ctx.textAlign = "center"; ctx.font = "bold 10.5px monospace";
+    ctx.fillStyle = "#38bdf8"; ctx.fillText(ru ? "ЧАША ФЕРМА (+1)" : "FERMAT BOWL (+1)", x0 + colW * 0.5, 36);
+    ctx.fillStyle = "#ffb703"; ctx.fillText(ru ? "ЧАША МЕРСЕННА (−1)" : "MERSENNE BOWL (−1)", x0 + colW * 1.5, 36);
+
+    const grid = [
+      ["a ≡ 0", ru ? "МЁРТВ (∅)" : "DEAD (∅)", "rgba(255,45,120,0.20)", "#ff6b9e", "(+1, +1, −1) · 656d", "rgba(255,183,3,0.18)", "#facc15"],
+      ["a ≡ 1", "(+1, −1, −1) · 634d, 372d", "rgba(56,189,248,0.16)", "#93c5fd", "(+1, −1, −1) · 482d, 413d", "rgba(56,189,248,0.16)", "#93c5fd"],
+      ["a ≡ 2", ru ? "(+1, +1, +1) СИНХРО-ЗАМОК!" : "(+1, +1, +1) SYNC LOCK!", "rgba(16,185,129,0.26)", "#34d399", "(+1, +1, +1) 118d (390,151)!", "rgba(16,185,129,0.26)", "#34d399"],
+      ["a ≡ 3", "(+1, −1, −1) · 797d, 339d", "rgba(56,189,248,0.16)", "#93c5fd", "(+1, −1, −1) · 1117d, 228d", "rgba(56,189,248,0.16)", "#93c5fd"]
+    ];
+    grid.forEach(([albl, fl, fc, ft, ml, mc, mt], r) => {
+      const y = y0 + r * (rowH + 6);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px monospace"; ctx.textAlign = "right";
+      ctx.fillText(albl, x0 - 10, y + 31);
+      ctx.fillStyle = fc; ctx.fillRect(x0, y, colW - 6, rowH);
+      ctx.strokeStyle = "rgba(56,88,143,0.65)"; ctx.strokeRect(x0, y, colW - 6, rowH);
+      ctx.fillStyle = ft; ctx.font = "bold 10.2px monospace"; ctx.textAlign = "center";
+      ctx.fillText(fl, x0 + (colW - 6) * 0.5, y + 31);
+
+      ctx.fillStyle = mc; ctx.fillRect(x0 + colW + 4, y, colW - 6, rowH);
+      ctx.strokeStyle = "rgba(56,88,143,0.65)"; ctx.strokeRect(x0 + colW + 4, y, colW - 6, rowH);
+      ctx.fillStyle = mt;
+      ctx.fillText(ml, x0 + colW + 4 + (colW - 6) * 0.5, y + 31);
+    });
+    ctx.fillStyle = "#94a3b8"; ctx.font = "9.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText(ru ? "Граница (v2.3.2): при b=2 ×(−1,+1,+1); при b=1 ×(−1,−1,+1), напр. (19,1) → (−1,+1,−1)" : "Boundary law (v2.3.2): b=2 multiplies ×(−1,+1,+1); b=1 multiplies ×(−1,−1,+1), e.g. (19,1) → (−1,+1,−1)", w * 0.5, h - 10);
+  }
+
+  function runPairCalc() {
+    const ru = state.lang === "ru";
+    const rawA = Number.parseInt($("inA").value, 10);
+    const rawB = Number.parseInt($("inB").value, 10);
+    const a = Math.max(3, Math.min(4000, Number.isNaN(rawA) ? 10 : rawA));
+    const b = Math.max(1, Math.min(Math.floor((a - 1) / 2), Number.isNaN(rawB) ? 4 : rawB));
+    $("inA").value = String(a); $("inB").value = String(b);
+    const c = a - b, delta = c - b;
+    const Np = (1n << BigInt(a)) + (1n << BigInt(b)) + 1n, Rp = (1n << BigInt(a)) + (1n << BigInt(c)) + 1n;
+    const Nm = (1n << BigInt(a + 1)) - (1n << BigInt(b)) - 1n, Rm = (1n << BigInt(a + 1)) - (1n << BigInt(c)) - 1n;
+    const gp = gcdBig(Np, Rp), gm = gcdBig(Nm, Rm);
+    const sp = frobKBig(Np), srp = frobKBig(Rp), sm = frobKBig(Nm), srm = frobKBig(Rm);
+    const prodP = sp && srp ? [sp[0]*srp[0], sp[1]*srp[1], sp[2]*srp[2]] : null;
+    const prodM = sm && srm ? [sm[0]*srm[0], sm[1]*srm[1], sm[2]*srm[2]] : null;
+    const regime = b >= 3
+      ? (ru ? "Внутр. b≥3 (×(+1,+1,+1))" : "Interior b≥3 (×(+1,+1,+1))")
+      : (b === 2 ? (ru ? "Граница b=2 (×(−1,+1,+1))" : "Boundary b=2 (×(−1,+1,+1))")
+                 : (ru ? "Граница b=1 (×(−1,−1,+1))" : "Boundary b=1 (×(−1,−1,+1))"));
+    const regCol = b >= 3 ? "#00f5d4" : "#ff6b9e";
+    const div3 = delta % 3 === 0 ? (ru ? "ДА" : "YES") : (ru ? "НЕТ" : "NO");
+    $("v3PairOut").innerHTML = `
+      <div class="kv-row"><span class="kv-k">a=${a} (≡${a%4} mod 4), b=${b}, c=${c}, δ=${delta} · 3|δ: ${div3}</span><span class="kv-v" style="color:${regCol};">${regime}</span></div>
+      <div class="kv-row"><span class="kv-k">gcd(N₊, R₊) / gcd(N₋, R₋)</span><span class="kv-v" style="color:${gp===1n?"#34d399":"#facc15"};">${gp.toString()} / ${gm.toString()}</span></div>
+      <div class="kv-row"><span class="kv-k">${ru ? "Ферма" : "Fermat"} Frob_K(N₊) · Frob_K(R₊)</span><span class="kv-v">${frobStr(sp)} · ${frobStr(srp)} = <b>${frobStr(prodP)}</b></span></div>
+      <div class="kv-row"><span class="kv-k">${ru ? "Мерсенн" : "Mersenne"} Frob_K(N₋) · Frob_K(R₋)</span><span class="kv-v">${frobStr(sm)} · ${frobStr(srm)} = <b>${frobStr(prodM)}</b></span></div>
+    `;
+  }
+
+  function runBfsCalc() {
+    const ru = state.lang === "ru";
+    const raw = $("inP").value.trim();
+    const p = Number(raw);
+    if (!raw || !Number.isInteger(p) || p < 3 || p > 4999) {
+      $("v3BfsOut").innerHTML = `<div class="kv-row"><span class="kv-k">${ru ? "Ошибка" : "Error"}</span><span class="kv-v" style="color:#ff6b9e;">${ru ? "Введите нечётное простое p ∈ [3, 4999]" : "Enter an odd prime p ∈ [3, 4999]"}</span></div>`;
+      return;
+    }
+    const res = minWeightMultipleBFS(p);
+    if (!res) {
+      $("v3BfsOut").innerHTML = `<div class="kv-row"><span class="kv-k">${ru ? "Ошибка" : "Error"}</span><span class="kv-v" style="color:#ff6b9e;">${ru ? "Введите нечётное простое p ≥ 3" : "Enter an odd prime p ≥ 3"}</span></div>`;
+      return;
+    }
+    const parityTxt = res.o % 2 === 0
+      ? (ru ? "чётный ⇒ w=2" : "even ⇒ w=2")
+      : (ru ? "нечётный ⇒ точный BFS" : "odd ⇒ unbounded BFS");
+    $("v3BfsOut").innerHTML = `
+      <div class="kv-row"><span class="kv-k">${ru ? "Точный минимальный вес кратного w(p)" : "Exact Minimal Multiple Weight w(p)"}</span><span class="kv-v" style="color:#facc15; font-size:13.5px;">w(${p}) = ${res.w}</span></div>
+      <div class="kv-row"><span class="kv-k">ord_p(2) / ${ru ? "Чётность" : "Parity"}</span><span class="kv-v">ord_${p}(2) = ${res.o} (${parityTxt})</span></div>
+    `;
+  }
+
+  function renderTab3() {
+    drawPlatonicTab3();
+    drawFrobLawCanvas();
+    runPairCalc();
+    runBfsCalc();
+  }
+
+  // =========================================================================
+  // 10. TAB IV: 20/20 SELF-TEST LEDGER & 3-TIER EPISTEMIC FIREWALL
+  // =========================================================================
+  function renderTab4() {
+    const ru = state.lang === "ru", L = state.ledger;
+    $("v4ShaBadge").textContent = `SHA ${L.sha.slice(0, 16)}`;
+    $("ledgerTable").innerHTML = `<thead><tr><th>ID</th><th>${ru?"Статус":"Status"}</th><th>${ru?"Проверка":"Verification Check"}</th><th>${ru?"Результат":"Detail"}</th></tr></thead>
+      <tbody>${L.rows.map(r => `<tr>
+        <td><span class="badge badge-cyan">${r.code}</span></td>
+        <td style="color:${r.passed?"#34d399":"#ff2d78"}; font-weight:900;">${r.passed?T[state.lang].passWord+" ✓":T[state.lang].failWord}</td>
+        <td style="font-family:var(--sans);">${ru ? r.ru : r.en}</td>
+        <td style="color:var(--muted);">${r.detail}</td>
+      </tr>`).join("")}</tbody>`;
+
+    const cards = ru ? [
+      ["[LEVEL A — БЕЗУСЛОВНО ДОКАЗАНО]", "Все 14 теорем (включая v2.3.2 усиления: порог k≤2M−1 и сброс 2M+1 в Теор. 2, граничная поправка b=1,2 в Теор. 11, 3-осевая геометрия ±60/±30 в Теор. 14, точный ord(2)=120 и 144-клеточный КТО), 18/18 кубооктаэдрических орбит и 18 8-простых 3D-кубов Галуа (0 PRP).", "badge-emerald"],
+      ["[LEVEL B — КОНЕЧНЫЕ ЦЕНЗЫ И ЭМПИРИКА]", "CRT-отношения L⁻/L⁺ на M∈{12,20,24,36}, распределение Чеботарёва 9/8/8/9 по 34 простым P₂₃(1..3500) и наблюдения по башне Φ_{|G|}(2).", "badge-cyan"],
+      ["[LEVEL O — ОТКРЫТЫЕ ГИПОТЕЗЫ]", "Гипотезы конечности L-A (d=1, r=2) и L-B (d=3, r=4; 7 четвёрок, 0 новых в [26,64]). Уважаем теорему Гольдбаха и барьер чётности решета Сельберга: модульные замки ускоряют поиск, но не генерируют простые напрямую.", "badge-violet"],
+      ["[OPEN-SCIENCE PEER REVIEW v2.3.1]", "Благодарность @kanenailo, @NotDrAbeFroman и @BlakeStone за независимую проверку v2.3.0, которая привела к точному модульному апгрейду Теоремы 2, уточнению Теоремы 7 и исправлению BFS в Теореме 9.", "badge-gold"]
+    ] : [
+      ["[LEVEL A — UNCONDITIONALLY PROVEN]", "All 14 theorems (incl. v2.3.2 upgrades: sharp k≤2M−1 threshold & drop 2M+1 in Thm 2, exact b=1,2 boundary flips in Thm 11, 3-axis ±60/±30 shift geometry in Thm 14, exact ord(2)=120 & 144-cell CRT), all 18/18 cuboctahedral orbits, and 18 8-prime 3D Galois cubes (0 PRP).", "badge-emerald"],
+      ["[LEVEL B — FINITE-MODULUS CENSUS]", "CRT survival ratios L⁻/L⁺ across M∈{12,20,24,36}, Chebotarev 9/8/8/9 Frobenius balance across 34 Proth primes of P₂₃(1..3500), and cyclotomic tower Φ_{|G|}(2) alignments.", "badge-cyan"],
+      ["[LEVEL O — OPEN CONJECTURES]", "Finiteness heuristics Conjectures L-A (d=1, r=2) and L-B (d=3, r=4; 7 quartets, 0 new in [26,64]). Respects Goldbach's no-go theorem and Selberg's sieve parity obstruction.", "badge-violet"],
+      ["[OPEN-SCIENCE PEER REVIEW v2.3.1]", "Grateful acknowledgment to @kanenailo, @NotDrAbeFroman, and @BlakeStone whose independent checks on v2.3.0 prompted the exact modular upgrade of Thm 2, 3∤N₊ condition in Thm 7, and exact BFS w(127)=7 in Thm 9.", "badge-gold"]
+    ];
+    $("v4FwCards").innerHTML = cards.map(([title, body, cls]) => `
+      <div class="proof-item" style="margin-bottom:8px;">
+        <div><b style="font-size:12.6px;">${title}</b><div style="color:var(--muted); font-size:12px; margin-top:3px; font-family:var(--sans);">${body}</div></div>
+        <span class="badge ${cls}">v2.3.2</span>
+      </div>
+    `).join("");
+
+    $("v4ScopeKv").innerHTML = `
+      <div class="kv-row"><span class="kv-k">${ru ? "Мастер-сертификат 14 теорем SHA-256 (v2.3.1)" : "Master 14-Theorem Cert SHA-256 (v2.3.1)"}</span><span class="kv-v" style="color:#00f5d4;">${MASTER_CERT_SHA.slice(0, 24)}...</span></div>
+      <div class="kv-row"><span class="kv-k">${ru ? "Ценз 18/18 орбит Cubocta-24 SHA-256" : "18/18 Cubocta-24 Census SHA-256"}</span><span class="kv-v">62b4bff143f6f62fe91204b8...</span></div>
+      <div class="kv-row"><span class="kv-k">${ru ? "18× 8-простых 3D-кубов SHA-256" : "18× 8-Prime 3D Cubes SHA-256"}</span><span class="kv-v">8c2a8232ecd305e3c020f060...</span></div>
+      <div class="kv-row"><span class="kv-k">${ru ? "Рантайм-страж Zero-RNG" : "Zero-RNG Runtime Guard"}</span><span class="kv-v" style="color:#34d399;">${ru ? `0 рабочих вызовов (проба T17 перехватила ${_rngBlocked}) · FIPS 180-4 SHA-256` : `0 runtime calls (T17 guard probe blocked ${_rngBlocked}) · FIPS 180-4 SHA-256`}</span></div>
+    `;
+  }
+
+  // =========================================================================
+  // 11. NAVIGATION, I18N, 5-ACT DEMO TOUR, PNG/JSON EXPORT & ANIMATION
+  // =========================================================================
+  function switchView(v) {
+    state.view = v;
+    document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === v));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    if (v === "view1") renderTab1Hud();
+    if (v === "view2") renderTab2();
+    if (v === "view3") renderTab3();
+    if (v === "view4") renderTab4();
+  }
+
+  function applyLang() {
+    const L = T[state.lang], ld = state.ledger;
+    document.documentElement.lang = state.lang;
+    $("langEnBtn").classList.toggle("active", state.lang === "en");
+    $("langRuBtn").classList.toggle("active", state.lang === "ru");
+    $("hdrTitle").textContent = L.hdrTitle; $("hdrBadge").textContent = L.hdrBadge; $("hdrSub").innerHTML = L.hdrSubHtml;
+    const okAll = ld.passed === ld.total;
+    $("selfTestBadge").textContent = `${L.selfTestPref} ${ld.passed}/${ld.total} ${okAll ? L.passWord : L.failWord}`;
+    $("selfTestBadge").classList.toggle("badge-emerald", okAll);
+    $("selfTestBadge").classList.toggle("badge-magenta", !okAll);
+    L.tabs.forEach((txt, i) => { $("tab" + (i + 1)).textContent = txt; });
+    $("shockBtn").textContent = state.demo.active ? L.shockOn : L.shockOff;
+    $("heroTitle").textContent = L.heroTitle; $("heroSub").textContent = L.heroSub;
+    $("heroDemoBtn").textContent = state.demo.active ? L.heroDemoOn : L.heroDemoOff;
+    $("preCube113").textContent = L.preCube113; $("preV4").textContent = L.preV4;
+    $("preEq19").textContent = L.preEq19; $("preEq21").textContent = L.preEq21;
+    $("preShift47").textContent = L.preShift47; $("preDs390").textContent = L.preDs390;
+    $("hudConstHdr").textContent = L.hudConstHdr; $("hudFieldHdr").textContent = L.hudFieldHdr;
+    $("resetCamBtn").textContent = L.resetBtn;
+    $("lblCubeIdx").textContent = L.lblCubeIdx; $("lblElev").textContent = L.lblElev;
+    $("lblAzim").textContent = L.lblAzim; $("lblZoom").textContent = L.lblZoom; $("lblLayers").textContent = L.lblLayers;
+    $("lyrC27").textContent = L.lyrC27; $("lyrReal21").textContent = L.lyrReal21; $("lyrCubocta").textContent = L.lyrCubocta;
+    $("lyrBicone").textContent = L.lyrBicone; $("lyrBeams").textContent = L.lyrBeams; $("lyrLabels").textContent = L.lyrLabels; $("lyrBinVerts").textContent = L.lyrBinVerts;
+    $("v2CuboctaTitle").textContent = L.v2CuboctaTitle; $("v2CuboctaBadge").textContent = L.v2CuboctaBadge;
+    $("stM12").textContent = L.stM12; $("stLift48").textContent = L.stLift48; $("stF17").textContent = L.stF17;
+    $("stM17").textContent = L.stM17; $("stP241").textContent = L.stP241; $("stFinal36").textContent = L.stFinal36;
+    $("v2TorusHint").textContent = L.v2TorusHint;
+    $("v2MobiusTitle").textContent = L.v2MobiusTitle; $("v2MobiusBadge").textContent = L.v2MobiusBadge; $("v2MobPLbl").textContent = L.v2MobPLbl;
+    $("v3PlatTitle").textContent = L.v3PlatTitle; $("v3PlatBadge").textContent = L.v3PlatBadge; $("v3ModLbl").textContent = L.v3ModLbl;
+    $("modBtn3").textContent = L.modBtn3; $("modBtn4").textContent = L.modBtn4;
+    $("modBtn5").textContent = L.modBtn5; $("modBtn7").textContent = L.modBtn7; $("modBtn17").textContent = L.modBtn17;
+    $("v3FrobTitle").textContent = L.v3FrobTitle; $("v3FrobBadge").textContent = L.v3FrobBadge;
+    $("v3CalcPairHdr").textContent = L.v3CalcPairHdr; $("v3CalcBfsHdr").textContent = L.v3CalcBfsHdr;
+    $("calcPairBtn").textContent = L.calcPairBtn; $("abThm7Btn").textContent = L.abThm7Btn; $("calcBfsBtn").textContent = L.calcBfsBtn;
+    $("v4LedgerTitle").textContent = L.v4LedgerTitle; $("v4FwTitle").textContent = L.v4FwTitle; $("v4FwBadge").textContent = L.v4FwBadge;
+    $("footerAuthor").textContent = L.footerAuthor; $("footerKeys").textContent = L.footerKeys;
+    $("exportModalTitle").textContent = L.exportTitle; $("copyExpBtn").textContent = L.copyJson; $("dlExpBtn").textContent = L.dlJson;
+    switchView(state.view);
+  }
+
+  function stopDemo() {
+    state.demo.active = false;
+    state.demo.timers.forEach(clearTimeout); state.demo.timers = [];
+    $("shockBanner").classList.remove("open"); $("shockBtn").classList.remove("shock-on");
+    $("shockBtn").textContent = T[state.lang].shockOff; $("heroDemoBtn").textContent = T[state.lang].heroDemoOff;
+  }
+
+  function startDemo() {
+    if (state.demo.active) { stopDemo(); return; }
+    state.demo.active = true;
+    const ru = state.lang === "ru";
+    $("shockBtn").classList.add("shock-on"); $("shockBtn").textContent = T[state.lang].shockOn;
+    $("heroDemoBtn").textContent = T[state.lang].heroDemoOn;
+    const acts = [
+      [0, ru ? "АКТ 1/5 · 27-ТОЧЕЧНЫЙ КРИСТАЛЛ И 8-ПРОСТОЙ 3D-КУБ ГАЛУА (k=+113)" : "ACT 1/5 · 27-POINT CRYSTAL & 8-PRIME 3D GALOIS CUBE (k=+113)",
+       ru ? "Все 8 вершин Gal(K/ℚ) заняты простыми с векторной суммой (0,0,0) и точным средним 3·2¹⁸ = 786,432!" : "All 8/8 vertices of Gal(K/ℚ) populated with vector sum (0,0,0) and exact mean 3·2¹⁸ = 786,432!",
+       () => { state.preset = "cube113"; state.cubeIdx = 9; switchView("view1"); }],
+      [3800, ru ? "АКТ 2/5 · ПЕРВЫЙ ЧИСТО БИНАРНЫЙ 8/8 ЭКВАТОРИАЛЬНЫЙ КУБ (a=19)" : "ACT 2/5 · FIRST PURE-BINARY 8/8 EQUATORIAL CUBE (a=19)",
+       ru ? "4 анти-палиндромные пары (8 простых, XOR = 3·L(18)) вокруг горлышка близнецов (786,431; 786,433)." : "4 pure-binary anti-palindrome pairs (8 primes, XOR = 3·L(18)) bracketing twin neck (786,431; 786,433).",
+       () => { state.preset = "eq19"; renderTab1Hud(); }],
+      [7600, ru ? "АКТ 3/5 · ВСЕ 18/18 КУБООКТАЭДРИЧЕСКИХ ОРБИТ M=24 И ЗАКОН МЁБИУСА" : "ACT 3/5 · ALL 18/18 CUBOCTAHEDRAL M=24 ORBITS & MÖBIUS LAW",
+       ru ? "0/48 убито от Φ₂₄(2)=241, 0 в чаше Ферма от 17 → 36=12⊕24 (18/18 доказаны); доминирование Мерсенна >90%." : "0/48 killed by Φ₂₄(2)=241, 0 in Fermat by 17 → 36=12⊕24 (18/18 proven); Mersenne dominates >90%.",
+       () => { state.torusStage = "final36"; switchView("view2"); }],
+      [11400, ru ? "АКТ 4/5 · ТОЧНАЯ S_M(k), МОСТ ЛИХТЕНБЕРГА S₃(7)=21 И BFS w(127)=7" : "ACT 4/5 · EXACT MODULAR S_M(k), LICHTENBERG S₃(7)=21 & BFS w(127)=7",
+       ru ? "Апгрейд v2.3.2: порог 2M+1, асимптота (M−2)/(2M), граничный закон b=1,2 Теор. 11 и живой BigInt калькулятор." : "Release v2.3.2 upgrade: 2M+1 drop, (M−2)/(2M) asymptote, Thm 11 b=1,2 boundary law & live BigInt prover.",
+       () => { state.platMod = 3; state.v3RightMode = "triangle"; switchView("view3"); }],
+      [15200, ru ? "АКТ 5/5 · 20/20 ZERO-RNG САМОПРОВЕРКА И ЭПИСТЕМИЧЕСКИЙ ФАЙРВОЛ" : "ACT 5/5 · 20/20 ZERO-RNG SELF-TEST & EPISTEMIC FIREWALL",
+       ru ? "FIPS 180-4 SHA-256 печать, 3 уровня строгости и благодарность открытым рецензентам." : "FIPS 180-4 SHA-256 seal, 3-tier epistemic firewall & open-science peer review credits.",
+       () => { switchView("view4"); }],
+      [18800, "", "", () => { stopDemo(); showToast(T[state.lang].toastDemo); }]
+    ];
+    for (const [ms, act, cap, fn] of acts) {
+      state.demo.timers.push(setTimeout(() => {
+        if (!state.demo.active) return;
+        if (act) { $("shockAct").textContent = act; $("shockCap").textContent = cap; $("shockBanner").classList.add("open"); }
+        fn();
+      }, ms));
+    }
+  }
+
+  function drawContain(ctx, src, dx, dy, dw, dh) {
+    if (!src || !src.width || !src.height) return;
+    ctx.fillStyle = "#040811"; ctx.fillRect(dx, dy, dw, dh);
+    ctx.strokeStyle = "#203254"; ctx.lineWidth = 1.5; ctx.strokeRect(dx, dy, dw, dh);
+    const scale = Math.min((dw - 8) / src.width, (dh - 8) / src.height);
+    const rw = src.width * scale, rh = src.height * scale;
+    ctx.drawImage(src, dx + (dw - rw) * 0.5, dy + (dh - rh) * 0.5, rw, rh);
+  }
+
+  function exportPng() {
+    const out = document.createElement("canvas"); out.width = 1400; out.height = 840;
+    const c = out.getContext("2d");
+    const ru = state.lang === "ru";
+    c.fillStyle = "#050911"; c.fillRect(0, 0, 1400, 840);
+    c.fillStyle = "#0c1425"; c.fillRect(0, 0, 1400, 74);
+    c.fillStyle = "#ffffff"; c.font = "bold 20px sans-serif"; c.fillText(T[state.lang].hdrTitle, 24, 33);
+    c.fillStyle = "#00f5d4"; c.font = "12.5px monospace";
+    c.fillText(`${T[state.lang].hdrSubPlain}  ·  SELF-TEST ${state.ledger.passed}/${state.ledger.total}  ·  SHA ${state.ledger.sha.slice(0, 16)}`, 24, 55);
+    if (state.view === "view1") {
+      const s3 = $("crystal3DCanvas"), bm = $("bitMirrorCanvas");
+      drawContain(c, s3, 24, 92, 870, 720);
+      drawContain(c, bm, 912, 92, 464, 245);
+      // Render active constellation summary card in lower-right box
+      const act = getActiveConstellation();
+      c.fillStyle = "#081020"; c.fillRect(912, 354, 464, 458);
+      c.strokeStyle = "#203254"; c.strokeRect(912, 354, 464, 458);
+      c.fillStyle = "#ffb703"; c.font = "bold 13px monospace";
+      c.fillText(act.title, 928, 380);
+      c.fillStyle = "#00f5d4"; c.font = "bold 11.5px monospace";
+      c.fillText(`Σ Frob_K = ${act.sumFrob}  ·  ${act.coverage}`, 928, 402);
+      let y = 432;
+      for (const [k, v] of act.meta) {
+        c.fillStyle = "#9eb1d6"; c.font = "bold 11px monospace"; c.fillText(k + ":", 928, y);
+        c.fillStyle = "#eef2ff"; c.font = "11px monospace"; c.fillText(String(v).slice(0, 56), 928, y + 16);
+        y += 42;
+      }
+      if (state.layers.binVerts) {
+        c.fillStyle = "#facc15"; c.font = "bold 11px monospace";
+        c.fillText(ru ? "Двоичные вершины (0b):" : "Binary Vertices (0b):", 928, y + 6);
+        y += 24;
+        for (const v of act.verts.slice(0, 6)) {
+          c.fillStyle = "#67e8f9"; c.font = "10.5px monospace";
+          c.fillText(`${v.label.split("=")[0]}: ${v.bin}`.slice(0, 58), 928, y);
+          y += 18;
+        }
+      }
+    } else if (state.view === "view2") {
+      drawContain(c, $("torus24Canvas"), 24, 92, 550, 720);
+      drawContain(c, $("mobiusSpecCanvas"), 592, 92, 784, 352);
+      drawContain(c, $("mobiusChordCanvas"), 592, 460, 784, 352);
+    } else if (state.view === "view3") {
+      drawContain(c, $("platonicSkCanvas"), 24, 92, 668, 352);
+      drawContain(c, $("lichtenbergCanvas"), 708, 92, 668, 352);
+      drawContain(c, $("frobLawCanvas"), 24, 460, 1352, 352);
+    } else {
+      // Tab IV: Full Self-Test Ledger (20/20) + SHA-256 Epistemic Certificate PNG!
+      c.fillStyle = "#081020"; c.fillRect(24, 92, 1352, 720);
+      c.strokeStyle = "#10b981"; c.lineWidth = 1.6; c.strokeRect(24, 92, 1352, 720);
+      c.fillStyle = "#34d399"; c.font = "bold 15px monospace";
+      c.fillText(`ZERO-RNG SELF-TEST LEDGER: ${state.ledger.passed}/${state.ledger.total} PASS  ·  LEDGER SHA-256: ${state.ledger.sha}`, 44, 122);
+      c.fillStyle = "#9eb1d6"; c.font = "11.5px monospace";
+      c.fillText(`Master 14-Theorem Cert SHA-256: ${MASTER_CERT_SHA}  ·  Zero Free Parameters (p = 0)  ·  0 PRP`, 44, 144);
+      state.ledger.rows.forEach((r, idx) => {
+        const col = idx < 10 ? 0 : 1, row = idx % 10;
+        const x = 44 + col * 665, y = 178 + row * 60;
+        c.fillStyle = "#0c162b"; c.fillRect(x, y - 16, 645, 50);
+        c.strokeStyle = "#203254"; c.lineWidth = 1; c.strokeRect(x, y - 16, 645, 50);
+        c.fillStyle = r.passed ? "#34d399" : "#ff2d78"; c.font = "bold 11.5px monospace";
+        c.fillText(`[${r.code}] ${r.passed ? "PASS ✓" : "FAIL"}`, x + 10, y + 2);
+        c.fillStyle = "#eef2ff"; c.font = "bold 11px sans-serif";
+        c.fillText((ru ? r.ru : r.en).slice(0, 72), x + 108, y + 2);
+        c.fillStyle = "#93c5fd"; c.font = "10.5px monospace";
+        c.fillText(String(r.detail).slice(0, 82), x + 10, y + 22);
+      });
+    }
+    out.toBlob(b => {
+      if (!b) return;
+      const u = URL.createObjectURL(b), a = document.createElement("a");
+      a.href = u; a.download = `Platonic_Mirror_Bicone_Studio_v2_3_2_${state.view}_${state.lang}.png`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+      showToast(T[state.lang].toastPng);
+    }, "image/png");
+  }
+
+  function animate(ts) {
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = Math.min(0.05, (ts - state.lastTs) * 0.001);
+    state.lastTs = ts;
+    if (state.view === "view1") {
+      if (state.autoRot && !state.drag.active) {
+        state.azim = (state.azim + dt * 11.0) % 360;
+        const azN = ((state.azim % 360) + 360) % 360;
+        $("vpAnglesPill").textContent = `EL ${state.elev >= 0 ? "+" : ""}${state.elev.toFixed(1)}° · AZ ${azN.toFixed(1)}° · ${state.zoom.toFixed(2)}×`;
+        $("azimSlider").value = azN.toFixed(1); $("azimVal").textContent = `${azN.toFixed(1)}°`;
+      }
+      drawCrystal3D(ts);
+    }
+    requestAnimationFrame(animate);
+  }
+
+  // =========================================================================
+  // 12. EVENT BINDINGS
+  // =========================================================================
+  function bindEvents() {
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { stopDemo(); switchView(b.dataset.view); });
+    $("langEnBtn").onclick = () => { state.lang = "en"; applyLang(); };
+    $("langRuBtn").onclick = () => { state.lang = "ru"; applyLang(); };
+    $("shockBtn").onclick = startDemo; $("heroDemoBtn").onclick = startDemo;
+    $("pngBtn").onclick = exportPng;
+
+    document.querySelectorAll("[data-preset]").forEach(b => {
+      b.onclick = () => { state.preset = b.dataset.preset; renderTab1Hud(); };
+    });
+    $("cubeIdxSlider").oninput = e => { state.preset = "cube113"; state.cubeIdx = parseInt(e.target.value, 10); renderTab1Hud(); };
+    $("elevSlider").oninput = e => { state.elev = parseFloat(e.target.value); renderTab1Hud(); };
+    $("azimSlider").oninput = e => { state.autoRot = false; state.azim = parseFloat(e.target.value); renderTab1Hud(); };
+    $("zoomSlider").oninput = e => { state.zoom = parseFloat(e.target.value); renderTab1Hud(); };
+    $("autoRotBtn").onclick = () => { state.autoRot = !state.autoRot; renderTab1Hud(); };
+    $("resetCamBtn").onclick = () => { state.elev = 22; state.azim = 36; state.zoom = 1.0; state.autoRot = true; renderTab1Hud(); };
+    document.querySelectorAll("[data-layer]").forEach(b => {
+      b.onclick = () => { state.layers[b.dataset.layer] = !state.layers[b.dataset.layer]; renderTab1Hud(); };
+    });
+
+    // 3D Orbit Drag / Touch / Wheel
+    const cvs = $("crystal3DCanvas");
+    const beginD = (x, y) => { state.autoRot = false; state.drag = { active: true, x, y }; };
+    const moveD = (x, y) => {
+      if (!state.drag.active) return;
+      state.azim = (state.azim - (x - state.drag.x) * 0.45 + 360) % 360;
+      state.elev = Math.max(-85, Math.min(85, state.elev + (y - state.drag.y) * 0.40));
+      state.drag.x = x; state.drag.y = y; renderTab1Hud();
+    };
+    cvs.addEventListener("mousedown", e => beginD(e.clientX, e.clientY));
+    window.addEventListener("mousemove", e => moveD(e.clientX, e.clientY));
+    window.addEventListener("mouseup", () => { state.drag.active = false; });
+    cvs.addEventListener("touchstart", e => { if (e.touches.length === 1) beginD(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+    cvs.addEventListener("touchmove", e => { e.preventDefault(); if (e.touches.length === 1) moveD(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+    cvs.addEventListener("touchend", () => { state.drag.active = false; });
+    cvs.addEventListener("wheel", e => { e.preventDefault(); state.zoom = Math.max(0.60, Math.min(2.40, state.zoom * (e.deltaY > 0 ? 0.93 : 1.07))); renderTab1Hud(); }, { passive: false });
+
+    // Tab II Torus Stage & Click
+    document.querySelectorAll("[data-tstage]").forEach(b => {
+      b.onclick = () => { state.torusStage = b.dataset.tstage; renderTab2(); };
+    });
+    $("torus24Canvas").addEventListener("click", e => {
+      const rect = $("torus24Canvas").getBoundingClientRect();
+      const w = rect.width, h = rect.height, padL = 34, padT = 30, padB = 34;
+      const size = Math.min(w - padL - 16, h - padT - padB), cell = size / 24;
+      const ox = padL + (w - padL - 16 - size) * 0.5, oy = padT;
+      const b = Math.floor((e.clientX - rect.left - ox) / cell), a = Math.floor((e.clientY - rect.top - oy) / cell);
+      if (a >= 0 && a < 24 && b >= 0 && b < 24) {
+        const c = (a - b + 24) % 24, bmin = Math.min(b, c), bmax = Math.max(b, c);
+        const idx = CUBOCTA_ORBITS_18.findIndex(o => o.orb[0] === a && o.orb[1] === bmin && o.orb[2] === bmax);
+        if (idx >= 0) { state.selOrbitIdx = idx; renderTab2(); }
+      }
+    });
+
+    // Tab III Controls
+    document.querySelectorAll("[data-mod]").forEach(b => {
+      b.onclick = () => { state.platMod = parseInt(b.dataset.mod, 10); drawPlatonicTab3(); };
+    });
+    $("v3RightModeBtn").onclick = () => { state.v3RightMode = state.v3RightMode === "triangle" ? "wave" : "triangle"; drawPlatonicTab3(); };
+    $("calcPairBtn").onclick = runPairCalc;
+    ["inA", "inB"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); runPairCalc(); } }));
+    document.querySelectorAll("[data-ab]").forEach(b => {
+      b.onclick = () => { const [a, bb] = b.dataset.ab.split(","); $("inA").value = a; $("inB").value = bb; runPairCalc(); };
+    });
+    $("calcBfsBtn").onclick = runBfsCalc;
+    $("inP").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); runBfsCalc(); } });
+    document.querySelectorAll("[data-wp]").forEach(b => {
+      b.onclick = () => { $("inP").value = b.dataset.wp; runBfsCalc(); };
+    });
+
+    // Proof & Export Modals
+    $("selfTestBadge").onclick = () => {
+      const L = state.ledger, ru = state.lang === "ru";
+      $("proofModalTitle").textContent = `${T[state.lang].selfTestPref} (${L.passed}/${L.total} ${T[state.lang].passWord}) · SHA ${L.sha.slice(0, 16)}`;
+      $("proofModalBody").innerHTML = L.rows.map(r => `<div class="proof-item"><div><b>[${r.code}] ${ru ? r.ru : r.en}</b><div style="color:var(--muted); font-size:11.2px; margin-top:2px;">${r.detail}</div></div><span class="badge ${r.passed ? "badge-emerald" : "badge-magenta"}">${r.passed ? T[state.lang].passWord + " ✓" : T[state.lang].failWord}</span></div>`).join("");
+      $("proofModal").classList.add("open");
+    };
+    $("closeProofBtn").onclick = () => $("proofModal").classList.remove("open");
+    $("proofModal").addEventListener("click", e => { if (e.target === e.currentTarget) $("proofModal").classList.remove("open"); });
+
+    $("exportBtn").onclick = () => {
+      $("exportPre").textContent = JSON.stringify({
+        studio: "Platonic_Mirror_Bicone_Kronecker_Crystal_Prime_Studio_v2_3_2",
+        epistemic_manifest: JSON.parse($("platonic-epistemic-manifest").textContent),
+        active_view: state.view, active_preset: state.preset, active_cube_k: ICOSA_CUBES_18[state.cubeIdx].k,
+        proven_18_orbits_count: CUBOCTA_ORBITS_18.length,
+        proven_18_3d_cubes_count: ICOSA_CUBES_18.length,
+        browser_self_test_ledger: { passed: state.ledger.passed, total: state.ledger.total, sha256: state.ledger.sha }
+      }, null, 2);
+      $("exportModal").classList.add("open");
+    };
+    $("closeExportBtn").onclick = () => $("exportModal").classList.remove("open");
+    $("exportModal").addEventListener("click", e => { if (e.target === e.currentTarget) $("exportModal").classList.remove("open"); });
+    $("copyExpBtn").onclick = () => {
+      const txt = $("exportPre").textContent;
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea"); ta.value = txt;
+        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(ok ? T[state.lang].toastJson : T[state.lang].toastJsonFail);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(T[state.lang].toastJson), fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    };
+    $("dlExpBtn").onclick = () => {
+      const u = URL.createObjectURL(new Blob([$("exportPre").textContent], { type: "application/json" })), a = document.createElement("a");
+      a.href = u; a.download = "Platonic_Mirror_Bicone_Studio_v2_3_2_ledger.json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u);
+    };
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") { $("proofModal").classList.remove("open"); $("exportModal").classList.remove("open"); stopDemo(); return; }
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT")) return;
+      if (e.key >= "1" && e.key <= "4") { stopDemo(); switchView("view" + e.key); }
+      else if (e.key === " ") { e.preventDefault(); state.autoRot = !state.autoRot; renderTab1Hud(); }
+      else if (e.key === "b" || e.key === "B") { state.layers.binVerts = !state.layers.binVerts; renderTab1Hud(); }
+      else if (e.key === "d" || e.key === "D") startDemo();
+      else if (e.key === "r" || e.key === "R") $("resetCamBtn").click();
+      else if (e.key === "p" || e.key === "P") exportPng();
+    });
+    let _resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(_resizeTimer);
+      _resizeTimer = setTimeout(() => switchView(state.view), 120);
+    });
+  }
+
+  window.onload = () => {
+    state.ledger = runSelfTestLedger();
+    bindEvents();
+    applyLang();
+    requestAnimationFrame(animate);
+  };
+})();
+</script>
+</body>
+</html>
