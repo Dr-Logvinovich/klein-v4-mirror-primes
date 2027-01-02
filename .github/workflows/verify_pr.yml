@@ -28,76 +28,59 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install gmpy2
 
-      - name: Run 66/66 Zero-RNG Startup Self-Tests (41/41 OMNI + 25/25 Platonic Addendum v2.2)
+      - name: Run 85/85 Zero-RNG Startup Self-Tests (41/41 OMNI + 32/32 Addendum v2.3 + 12/12 Cubocta-24)
         run: |
           python3 bilateral_mirror_hunter_v5_2_1_omni.py --self-test
           python3 near_palindrome_ray_hunter.py --self-test
           python3 verify_omni_standalone.py --self-test
-          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_2.py --self-test
+          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_3.py --self-test
+          python3 platonic_mirror_addendum/hunt_cubocta_orbit24.py --self-test
 
-      - name: Independent Pure-Python Flagship Proofs & Platonic 12-Theorem Certificate
+      - name: Independent Pure-Python Flagship Proofs, 14-Theorem Cert & 18/18 Cubocta-24 Census
         run: |
           python3 verify_omni_standalone.py goldbach-2k 6665 6581 2724 7 1
           python3 verify_omni_standalone.py antisense+ 5139 2161 3 5
           python3 verify_omni_standalone.py -1 3707 1338 8 3
           python3 verify_omni_standalone.py twin- 3445 1596 1 19
           python3 verify_omni_standalone.py +1 2647 910 5 3
-          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_2.py --verify-cert platonic_mirror_addendum/proof_certificate_platonic_mirror_omni_v2_2.json
+          python3 platonic_mirror_addendum/platonic_mirror_omni_v2_3.py --verify-cert platonic_mirror_addendum/proof_certificate_platonic_mirror_omni_v2_3.json
+          python3 platonic_mirror_addendum/hunt_cubocta_orbit24.py --verify-archive platonic_mirror_addendum/cubocta_orbit24_18of18_proven.json
+          python3 platonic_mirror_addendum/hunt_cubocta_orbit24.py --verify-archive platonic_mirror_addendum/icosa_cubes_k2000.json
+          python3 platonic_mirror_addendum/hunt_cubocta_orbit24.py --verify-archive platonic_mirror_addendum/eq_cube_a21.json
 
       - name: Deterministically Verify All Registry Records & All Signed SHA-256 Certs/Archives
         run: |
           python3 - <<'PY'
           import hashlib, importlib.util, json, pathlib, time
 
-          # 1. Verify all entries in records/verified_registry_v2_0.json (explicit non-zero count)
           spec = importlib.util.spec_from_file_location("omni", "bilateral_mirror_hunter_v5_2_1_omni.py")
           omni = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(omni)
 
           reg_path = pathlib.Path("records/verified_registry_v2_0.json")
           raw_reg = json.loads(reg_path.read_text(encoding="utf-8"))
-          if isinstance(raw_reg, dict):
-              reg = (
-                  raw_reg.get("bilateral_certificates")
-                  or raw_reg.get("records")
-                  or raw_reg.get("entries")
-                  or raw_reg.get("pairs")
-                  or []
-              )
-          else:
-              reg = raw_reg
+          reg = (
+              raw_reg.get("bilateral_certificates")
+              or raw_reg.get("records")
+              or raw_reg.get("entries")
+              or raw_reg.get("pairs")
+              or []
+          ) if isinstance(raw_reg, dict) else raw_reg
 
-          assert isinstance(reg, list) and len(reg) >= 18, (
-              f"Expected >= 18 registry records in {reg_path}, found {len(reg)}"
-          )
-
+          assert isinstance(reg, list) and len(reg) >= 18
           t0 = time.time()
           for rec in reg:
               mode = rec["mode"]
               if mode == "goldbach-2k":
-                  res = omni.verify_goldbach2k_certificate(
-                      rec["k"], rec["a"], rec["b"], rec["witness_p"], rec["witness_q"]
-                  )
+                  res = omni.verify_goldbach2k_certificate(rec["k"], rec["a"], rec["b"], rec["witness_p"], rec["witness_q"])
               elif mode in ("cc1", "cc2"):
-                  res = omni.verify_chain_certificate(
-                      mode, rec["a"], rec["b"], rec["witnesses"], rec["chain_len"]
-                  )
+                  res = omni.verify_chain_certificate(mode, rec["a"], rec["b"], rec["witnesses"], rec["chain_len"])
               else:
-                  res = omni.verify_certificate(
-                      mode, rec["a"], rec["b"], rec["witness_N"], rec["witness_R"]
-                  )
-              assert res and res.get("sha256_cert") == rec["sha256_cert"], (
-                  f"Registry certificate mismatch: {rec}"
-              )
+                  res = omni.verify_certificate(mode, rec["a"], rec["b"], rec["witness_N"], rec["witness_R"])
+              assert res and res.get("sha256_cert") == rec["sha256_cert"], f"Registry mismatch: {rec}"
           print(f"[PASS] Verified {len(reg)}/{len(reg)} deterministic registry proofs in {time.time() - t0:.2f}s")
 
-          # 2. Recursively discover and verify EVERY signed JSON certificate & archive anywhere in the repo
-          scan_ok = 0
-          ray_ok = 0
-          thm_ok = 0
-          hunt_ok = 0
-          mirror_ok = 0
-          shifted_ok = 0
+          scan_ok = ray_ok = thm_ok = hunt_ok = mirror_ok = shifted_ok = cubocta_ok = 0
 
           for fp in sorted(pathlib.Path(".").rglob("*.json")):
               if any(part.startswith(".") for part in fp.parts):
@@ -108,31 +91,28 @@ jobs:
 
               if isinstance(data, dict) and "sha256_scan_certificate" in data:
                   body = {k: v for k, v in data.items() if k != "sha256_scan_certificate"}
-                  digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
-                  assert digest == data["sha256_scan_certificate"], f"Bad scan SHA-256 in {fp}"
+                  assert hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest() == data["sha256_scan_certificate"]
                   scan_ok += 1
               elif isinstance(data, list) and data and isinstance(data[0], dict) and "sha256_ray_certificate" in data[0]:
                   for entry in data:
                       body = {k: v for k, v in entry.items() if k != "sha256_ray_certificate"}
-                      digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
-                      assert digest == entry["sha256_ray_certificate"], f"Bad ray SHA-256 in {fp}"
+                      assert hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest() == entry["sha256_ray_certificate"]
                       ray_ok += 1
               elif isinstance(data, dict) and "sha256_certificate" in data:
                   body = {k: v for k, v in data.items() if k != "sha256_certificate"}
-                  digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
-                  assert digest == data["sha256_certificate"], f"Bad theorem certificate SHA-256 in {fp}"
+                  assert hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest() == data["sha256_certificate"]
                   thm_ok += 1
               elif isinstance(data, dict) and "sha256_hunt_archive" in data:
                   body = {k: v for k, v in data.items() if k != "sha256_hunt_archive"}
-                  digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()
-                  assert digest == data["sha256_hunt_archive"], f"Bad hunt archive SHA-256 in {fp}"
+                  assert hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest() == data["sha256_hunt_archive"]
                   hunt_ok += 1
+              elif isinstance(data, dict) and "sha256_archive" in data:
+                  body = {k: v for k, v in data.items() if k != "sha256_archive"}
+                  assert hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest() == data["sha256_archive"]
+                  cubocta_ok += 1
               elif (
-                  isinstance(data, dict)
-                  and isinstance(data.get("records"), list)
-                  and data["records"]
-                  and isinstance(data["records"][0], dict)
-                  and "sha256" in data["records"][0]
+                  isinstance(data, dict) and isinstance(data.get("records"), list) and data["records"]
+                  and isinstance(data["records"][0], dict) and "sha256" in data["records"][0]
                   and str(data["records"][0].get("mode", "")).startswith("bilateral-mirror(")
               ):
                   for rec in data["records"]:
@@ -140,14 +120,11 @@ jobs:
                       expected = hashlib.sha256(
                           f"PLATONIC_V2_MIRROR|{bowl}|{rec['a']}|{rec['b']}|{rec['witness_N']}|{rec['witness_R']}".encode("ascii")
                       ).hexdigest()
-                      assert expected == rec["sha256"], f"Bad mirror record SHA-256 in {fp}"
+                      assert expected == rec["sha256"]
                       mirror_ok += 1
               elif (
-                  isinstance(data, dict)
-                  and isinstance(data.get("records"), list)
-                  and data["records"]
-                  and isinstance(data["records"][0], dict)
-                  and "sha256" in data["records"][0]
+                  isinstance(data, dict) and isinstance(data.get("records"), list) and data["records"]
+                  and isinstance(data["records"][0], dict) and "sha256" in data["records"][0]
                   and str(data["records"][0].get("mode", "")).startswith("shifted-v4(")
               ):
                   for rec in data["records"]:
@@ -155,19 +132,15 @@ jobs:
                       expected = hashlib.sha256(
                           f"PLATONIC_V2_2_SHIFTED_V4|{rec['delta']}|{rec['a']}|{rec['b']}|{w['w_Np']}|{w['w_Rp']}|{w['P_Nm']}|{w['P_Rm']}".encode("ascii")
                       ).hexdigest()
-                      assert expected == rec["sha256"], f"Bad shifted-v4 record SHA-256 in {fp}"
+                      assert expected == rec["sha256"]
                       shifted_ok += 1
               elif is_cert_named:
                   raise AssertionError(f"Certificate-named file missing valid SHA-256 field: {fp}")
 
-          assert scan_ok >= 21, f"Expected >= 21 scan certs, found {scan_ok}"
-          assert ray_ok >= 3, f"Expected >= 3 ray certs, found {ray_ok}"
-          assert thm_ok >= 2, f"Expected >= 2 theorem certs, found {thm_ok}"
-          assert hunt_ok >= 2, f"Expected >= 2 hunt archives, found {hunt_ok}"
-          assert mirror_ok >= 3, f"Expected >= 3 mirror record receipts, found {mirror_ok}"
-          assert shifted_ok >= 1, f"Expected >= 1 shifted-v4 record receipts, found {shifted_ok}"
+          assert scan_ok >= 21 and ray_ok >= 3 and thm_ok >= 2 and hunt_ok >= 2 and mirror_ok >= 3 and shifted_ok >= 1 and cubocta_ok >= 3
           print(
               f"[PASS] Cryptographic SHA-256 verified: {scan_ok} scan certs + {ray_ok} 1D-ray certs "
-              f"+ {thm_ok} theorem certs + {hunt_ok} hunt archives + {mirror_ok} mirror receipts + {shifted_ok} shifted-v4 receipts"
+              f"+ {thm_ok} theorem certs + {hunt_ok} hunt archives + {mirror_ok} mirror receipts "
+              f"+ {shifted_ok} shifted-v4 receipts + {cubocta_ok} cubocta-24/cube archives"
           )
           PY
